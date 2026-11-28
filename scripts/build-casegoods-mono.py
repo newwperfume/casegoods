@@ -68,34 +68,46 @@ WEIGHTS: List[MonoWeightSpec] = [
 # 2. ROBUST WINDING-SAFE BOOLEAN & SQUIRCLE GEOMETRY ENGINE
 # ==============================================================================
 
-def _ensure_winding(p: pathops.Path) -> pathops.Path:
-    p.fillType = pathops.FillType.WINDING
-    return pathops.simplify(p, fix_winding=True)
+def _ensure_winding(p: pathops.Path, clockwise: bool = False) -> pathops.Path:
+    """Normalize any input path under the Non-Zero Winding Rule (FillType.WINDING).
+
+    clockwise=False -> CFF/PostScript convention (outer CCW +, hole CW -, island CCW +)
+    clockwise=True  -> TrueType convention (outer CW -, hole CCW +, island CW -)
+    """
+    out = pathops.Path()
+    out.fillType = pathops.FillType.WINDING
+    p.draw(out.getPen())
+    res = pathops.simplify(out, fix_winding=True, clockwise=clockwise)
+    res.fillType = pathops.FillType.WINDING
+    return res
 
 
 def p_union(paths: Sequence[pathops.Path]) -> pathops.Path:
     valid = [_ensure_winding(p) for p in paths if p is not None]
     if not valid:
-        return pathops.Path()
+        empty = pathops.Path()
+        empty.fillType = pathops.FillType.WINDING
+        return empty
     acc = valid[0]
     for nxt in valid[1:]:
         acc = pathops.op(acc, nxt, pathops.PathOp.UNION, fix_winding=True)
-        acc = pathops.simplify(acc, fix_winding=True)
+        acc = _ensure_winding(acc)
     return acc
 
 
 def p_diff(base: pathops.Path, cut: pathops.Path) -> pathops.Path:
     res = pathops.op(_ensure_winding(base), _ensure_winding(cut), pathops.PathOp.DIFFERENCE, fix_winding=True)
-    return pathops.simplify(res, fix_winding=True)
+    return _ensure_winding(res)
 
 
 def p_intersect(a: pathops.Path, b: pathops.Path) -> pathops.Path:
     res = pathops.op(_ensure_winding(a), _ensure_winding(b), pathops.PathOp.INTERSECTION, fix_winding=True)
-    return pathops.simplify(res, fix_winding=True)
+    return _ensure_winding(res)
 
 
 def p_translate(p: pathops.Path, dx: float, dy: float) -> pathops.Path:
     out = pathops.Path()
+    out.fillType = pathops.FillType.WINDING
     pen = out.getPen()
     for verb, pts in p:
         if verb == pathops.PathVerb.MOVE:
@@ -117,6 +129,7 @@ def p_translate(p: pathops.Path, dx: float, dy: float) -> pathops.Path:
 
 def p_scale(p: pathops.Path, sx: float, sy: float, cx: float = 0.0, cy: float = 0.0) -> pathops.Path:
     out = pathops.Path()
+    out.fillType = pathops.FillType.WINDING
     pen = out.getPen()
     def tf(pt):
         return (cx + (pt[0] - cx) * sx, cy + (pt[1] - cy) * sy)
@@ -131,7 +144,7 @@ def p_scale(p: pathops.Path, sx: float, sy: float, cx: float = 0.0, cy: float = 
             pen.qCurveTo(*(tf(pt) for pt in pts))
         elif verb == pathops.PathVerb.CLOSE:
             pen.closePath()
-    return pathops.simplify(out, fix_winding=True)
+    return _ensure_winding(out)
 
 
 def p_rotate(p: pathops.Path, deg: float, cx: float = 0.0, cy: float = 0.0) -> pathops.Path:
@@ -141,6 +154,7 @@ def p_rotate(p: pathops.Path, deg: float, cx: float = 0.0, cy: float = 0.0) -> p
         x, y = pt[0] - cx, pt[1] - cy
         return (cx + x * c - y * s, cy + x * s + y * c)
     out = pathops.Path()
+    out.fillType = pathops.FillType.WINDING
     pen = out.getPen()
     for verb, pts in p:
         if verb == pathops.PathVerb.MOVE:
@@ -153,7 +167,7 @@ def p_rotate(p: pathops.Path, deg: float, cx: float = 0.0, cy: float = 0.0) -> p
             pen.qCurveTo(*(tf(pt) for pt in pts))
         elif verb == pathops.PathVerb.CLOSE:
             pen.closePath()
-    return pathops.simplify(out, fix_winding=True)
+    return _ensure_winding(out)
 
 
 def p_bounds(p: pathops.Path) -> Tuple[float, float, float, float]:
@@ -167,17 +181,19 @@ def rect(x0: float, y0: float, x1: float, y1: float) -> pathops.Path:
     if y0 > y1:
         y0, y1 = y1, y0
     p = pathops.Path()
+    p.fillType = pathops.FillType.WINDING
     pen = p.getPen()
     pen.moveTo((x0, y0))
     pen.lineTo((x0, y1))
     pen.lineTo((x1, y1))
     pen.lineTo((x1, y0))
     pen.closePath()
-    return p
+    return _ensure_winding(p)
 
 
 def poly(points: Sequence[Tuple[float, float]]) -> pathops.Path:
     p = pathops.Path()
+    p.fillType = pathops.FillType.WINDING
     pen = p.getPen()
     pen.moveTo(points[0])
     for pt in points[1:]:
@@ -192,7 +208,7 @@ def round_rect(
     r_br: Optional[float] = None, r_bl: Optional[float] = None,
     kappa: float = 0.60,
 ) -> pathops.Path:
-    """Architectural squircle rounded rectangle with per-corner radius control."""
+    """Architectural squircle rounded rectangle with per-corner radius control under Non-Zero Winding Rule."""
     if r_tr is None: r_tr = r_tl
     if r_br is None: r_br = r_tl
     if r_bl is None: r_bl = r_tl
@@ -204,6 +220,7 @@ def round_rect(
     r_bl = max(0.0, min(r_bl, mw, mh))
 
     p = pathops.Path()
+    p.fillType = pathops.FillType.WINDING
     pen = p.getPen()
     pen.moveTo((x0 + r_tl, y1))
     pen.lineTo((x1 - r_tr, y1))
@@ -376,6 +393,7 @@ def stroke_cubic_chain(segments, sw_x: float, sw_y: float, subdivs: int = 10) ->
             pen.curveTo((p0[0] + t0[0] * h, p0[1] + t0[1] * h), (p1[0] - t1[0] * h, p1[1] - t1[1] * h), p1)
 
     p = pathops.Path()
+    p.fillType = pathops.FillType.WINDING
     pen = p.getPen()
     pen.moveTo(left_pts[0])
     emit(pen, left_pts, lt, False)
@@ -1271,27 +1289,44 @@ UNICODE_MAP: Dict[int, str] = {
 }
 
 
-def draw_pathops_to_pen(p: Optional[pathops.Path], pen, reverse_for_cff: bool = False):
+def draw_pathops_to_pen(
+    p: Optional[pathops.Path],
+    pen,
+    clockwise: bool = False,
+    round_coords: bool = True,
+):
+    """Replay a pathops.Path into a fontTools pen under strict Non-Zero Winding Rule.
+
+    - clockwise=False -> OpenType CFF (.otf): outer CCW (+), holes CW (-), islands CCW (+)
+    - clockwise=True  -> TrueType (.ttf/.woff2): outer CW (-), holes CCW (+), islands CW (-)
+    """
     if p is None:
         return
-    if reverse_for_cff:
-        from fontTools.pens.reverseContourPen import ReverseContourPen
-        pen = ReverseContourPen(pen)
-    for verb, pts in p:
-        if verb == pathops.PathVerb.MOVE:
-            pen.moveTo((round(pts[0][0]), round(pts[0][1])))
-        elif verb == pathops.PathVerb.LINE:
-            pen.lineTo((round(pts[0][0]), round(pts[0][1])))
-        elif verb == pathops.PathVerb.CUBIC:
-            pen.curveTo(
-                (round(pts[0][0]), round(pts[0][1])),
-                (round(pts[1][0]), round(pts[1][1])),
-                (round(pts[2][0]), round(pts[2][1])),
-            )
-        elif verb == pathops.PathVerb.QUAD:
-            pen.qCurveTo(*((round(pt[0]), round(pt[1])) for pt in pts))
-        elif verb == pathops.PathVerb.CLOSE:
-            pen.closePath()
+    from fontTools.pens.areaPen import AreaPen
+
+    clean = _ensure_winding(p, clockwise=clockwise)
+
+    def pt_out(pt: Tuple[float, float]) -> Tuple[float, float]:
+        if round_coords:
+            return (round(pt[0]), round(pt[1]))
+        return (pt[0], pt[1])
+
+    for contour in clean.contours:
+        ap = AreaPen()
+        contour.draw(ap)
+        if abs(ap.value) < 2.0:
+            continue
+        for verb, pts in contour:
+            if verb == pathops.PathVerb.MOVE:
+                pen.moveTo(pt_out(pts[0]))
+            elif verb == pathops.PathVerb.LINE:
+                pen.lineTo(pt_out(pts[0]))
+            elif verb == pathops.PathVerb.CUBIC:
+                pen.curveTo(pt_out(pts[0]), pt_out(pts[1]), pt_out(pts[2]))
+            elif verb == pathops.PathVerb.QUAD:
+                pen.qCurveTo(*(pt_out(pt) for pt in pts))
+            elif verb == pathops.PathVerb.CLOSE:
+                pen.closePath()
 
 
 def build_mono_font_files(w: MonoWeightSpec, out_dir: str):
@@ -1350,14 +1385,14 @@ def build_mono_font_files(w: MonoWeightSpec, out_dir: str):
             fb.font["head"].macStyle |= 0x0001
         fb.setupPost(isFixedPitch=1)
 
-    # A. OTF (Native Cubic CFF)
+    # A. OTF (Native Cubic CFF — Non-Zero Winding, Outer CCW)
     fb_otf = FontBuilder(UPM, isTTF=False)
     fb_otf.setupGlyphOrder(glyph_order)
     fb_otf.setupCharacterMap(cmap)
     charstrings = {}
     for gname in glyph_order:
         pen = T2CharStringPen(ADV, None)
-        draw_pathops_to_pen(glyphs[gname], pen, reverse_for_cff=True)
+        draw_pathops_to_pen(glyphs[gname], pen, clockwise=False, round_coords=True)
         charstrings[gname] = pen.getCharString()
     fb_otf.setupCFF(
         psName=ps_name,
@@ -1369,7 +1404,7 @@ def build_mono_font_files(w: MonoWeightSpec, out_dir: str):
     otf_path = os.path.join(out_dir, f"{ps_name}.otf")
     fb_otf.save(otf_path)
 
-    # B. TTF (TrueType Quadratic via Cu2Qu)
+    # B. TTF (TrueType Quadratic via Cu2Qu — Non-Zero Winding, Outer CW)
     fb_ttf = FontBuilder(UPM, isTTF=True)
     fb_ttf.setupGlyphOrder(glyph_order)
     fb_ttf.setupCharacterMap(cmap)
@@ -1378,7 +1413,7 @@ def build_mono_font_files(w: MonoWeightSpec, out_dir: str):
         tt_pen = TTGlyphPen(None)
         if glyphs[gname] is not None:
             cu2qu = Cu2QuPen(tt_pen, max_err=0.8, reverse_direction=False)
-            draw_pathops_to_pen(glyphs[gname], cu2qu, reverse_for_cff=False)
+            draw_pathops_to_pen(glyphs[gname], cu2qu, clockwise=True, round_coords=False)
         tt_glyphs[gname] = tt_pen.glyph()
     fb_ttf.setupGlyf(tt_glyphs)
     apply_tables(fb_ttf)
