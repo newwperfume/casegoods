@@ -18,7 +18,10 @@
     --blue-fabrication: #27AAE0;
     --yellow-flex: #FDCB33;
     --radius-cad: 9px;
+    /* Primary Brand & Editorial Voice (ready to swap to 'Casegoods Sans' once refined) */
     --font-nexa: 'Nexa Light', 'Montserrat', 'Questrial', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    /* Technical CAD & Structural Monospace Voice (ready to swap to 'Casegoods CAD Mono' once refined) */
+    --font-cad-mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
   }
 
   html {
@@ -38,6 +41,13 @@
 /* Nexa Light typographic letter-spacing & proportions */
 .font-nexa {
   font-family: var(--font-nexa);
+}
+
+/* Technical CAD / Structural Monospace voice (Space Mono now; Casegoods CAD Mono swap-ready) */
+.font-cad-mono {
+  font-family: var(--font-cad-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
 }
 
 .tracking-cad {
@@ -403,7 +413,7 @@ body.wall-dragging * {
 }
 
 .wall-tool-size {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-cad-mono);
   font-size: 0.58rem;
   font-weight: 400;
   letter-spacing: 0.02em;
@@ -554,9 +564,10 @@ body.wall-dragging * {
   border-right: 1px solid rgba(0, 0, 0, 0.14);
   background-color: var(--cg-white);
   color: var(--cg-black);
+  font-family: var(--font-cad-mono);
   font-size: 0.58rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
+  font-weight: 400;
+  letter-spacing: 0.02em;
   white-space: nowrap;
   cursor: pointer;
   transition: background-color 130ms ease, color 130ms ease;
@@ -623,9 +634,10 @@ body.wall-dragging * {
   padding: 0 7px;
   background-color: var(--cg-black);
   color: var(--cg-white);
+  font-family: var(--font-cad-mono);
   font-size: 0.62rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   user-select: none;
 }
@@ -662,7 +674,7 @@ body.wall-dragging * {
   justify-content: center;
   min-width: 17px;
   height: 100%;
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-cad-mono);
   font-size: 0.68rem;
   font-weight: 700;
   color: var(--cg-black);

@@ -82,7 +82,7 @@ export const FrontCoverOptions: React.FC<FrontCoverOptionsProps> = ({
             className="ui-surface bg-[#EF6922] text-black border border-black rounded-[8px] md:rounded-[9px] px-2 py-2 md:p-4 flex items-center justify-between gap-1 text-left hover:bg-black hover:text-white transition-colors cursor-pointer group"
           >
             <div className="min-w-0">
-              <div className="text-[0.45rem] md:text-[0.62rem] tracking-cad uppercase font-medium opacity-80 leading-tight truncate">
+              <div className="font-cad-mono text-[0.45rem] md:text-[0.60rem] uppercase font-normal opacity-80 leading-tight truncate">
                 <span className="md:hidden">01 / STUDIO</span>
                 <span className="hidden md:inline">01 / DESIGN &amp; METHODOLOGY</span>
               </div>
@@ -102,7 +102,7 @@ export const FrontCoverOptions: React.FC<FrontCoverOptionsProps> = ({
             className="ui-surface bg-[#27AAE0] text-black border border-black rounded-[8px] md:rounded-[9px] px-2 py-2 md:p-4 flex items-center justify-between gap-1 text-left hover:bg-black hover:text-white transition-colors cursor-pointer group"
           >
             <div className="min-w-0">
-              <div className="text-[0.45rem] md:text-[0.62rem] tracking-cad uppercase font-medium opacity-80 leading-tight truncate">
+              <div className="font-cad-mono text-[0.45rem] md:text-[0.60rem] uppercase font-normal opacity-80 leading-tight truncate">
                 <span className="md:hidden">02 / WORK</span>
                 <span className="hidden md:inline">02 / SELECTED WORK</span>
               </div>
@@ -122,7 +122,7 @@ export const FrontCoverOptions: React.FC<FrontCoverOptionsProps> = ({
             className="ui-surface bg-[#FDCB33] text-black border border-black rounded-[8px] md:rounded-[9px] px-2 py-2 md:p-4 flex items-center justify-between gap-1 text-left hover:bg-black hover:text-white transition-colors cursor-pointer group"
           >
             <div className="min-w-0">
-              <div className="text-[0.45rem] md:text-[0.62rem] tracking-cad uppercase font-medium opacity-80 leading-tight truncate">
+              <div className="font-cad-mono text-[0.45rem] md:text-[0.60rem] uppercase font-normal opacity-80 leading-tight truncate">
                 <span className="md:hidden">06 / BUILD</span>
                 <span className="hidden md:inline">06 / CONCEPT VISUALIZER</span>
               </div>

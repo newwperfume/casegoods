@@ -542,7 +542,9 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                   onClick={() => setMenuOpen((prev) => !prev)}
                   className={`w-full ${activePageMeta.bgClass} ${activePageMeta.textClass} hover:opacity-90 text-[0.75rem] tracking-cad uppercase py-2.5 px-4 rounded-[9px] border-[1.5px] border-black transition-colors cursor-pointer font-medium whitespace-nowrap flex items-center justify-between gap-2`}
                 >
-                  <span>STUDIO INDEX {activePageMeta.code}</span>
+                  <span>
+                    STUDIO INDEX <span className="font-cad-mono font-bold">{activePageMeta.code}</span>
+                  </span>
                   <ChevronDown
                     className={`w-4 h-4 shrink-0 transition-transform duration-150 ${
                       menuOpen ? 'rotate-180' : ''
@@ -566,7 +568,8 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                                 : `bg-white text-black ${sec.hoverBgClass} ${sec.hoverTextClass}`
                             }`}
                           >
-                            {sec.label}
+                            <span className="font-cad-mono font-bold mr-1.5">{sec.code} /</span>
+                            <span>{sec.label.replace(/^\d+\s*\/\s*/, '')}</span>
                           </button>
                         );
                       })}
@@ -617,7 +620,9 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                   onClick={() => setMenuOpen((prev) => !prev)}
                   className={`flex-1 ${activePageMeta.bgClass} ${activePageMeta.textClass} text-[0.70rem] tracking-cad uppercase py-2.5 px-3 rounded-[9px] border-[1.5px] border-black font-medium whitespace-nowrap flex items-center justify-between gap-1.5 cursor-pointer`}
                 >
-                  <span>STUDIO INDEX {activePageMeta.code}</span>
+                  <span>
+                    STUDIO INDEX <span className="font-cad-mono font-bold">{activePageMeta.code}</span>
+                  </span>
                   <ChevronDown
                     className={`w-3.5 h-3.5 shrink-0 transition-transform ${
                       menuOpen ? 'rotate-180' : ''
@@ -652,7 +657,8 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                             : `bg-white text-black ${sec.hoverBgClass} ${sec.hoverTextClass}`
                         }`}
                       >
-                        {sec.label}
+                        <span className="font-cad-mono font-bold mr-1.5">{sec.code} /</span>
+                        <span>{sec.label.replace(/^\d+\s*\/\s*/, '')}</span>
                       </button>
                     );
                   })}
@@ -693,9 +699,9 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                 {/* Incorporated Section Title Block Bar — Bauhaus Orange (#EF6922) + Black Ink */}
                 <div className="w-full bg-[#EF6922] text-black border-b-[1.5px] border-black px-5 py-3 flex flex-wrap items-center justify-between gap-2 select-none">
                   <span className="text-[0.80rem] sm:text-[0.86rem] tracking-cad uppercase font-medium">
-                    01 / DESIGN &amp; METHODOLOGY — FROM 2D RHINO CAD TO HANDCRAFTED REALITY
+                    <span className="font-cad-mono font-bold">01 /</span> DESIGN &amp; METHODOLOGY — FROM 2D RHINO CAD TO HANDCRAFTED REALITY
                   </span>
-                  <span className="text-[0.72rem] tracking-cad uppercase font-medium">
+                  <span className="font-cad-mono text-[0.68rem] uppercase font-bold">
                     DWG-CG-001 · TOLERANCE: ± 1/32&quot;
                   </span>
                 </div>
@@ -725,7 +731,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                         onClick={() => navigateToPage('work')}
                         className="flex-1 bg-[#27AAE0] text-black border border-black rounded-[9px] px-4 py-3 flex flex-col justify-center text-left hover:opacity-90 transition-opacity cursor-pointer"
                       >
-                        <span className="text-[0.68rem] tracking-cad uppercase font-medium">
+                        <span className="font-cad-mono text-[0.64rem] uppercase font-bold">
                           02 / SELECTED WORK →
                         </span>
                         <span className="text-[0.88rem] font-normal mt-0.5">
@@ -737,7 +743,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                         onClick={() => navigateToPage('capabilities')}
                         className="flex-1 bg-[#FDCB33] text-black border border-black rounded-[9px] px-4 py-3 flex flex-col justify-center text-left hover:opacity-90 transition-opacity cursor-pointer"
                       >
-                        <span className="text-[0.68rem] tracking-cad uppercase font-medium">
+                        <span className="font-cad-mono text-[0.64rem] uppercase font-bold">
                           03 / CAPABILITIES &amp; SPECS →
                         </span>
                         <span className="text-[0.88rem] font-normal mt-0.5">
@@ -749,7 +755,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                         onClick={() => navigateToPage('process')}
                         className="flex-1 bg-[#CBCBCB] text-black border border-black rounded-[9px] px-4 py-3 flex flex-col justify-center text-left hover:opacity-90 transition-opacity cursor-pointer"
                       >
-                        <span className="text-[0.68rem] tracking-cad uppercase font-medium">
+                        <span className="font-cad-mono text-[0.64rem] uppercase font-bold">
                           04 / PROCESS &amp; TRADE →
                         </span>
                         <span className="text-[0.88rem] font-normal mt-0.5">
@@ -771,8 +777,10 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                     {/* Left Card: 2D Rhino CAD */}
                     <div className="border border-black rounded-[9px] bg-white overflow-hidden flex flex-col">
                       <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 flex items-center justify-between text-[0.70rem] tracking-cad uppercase font-medium">
-                        <span>SHEET A1 · 2D RHINO ELEVATION</span>
-                        <span>DWG-1070MCG</span>
+                        <span>
+                          <span className="font-cad-mono font-bold">SHEET A1</span> · 2D RHINO ELEVATION
+                        </span>
+                        <span className="font-cad-mono text-[0.66rem] font-bold">DWG-1070MCG</span>
                       </div>
 
                       <div className="bg-white border-b border-black p-3 sm:p-4 flex items-center justify-center h-[280px] sm:h-[320px] overflow-hidden">
@@ -785,7 +793,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                       </div>
 
                       <p className="text-[0.88rem] font-light text-black leading-relaxed text-left px-4 py-3.5">
-                        <strong className="font-medium uppercase tracking-cad-tight text-[0.74rem] mr-2">
+                        <strong className="font-cad-mono font-bold uppercase text-[0.70rem] mr-2">
                           2D CAD:
                         </strong>
                         Every joint, reveal, and spatial clearance dialed in prior to milling.
@@ -795,8 +803,10 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                     {/* Right Card: 3D Proposal */}
                     <div className="border border-black rounded-[9px] bg-white overflow-hidden flex flex-col">
                       <div className="bg-[#EF6922] text-black border-b border-black px-4 py-2.5 flex items-center justify-between text-[0.70rem] tracking-cad uppercase font-medium">
-                        <span>SHEET 04 · 3D HARDWOOD PROPOSAL</span>
-                        <span>DWG-1064HEM</span>
+                        <span>
+                          <span className="font-cad-mono font-bold">SHEET 04</span> · 3D HARDWOOD PROPOSAL
+                        </span>
+                        <span className="font-cad-mono text-[0.66rem] font-bold">DWG-1064HEM</span>
                       </div>
 
                       <div className="bg-white border-b border-black overflow-hidden flex items-center justify-center h-[280px] sm:h-[320px]">
@@ -809,7 +819,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                       </div>
 
                       <p className="text-[0.88rem] font-light text-black leading-relaxed text-left px-4 py-3.5">
-                        <strong className="font-medium uppercase tracking-cad-tight text-[0.74rem] mr-2">
+                        <strong className="font-cad-mono font-bold uppercase text-[0.70rem] mr-2">
                           3D RENDER:
                         </strong>
                         Visualize exact hardwood grain, fluting profiles, and proportions in your space.
@@ -931,9 +941,9 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                 {/* Incorporated Section Title Block Bar — Fabrication Blue (#27AAE0) + Black Ink */}
                 <div className="w-full bg-[#27AAE0] text-black border-b-[1.5px] border-black px-5 py-3 flex flex-wrap items-center justify-between gap-2 select-none">
                   <span className="text-[0.82rem] sm:text-[0.88rem] tracking-cad uppercase font-medium">
-                    02 / SELECTED WORK — 3D DESIGN PROPOSALS &amp; 2D RHINO SHOP DRAWINGS
+                    <span className="font-cad-mono font-bold">02 /</span> SELECTED WORK — 3D DESIGN PROPOSALS &amp; 2D RHINO SHOP DRAWINGS
                   </span>
-                  <span className="text-[0.72rem] tracking-cad uppercase font-medium">
+                  <span className="font-cad-mono text-[0.68rem] uppercase font-bold">
                     CLICK ANY SHEET TO ZOOM FULLSCREEN
                   </span>
                 </div>
@@ -1004,9 +1014,9 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                             className={`w-full ${project.pillarBg} text-black border-b border-black px-5 py-3 flex flex-wrap items-center justify-between gap-2 select-none`}
                           >
                             <span className="text-[0.82rem] sm:text-[0.88rem] tracking-cad uppercase font-medium">
-                              {project.title} — DWG {project.code}
+                              {project.title} — <span className="font-cad-mono font-bold">DWG {project.code}</span>
                             </span>
-                            <span className="text-[0.72rem] tracking-cad uppercase font-medium">
+                            <span className="font-cad-mono text-[0.68rem] uppercase font-bold">
                               {project.pillarCode}
                             </span>
                           </div>
@@ -1023,9 +1033,9 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                                       key={`${img.sheetNumber}-${idx}`}
                                       type="button"
                                       onClick={() => setSheetIndex(project.id, idx)}
-                                      className={`text-[0.70rem] tracking-cad uppercase px-3.5 py-2 rounded-[9px] border border-black transition-colors cursor-pointer ${
+                                      className={`font-cad-mono text-[0.66rem] uppercase px-3.5 py-2 rounded-[9px] border border-black transition-colors cursor-pointer ${
                                         isSheetActive
-                                          ? `${project.pillarBg} text-black font-medium`
+                                          ? `${project.pillarBg} text-black font-bold`
                                           : 'bg-white text-black hover:bg-[#CBCBCB] font-normal'
                                       }`}
                                     >
@@ -1077,7 +1087,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                                   <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[0.70rem] tracking-cad uppercase font-medium select-none">
                                     <span>{project.materials}</span>
                                     <span className="text-right">
-                                      {currentImg.sheetNumber} · {currentImg.label}
+                                      <span className="font-cad-mono font-bold">{currentImg.sheetNumber}</span> · {currentImg.label}
                                     </span>
                                   </div>
 
@@ -1145,7 +1155,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
 
                                   {/* Integrated Bottom Description Strip (Matches Page 01 Sheet Cards) */}
                                   <p className="text-[0.88rem] font-light text-black leading-relaxed text-left px-4 py-3.5 bg-white">
-                                    <strong className="font-medium uppercase tracking-cad-tight text-[0.74rem] mr-2">
+                                    <strong className="font-cad-mono font-bold uppercase text-[0.70rem] mr-2">
                                       {project.dimensions} · {project.tolerance}:
                                     </strong>
                                     {project.description}
@@ -1199,7 +1209,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                                     className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 text-[0.70rem] tracking-cad uppercase font-medium flex flex-wrap items-center justify-between gap-2"
                                   >
                                     <span>{project.materials}</span>
-                                    <span>
+                                    <span className="font-cad-mono text-[0.66rem] font-bold">
                                       SPEC SCHEDULE · {project.dimensions}
                                     </span>
                                   </div>
@@ -1219,7 +1229,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                                     ))}
                                   </div>
                                   <p className="border-t border-black text-[0.88rem] font-light text-black leading-relaxed text-left px-4 py-3.5 bg-white">
-                                    <strong className="font-medium uppercase tracking-cad-tight text-[0.74rem] mr-2">
+                                    <strong className="font-cad-mono font-bold uppercase text-[0.70rem] mr-2">
                                       {project.dimensions} · {project.tolerance}:
                                     </strong>
                                     {project.description}
@@ -1257,9 +1267,9 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                 {/* Incorporated Section Title Block Bar — Flex Yellow (#FDCB33) + Black Ink */}
                 <div className="w-full bg-[#FDCB33] text-black border-b-[1.5px] border-black px-5 py-3 flex flex-wrap items-center justify-between gap-2 select-none">
                   <span className="text-[0.82rem] sm:text-[0.88rem] tracking-cad uppercase font-medium">
-                    03 / STUDIO CAPABILITIES, MATERIALS &amp; JOINERY
+                    <span className="font-cad-mono font-bold">03 /</span> STUDIO CAPABILITIES, MATERIALS &amp; JOINERY
                   </span>
-                  <span className="text-[0.72rem] tracking-cad uppercase font-medium">
+                  <span className="font-cad-mono text-[0.68rem] uppercase font-bold">
                     SPEC-CG-003 · OMAHA STUDIO
                   </span>
                 </div>
@@ -1374,9 +1384,9 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                 {/* Incorporated Section Title Block Bar — CAD Grey (#CBCBCB) + Black Ink */}
                 <div className="w-full bg-[#CBCBCB] text-black border-b-[1.5px] border-black px-5 py-3 flex flex-wrap items-center justify-between gap-2 select-none">
                   <span className="text-[0.82rem] sm:text-[0.88rem] tracking-cad uppercase font-medium">
-                    04 / CUSTOM DESIGN PROCESS &amp; ARCHITECTURAL TRADE SUBMITTALS
+                    <span className="font-cad-mono font-bold">04 /</span> CUSTOM DESIGN PROCESS &amp; ARCHITECTURAL TRADE SUBMITTALS
                   </span>
-                  <span className="text-[0.72rem] tracking-cad uppercase font-medium">
+                  <span className="font-cad-mono text-[0.68rem] uppercase font-bold">
                     HOMEOWNERS · ARCHITECTS · BUILDERS
                   </span>
                 </div>
@@ -1466,8 +1476,10 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                     {/* Flush-Header Submittal Sheet Card (Matching Sheet A1 Style) */}
                     <div className="lg:col-span-5 border border-black rounded-[9px] bg-white overflow-hidden flex flex-col">
                       <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 text-[0.70rem] tracking-cad uppercase font-medium flex items-center justify-between select-none">
-                        <span>SAMPLE SUBMITTAL — 1070MCG</span>
-                        <span>SECTION B1</span>
+                        <span>
+                          SAMPLE SUBMITTAL — <span className="font-cad-mono font-bold">1070MCG</span>
+                        </span>
+                        <span className="font-cad-mono text-[0.66rem] font-bold">SECTION B1</span>
                       </div>
                       <div
                         onClick={() =>
@@ -1503,9 +1515,9 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                 {/* Incorporated Section Title Block Bar — Drafting Black (#000000) + White Ink */}
                 <div className="w-full bg-black text-white border-b-[1.5px] border-black px-5 py-3 flex flex-wrap items-center justify-between gap-2 select-none">
                   <span className="text-[0.82rem] sm:text-[0.88rem] tracking-cad uppercase font-normal">
-                    05 / COMMISSION A BUILD — PROJECT INQUIRY SCHEDULE
+                    <span className="font-cad-mono font-bold">05 /</span> COMMISSION A BUILD — PROJECT INQUIRY SCHEDULE
                   </span>
-                  <span className="text-[0.72rem] tracking-cad uppercase text-[#FDCB33] font-medium">
+                  <span className="font-cad-mono text-[0.68rem] uppercase text-[#FDCB33] font-bold">
                     DIRECT: {OWNER_PHONE_DISPLAY}
                   </span>
                 </div>
@@ -1854,7 +1866,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                 <div className="hidden sm:block" />
               )}
 
-              <span className="sm:absolute sm:left-1/2 sm:-translate-x-1/2 text-center whitespace-nowrap text-[0.70rem] tracking-cad uppercase font-medium text-black select-none">
+              <span className="font-cad-mono sm:absolute sm:left-1/2 sm:-translate-x-1/2 text-center whitespace-nowrap text-[0.68rem] uppercase font-bold text-black select-none">
                 STUDIO PAGE {activePageMeta.code} OF 06
               </span>
 
@@ -1926,7 +1938,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                 : ` Your default ${submitMode === 'sms' ? 'messaging app (SMS)' : 'email client'} was opened.`}
             </p>
 
-            <div className="bg-white border border-black rounded-[9px] p-4 text-[0.78rem] font-mono whitespace-pre-wrap text-black select-all">
+            <div className="bg-white border border-black rounded-[9px] p-4 text-[0.78rem] font-cad-mono whitespace-pre-wrap text-black select-all">
               {formatSummary()}
             </div>
 

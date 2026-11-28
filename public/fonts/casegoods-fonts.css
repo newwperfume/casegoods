@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Casegoods Omaha — Complete Proprietary Brand Typeface System
+   1. Casegoods Sans     (Light 300, Regular 400, Medium 500, Bold 700)
+   2. Casegoods CAD Mono (Regular 400, Medium 500, Bold 700)
+   ========================================================================== */
+
+/* --- 1. Casegoods Sans (Primary Brand, Wordmark & UI Family) --- */
+@font-face {
+  font-family: 'Casegoods Sans';
+  src: url('/fonts/CasegoodsSans-Light.woff2') format('woff2'),
+       url('/fonts/CasegoodsSans-Light.otf') format('opentype'),
+       url('/fonts/CasegoodsSans-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Casegoods Sans';
+  src: url('/fonts/CasegoodsSans-Regular.woff2') format('woff2'),
+       url('/fonts/CasegoodsSans-Regular.otf') format('opentype'),
+       url('/fonts/CasegoodsSans-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Casegoods Sans';
+  src: url('/fonts/CasegoodsSans-Medium.woff2') format('woff2'),
+       url('/fonts/CasegoodsSans-Medium.otf') format('opentype'),
+       url('/fonts/CasegoodsSans-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Casegoods Sans';
+  src: url('/fonts/CasegoodsSans-Bold.woff2') format('woff2'),
+       url('/fonts/CasegoodsSans-Bold.otf') format('opentype'),
+       url('/fonts/CasegoodsSans-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* --- 2. Casegoods CAD Mono (Squircle Architectural Technical Companion) --- */
+@font-face {
+  font-family: 'Casegoods CAD Mono';
+  src: url('/fonts/CasegoodsCADMono-Regular.woff2') format('woff2'),
+       url('/fonts/CasegoodsCADMono-Regular.otf') format('opentype'),
+       url('/fonts/CasegoodsCADMono-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Casegoods CAD Mono';
+  src: url('/fonts/CasegoodsCADMono-Medium.woff2') format('woff2'),
+       url('/fonts/CasegoodsCADMono-Medium.otf') format('opentype'),
+       url('/fonts/CasegoodsCADMono-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Casegoods CAD Mono';
+  src: url('/fonts/CasegoodsCADMono-Bold.woff2') format('woff2'),
+       url('/fonts/CasegoodsCADMono-Bold.otf') format('opentype'),
+       url('/fonts/CasegoodsCADMono-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}

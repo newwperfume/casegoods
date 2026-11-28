@@ -175,7 +175,7 @@ export const CadModal: React.FC<CadModalProps> = ({
             className={`flex-1 min-w-0 ${activeTheme.barBg} ${activeTheme.barText} border border-black rounded-[9px] px-4 py-2 flex items-center justify-start text-left overflow-hidden`}
           >
             <span className="text-[0.74rem] tracking-cad uppercase font-medium truncate">
-              {project.code} — {project.title}
+              <span className="font-cad-mono font-bold">{project.code}</span> — {project.title}
             </span>
           </div>
 
@@ -247,8 +247,13 @@ export const CadModal: React.FC<CadModalProps> = ({
                   <div
                     className={`${activeTheme.barBg} ${activeTheme.barText} px-5 py-3 text-[0.76rem] tracking-cad uppercase font-light flex flex-wrap items-center justify-between gap-2`}
                   >
-                    <span>ARCHITECTURAL MATERIAL &amp; JOINERY SCHEDULE — {project.code}</span>
-                    <span>{project.dimensions}</span>
+                    <span>
+                      ARCHITECTURAL MATERIAL &amp; JOINERY SCHEDULE —{' '}
+                      <span className="font-cad-mono font-bold">{project.code}</span>
+                    </span>
+                    <span className="font-cad-mono text-[0.70rem] font-normal">
+                      {project.dimensions}
+                    </span>
                   </div>
                   <div className="divide-y divide-black/15 bg-white">
                     {project.specs.map((item, idx) => (
@@ -317,7 +322,7 @@ export const CadModal: React.FC<CadModalProps> = ({
               <button
                 type="button"
                 onClick={resetZoom}
-                className={`px-2.5 sm:px-3 py-1.5 border border-black rounded-[9px] bg-white text-black ${activeTheme.hoverBg} ${activeTheme.hoverText} transition-all cursor-pointer text-[0.70rem] font-light`}
+                className={`font-cad-mono px-2.5 sm:px-3 py-1.5 border border-black rounded-[9px] bg-white text-black ${activeTheme.hoverBg} ${activeTheme.hoverText} transition-all cursor-pointer text-[0.68rem] font-normal`}
                 title="Reset Zoom"
               >
                 {Math.round(zoomLevel * 100)}%
@@ -337,7 +342,7 @@ export const CadModal: React.FC<CadModalProps> = ({
 
             {/* Mobile: Current Image Name Pill Directly to the Right of SAVE PNG */}
             <span
-              className={`md:hidden ${activeTheme.barBg} text-black border border-black rounded-[9px] px-3 py-1.5 text-[0.70rem] tracking-cad uppercase font-medium whitespace-nowrap truncate`}
+              className={`font-cad-mono md:hidden ${activeTheme.barBg} text-black border border-black rounded-[9px] px-3 py-1.5 text-[0.66rem] uppercase font-bold whitespace-nowrap truncate`}
             >
               {isSpecsOpen ? 'SPEC SHEET' : activeImage?.sheetNumber || 'SHEET'}
             </span>
@@ -356,10 +361,10 @@ export const CadModal: React.FC<CadModalProps> = ({
                     setZoomLevel(1);
                     setCurrentIndex(idx);
                   }}
-                  className={`px-3.5 py-2 rounded-[9px] border border-black text-[0.70rem] tracking-cad uppercase transition-all cursor-pointer ${
+                  className={`font-cad-mono px-3.5 py-2 rounded-[9px] border border-black text-[0.66rem] uppercase transition-all cursor-pointer ${
                     isSheetActive
-                      ? `${activeTheme.barBg} text-black font-medium`
-                      : `bg-white text-black font-light ${activeTheme.hoverBg} ${activeTheme.hoverText}`
+                      ? `${activeTheme.barBg} text-black font-bold`
+                      : `bg-white text-black font-normal ${activeTheme.hoverBg} ${activeTheme.hoverText}`
                   }`}
                 >
                   {img.sheetNumber}
