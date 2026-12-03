@@ -740,13 +740,13 @@ Concept Image Link: ${imageLink}`;
     }
   };
 
-  const headerBarBg = 'bg-[#EF6922] text-black';
+  const headerBarBg = 'bg-black text-white';
 
   return (
     <div>
-      {/* Unified Main Framed Concept Studio Container with Incorporated Bauhaus Orange Header */}
+      {/* Unified Main Framed Concept Studio Container with Incorporated Drafting Black Header */}
       <div className="w-full bg-white border-[1.5px] border-black rounded-[9px] overflow-hidden">
-        {/* Incorporated Section Title Block Bar — Bauhaus Orange (#EF6922) + Black Ink */}
+        {/* Incorporated Section Title Block Bar — Drafting Black (#000000) + White Ink */}
         <div
           className={`w-full ${headerBarBg} border-b-[1.5px] border-black px-5 py-3 flex flex-wrap items-center justify-between gap-2 select-none`}
         >
@@ -754,14 +754,14 @@ Concept Image Link: ${imageLink}`;
             06 / CUSTOM CONCEPT VISUALIZER — TEST YOUR CUSTOM BUILD IDEA IN 3D RENDER OR 2D CAD
           </span>
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <span className="hidden sm:inline text-[0.70rem] tracking-cad uppercase font-medium">
+            <span className="hidden sm:inline text-[0.70rem] tracking-cad uppercase font-medium text-[#FDCB33]">
               DWG-CG-006
             </span>
             {user ? (
               <button
                 type="button"
                 onClick={() => signOutUser()}
-                className="bg-black text-white hover:bg-white hover:text-black border border-black rounded-[9px] px-3 py-1 text-[0.66rem] tracking-cad uppercase font-medium transition-colors cursor-pointer"
+                className="bg-white text-black hover:bg-[#FDCB33] hover:text-black border border-black rounded-[9px] px-3 py-1 text-[0.66rem] tracking-cad uppercase font-medium transition-colors cursor-pointer"
                 title="Sign out of your account"
               >
                 {user.displayName || user.email || 'SIGNED IN'} · SIGN OUT
@@ -770,7 +770,7 @@ Concept Image Link: ${imageLink}`;
               <button
                 type="button"
                 onClick={() => signInWithGoogle()}
-                className="bg-[#FDCB33] hover:bg-black text-black hover:text-white border border-black rounded-[9px] px-3 py-1 text-[0.66rem] tracking-cad uppercase font-medium transition-colors cursor-pointer"
+                className="bg-[#FDCB33] hover:bg-white text-black border border-black rounded-[9px] px-3 py-1 text-[0.66rem] tracking-cad uppercase font-medium transition-colors cursor-pointer"
                 title="Sign in with Google to link your saved concepts to your account"
               >
                 GOOGLE SIGN IN
@@ -780,7 +780,7 @@ Concept Image Link: ${imageLink}`;
               <button
                 type="button"
                 onClick={() => setShowArchiveModal(true)}
-                className="bg-white hover:bg-black text-black hover:text-white border border-black rounded-[9px] px-3 py-1 text-[0.66rem] tracking-cad uppercase font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                className="bg-white hover:bg-[#FDCB33] text-black border border-black rounded-[9px] px-3 py-1 text-[0.66rem] tracking-cad uppercase font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5"
                 title="View all customer concepts generated through this visualizer"
               >
                 <FolderOpen className="w-3.5 h-3.5" />
@@ -1436,7 +1436,7 @@ Concept Image Link: ${imageLink}`;
             className="w-full max-w-4xl max-h-[85vh] bg-white border-[1.5px] border-black rounded-[9px] flex flex-col overflow-hidden text-left"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="bg-[#EF6922] text-black border-b-[1.5px] border-black px-5 py-3 flex items-center justify-between gap-2 shrink-0">
+            <div className="bg-black text-white border-b-[1.5px] border-black px-5 py-3 flex items-center justify-between gap-2 shrink-0">
               <span className="text-[0.76rem] tracking-cad uppercase font-medium">
                 STUDIO CONCEPT LOG — ALL GENERATED CUSTOMER VISUALIZATIONS
               </span>

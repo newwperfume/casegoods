@@ -137,10 +137,11 @@ export const STUDIO_INDEX_PAGES: ProposedPageMeta[] = [
     headerTitle:
       '06 / CUSTOM CONCEPT VISUALIZER — TEST YOUR CUSTOM BUILD IDEA IN 3D RENDER OR 2D CAD',
     headerRight: 'DWG-CG-006 · 3D PROPOSAL & 2D CAD',
-    bgClass: 'bg-[#EF6922]',
-    textClass: 'text-black',
-    hoverBgClass: 'hover:bg-[#EF6922]',
-    hoverTextClass: 'hover:text-black',
+    bgClass: 'bg-black',
+    textClass: 'text-white',
+    hoverBgClass: 'hover:bg-black',
+    hoverTextClass: 'hover:text-white',
+    badgeTextClass: 'text-[#FDCB33]',
   },
 ];
 
