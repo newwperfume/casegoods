@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>casegoods · Brand &amp; Web Standards · REV 05</title>
+  <style>
+    @font-face {
+      font-family: "Casegoods Studio Sans";
+      src: url("/fonts/CasegoodsStudioSans-Light.woff2?v=1.000") format("woff2");
+      font-weight: 300;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Casegoods Studio Sans";
+      src: url("/fonts/CasegoodsStudioSans-Regular.woff2?v=1.000") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Casegoods Studio Sans";
+      src: url("/fonts/CasegoodsStudioSans-SemiBold.woff2?v=1.000") format("woff2");
+      font-weight: 600;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Casegoods Studio Mono";
+      src: url("/fonts/CasegoodsStudioMono-Regular.woff2?v=1.000") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "Casegoods Studio Mono";
+      src: url("/fonts/CasegoodsStudioMono-Bold.woff2?v=1.000") format("woff2");
+      font-weight: 700;
+      font-style: normal;
+      font-display: block;
+    }
+
+    :root {
+      --cg-orange: #EF6922;
+      --cg-blue: #27AAE0;
+      --cg-yellow: #FDCB33;
+      --cg-gray: #CBCBCB;
+      --cg-black: #000000;
+      --cg-white: #FFFFFF;
+      --cg-paper: #F7F5F0;
+      --cg-dark: #0D1117;
+      --sans: "Casegoods Studio Sans", sans-serif;
+      --mono: "Casegoods Studio Mono", monospace;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 28px 16px 64px;
+      background: #EAE7E1;
+      color: var(--cg-black);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .toolbar {
+      max-width: 850px;
+      margin: 0 auto 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--cg-black);
+      color: var(--cg-white);
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-family: var(--mono);
+      font-size: 11px;
+    }
+    .toolbar button {
+      background: var(--cg-orange);
+      color: var(--cg-black);
+      border: 1px solid var(--cg-black);
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    /* 8.5 x 11 portrait architectural sheet */
+    .sheet {
+      width: 850px;
+      height: 1100px;
+      margin: 0 auto 28px;
+      background: var(--cg-white);
+      border: 1.5px solid var(--cg-black);
+      border-radius: 11px;
+      padding: 22px 24px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      page-break-after: always;
+    }
+
+    /* Sheet Title Block Header */
+    .sheet-header {
+      display: grid;
+      grid-template-columns: 196px 1fr 1fr 1fr 188px;
+      border: 1.5px solid var(--cg-black);
+      border-radius: 9px;
+      overflow: hidden;
+      height: 60px;
+    }
+    .sh-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 6px 11px;
+      border-right: 1px solid var(--cg-black);
+      background: var(--cg-white);
+    }
+    .lockup-mark {
+      width: 35px;
+      height: 35px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .lockup-text {
+      display: inline-flex;
+      flex-direction: column;
+      gap: 2px;
+      width: fit-content;
+    }
+    .lockup-word {
+      font-family: var(--sans);
+      font-weight: 300;
+      font-size: 21.5px;
+      line-height: 0.96;
+      letter-spacing: 0.015em;
+      color: var(--cg-black);
+    }
+    .lockup-subrow {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+    .lockup-sub {
+      font-family: var(--sans);
+      font-weight: 400;
+      font-size: 7.4px;
+      letter-spacing: 0.03em;
+      color: #444;
+      white-space: nowrap;
+    }
+    .lockup-icons {
+      height: 9px;
+      width: auto;
+      display: block;
+    }
+    .sh-meta {
+      padding: 9px 11px;
+      border-right: 1px solid var(--cg-black);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+    }
+    .sh-k {
+      font-family: var(--mono);
+      font-size: 7.5px;
+      letter-spacing: 0.08em;
+      color: #555;
+      text-transform: uppercase;
+    }
+    .sh-v {
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 10.8px;
+      letter-spacing: 0.02em;
+    }
+    .sh-code {
+      background: var(--cg-black);
+      color: var(--cg-white);
+      margin: -1px -1px -1px 0;
+      padding: 8px 14px 8px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-width: 0;
+    }
+    .sh-code-left {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .sh-code-bar {
+      width: 24px;
+      height: 3px;
+      background: var(--cg-orange);
+    }
+    .sh-code-sub {
+      font-family: var(--mono);
+      font-size: 7.2px;
+      color: var(--cg-yellow);
+      letter-spacing: 0.05em;
+      white-space: nowrap;
+    }
+    .sh-code-num {
+      font-family: var(--mono);
+      font-weight: 400;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
+    /* Tagline banner (Sheet 1) */
+    .hero-pill {
+      background: var(--cg-black);
+      color: var(--cg-white);
+      border-radius: 7px;
+      padding: 9px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+    .hero-pill-text {
+      font-family: var(--sans);
+      font-weight: 300;
+      font-size: 16.5px;
+      letter-spacing: 0.025em;
+    }
+    .hero-pill-meta {
+      font-family: var(--mono);
+      font-size: 8.5px;
+      color: var(--cg-yellow);
+      letter-spacing: 0.12em;
+    }
+
+    /* Integrated Section Card */
+    .sec {
+      border: 1.5px solid var(--cg-black);
+      border-radius: 9px;
+      overflow: hidden;
+      margin-top: 11px;
+      background: var(--cg-white);
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 13px;
+      border-bottom: 1.5px solid var(--cg-black);
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 10.8px;
+      letter-spacing: 0.025em;
+      color: var(--cg-black);
+    }
+    .sec-head-r {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 8.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .bg-orange { background: var(--cg-orange); }
+    .bg-blue   { background: var(--cg-blue); }
+    .bg-yellow { background: var(--cg-yellow); }
+    .bg-gray   { background: var(--cg-gray); }
+    .bg-black  { background: var(--cg-black); color: var(--cg-white); }
+    .sec-body  { padding: 12px 13px; }
+
+    /* Swatch grid */
+    .swatch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .swatch {
+      border: 1px solid var(--cg-black);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--cg-white);
+    }
+    .swatch-top {
+      padding: 8px 10px 7px;
+      border-bottom: 1px solid var(--cg-black);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .swatch-tag {
+      font-family: var(--mono);
+      font-size: 7.5px;
+      letter-spacing: 0.06em;
+      opacity: 0.85;
+    }
+    .swatch-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+    .swatch-name {
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 11.5px;
+      letter-spacing: 0.02em;
+    }
+    .swatch-hex {
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 9.5px;
+    }
+    .swatch-bot {
+      padding: 7px 10px 9px;
+      font-size: 8.5px;
+      line-height: 1.42;
+      color: #333;
+    }
+    .swatch-spec {
+      font-family: var(--mono);
+      font-size: 7.8px;
+      color: #000;
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    /* Paper neutrals strip */
+    .neutrals-strip {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #ddd;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 8px;
+    }
+    .neutral-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--cg-black);
+      border-radius: 4px;
+      padding: 2px 7px;
+      margin-left: 6px;
+      background: var(--cg-white);
+    }
+    .neutral-dot {
+      width: 9px;
+      height: 9px;
+      border: 1px solid var(--cg-black);
+      border-radius: 2px;
+    }
+
+    /* Surfaces & Materials */
+    .surf-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .surf-box {
+      height: 62px;
+      border: 1px solid var(--cg-black);
+      border-radius: 7px;
+      position: relative;
+      overflow: hidden;
+      margin-bottom: 5px;
+    }
+    .cad-grid-bg {
+      background-color: #fff;
+      background-image:
+        linear-gradient(to right, rgba(0,0,0,0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0,0,0,0.06) 1px, transparent 1px);
+      background-size: 12px 12px;
+    }
+    .cad-hatch-bg {
+      background-color: #fff;
+      background-image: repeating-linear-gradient(
+        -45deg,
+        rgba(0,0,0,0.06) 0px,
+        rgba(0,0,0,0.06) 1px,
+        transparent 1px,
+        transparent 8px
+      );
+    }
+    .cad-dark-bg {
+      background-color: var(--cg-dark);
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.08) 1px, transparent 1px);
+      background-size: 12px 12px;
+    }
+    .surf-badge {
+      position: absolute;
+      right: 5px;
+      bottom: 5px;
+      background: #fff;
+      border: 1px solid #000;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: var(--mono);
+      font-size: 7.2px;
+    }
+    .surf-title {
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 9.5px;
+      letter-spacing: 0.02em;
+    }
+    .surf-sub {
+      font-family: var(--mono);
+      font-size: 7.2px;
+      color: #555;
+      margin: 2px 0;
+    }
+    .surf-desc {
+      font-size: 8px;
+      color: #444;
+      line-height: 1.35;
+    }
+
+    .mat-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .mat-card {
+      border: 1px solid var(--cg-black);
+      border-radius: 7px;
+      overflow: hidden;
+    }
+    .mat-img {
+      height: 38px;
+      width: 100%;
+      object-fit: cover;
+      display: block;
+      border-bottom: 1px solid var(--cg-black);
+    }
+    .mat-txt {
+      padding: 4px 6px 5px;
+    }
+    .mat-name {
+      font-family: var(--sans);
+      font-weight: 600;
+      font-size: 8px;
+      letter-spacing: 0.015em;
+    }
+    .mat-desc {
+      font-size: 7px;
+      color: #555;
+      margin-top: 1px;
+    }
+
+    .rule-bar {
+      margin-top: 10px;
+      background: var(--cg-yellow);
+      border: 1px solid var(--cg-black);
+      border-radius: 6px;
+      padding: 6px 11px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 8px;
+      letter-spacing: 0.05em;
+    }
+
+    /* Sheet 2 Typography */
+    .type-two {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+    }
+    .type-hero {
+      font-family: var(--sans);
+      font-weight: 300;
+      font-size: 36px;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      margin-bottom: 6px;
+    }
+    .type-charset {
+      font-family: var(--sans);
+      font-weight: 400;
+      font-size: 9px;
+      letter-spacing: 0.03em;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #ddd;
+      margin-bottom: 8px;
+    }
+    .spec-row {
+      display: grid;
+      grid-template-columns: 74px 135px 1fr;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 0;
+      font-size: 8.5px;
+    }
+    .spec-pill {
+      border: 1px solid var(--cg-black);
+      border-radius: 4px;
+      padding: 3px 6px;
+      text-align: center;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 7.5px;
+      letter-spacing: 0.06em;
+    }
+    .track-pill {
+      border: 1px solid var(--cg-black);
+      border-radius: 6px;
+      padding: 6px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 7px;
+      font-size: 9.5px;
+    }
+    .track-code {
+      font-family: var(--mono);
+      font-size: 7.8px;
+      color: var(--cg-orange);
+      font-weight: 700;
+    }
+    .voice-list {
+      margin-top: 8px;
+      display: grid;
+      gap: 5px;
+      font-size: 8.3px;
+      line-height: 1.38;
+      color: #333;
+    }
+    .dot-sq {
+      display: inline-block;
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      margin-right: 5px;
+      vertical-align: middle;
+    }
+
+    /* Sheet 2 Section 04 */
+    .anat-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1fr 1.35fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .anat-card {
+      border: 1px solid var(--cg-black);
+      border-radius: 8px;
+      padding: 8px 10px;
+      background: var(--cg-white);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .anat-h {
+      font-family: var(--mono);
+      font-size: 7.5px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #444;
+      margin-bottom: 7px;
+      text-transform: uppercase;
+    }
+    .mortise-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      font-family: var(--mono);
+      font-size: 7.5px;
+    }
+    .m-chip {
+      border: 1px solid var(--cg-black);
+      border-radius: 4px;
+      padding: 3px 6px;
+      display: flex;
+      justify-content: space-between;
+    }
+    .kelvin-row {
+      display: flex;
+      gap: 5px;
+      margin-top: 5px;
+      font-family: var(--mono);
+      font-size: 7px;
+    }
+    .k-pill {
+      border: 1px solid var(--cg-black);
+      border-radius: 999px;
+      padding: 2px 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .k-dot { width: 6px; height: 6px; border-radius: 50%; border: 1px solid #000; }
+
+    .kv-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 22px;
+      font-size: 8.2px;
+    }
+    .kv-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid #e5e5e5;
+    }
+    .kv-k { font-family: var(--sans); font-weight: 600; font-size: 8.3px; letter-spacing: 0.02em; color: #333; }
+    .kv-v { font-family: var(--mono); font-size: 7.8px; color: #000; }
+
+    /* Sheet 3 */
+    .cad-two {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 16px;
+    }
+    .pillars-6 {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .p-card {
+      border: 1px solid var(--cg-black);
+      border-radius: 7px;
+      padding: 7px 8px;
+    }
+    .p-sub { font-family: var(--mono); font-size: 7px; opacity: 0.85; }
+    .p-tit { font-family: var(--sans); font-weight: 600; font-size: 9px; letter-spacing: 0.02em; margin-top: 2px; }
+
+    .vis-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .vis-box {
+      border: 1px solid var(--cg-black);
+      border-radius: 7px;
+      overflow: hidden;
+    }
+    .vis-h {
+      padding: 4px 8px;
+      border-bottom: 1px solid var(--cg-black);
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 7.5px;
+    }
+    .vis-b {
+      padding: 6px 8px;
+      font-size: 7.8px;
+      line-height: 1.4;
+      color: #333;
+    }
+    .asset-two {
+      display: grid;
+      grid-template-columns: 1.45fr 0.8fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .asset-row {
+      display: grid;
+      grid-template-columns: 138px 72px 1fr;
+      gap: 6px;
+      padding: 4.5px 0;
+      border-bottom: 1px solid #ececec;
+      font-size: 7.8px;
+      align-items: baseline;
+    }
+    .contact-card {
+      border: 1px solid var(--cg-black);
+      border-radius: 8px;
+      background: var(--cg-paper);
+      padding: 10px 12px;
+      font-size: 8.3px;
+      line-height: 1.65;
+    }
+
+    /* Sheet Footer */
+    .sheet-footer {
+      border-top: 1px solid var(--cg-black);
+      padding-top: 8px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 7.8px;
+      letter-spacing: 0.06em;
+    }
+    .sheet-footer > :last-child {
+      text-align: right;
+    }
+    .sheet-footer img {
+      height: 16px;
+      width: auto;
+      display: block;
+    }
+
+    @page {
+      size: 8.5in 11in;
+      margin: 0;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      body { background: #fff; padding: 0; margin: 0; }
+      .toolbar { display: none; }
+      .sheet {
+        width: 8.5in;
+        height: 11in;
+        margin: 0;
+        padding: 0.22in 0.24in 0.16in;
+        border-radius: 0;
+        border: none;
+        overflow: hidden;
+        page-break-after: always;
+        break-after: page;
+      }
+      .sheet:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span>CASEGOODS BRAND &amp; WEB STANDARDS · REV 05 LIVE PREVIEW (CASEGOODS STUDIO SANS + CASEGOODS STUDIO MONO)</span>
+    <button onclick="window.print()">PRINT / SAVE PDF (REV 05)</button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SHEET 01 / 03 — CG-01 · COLOR & MATERIALS                             -->
+  <!-- ===================================================================== -->
+  <section class="sheet" id="sheet-1">
+    <div>
+      <header class="sheet-header">
+        <div class="sh-logo">
+          <img class="lockup-mark" src="/assets/logo_mark.png" alt="CG" />
+          <div class="lockup-text">
+            <div class="lockup-word">casegoods</div>
+            <div class="lockup-subrow">
+              <span class="lockup-sub">maker of things</span>
+              <img class="lockup-icons" src="/assets/brand_icons_bc.png" alt="" />
+            </div>
+          </div>
+        </div>
+        <div class="sh-meta"><div class="sh-k">DOCUMENT · DWG-CG-BRAND</div><div class="sh-v">Brand &amp; Web Standards</div></div>
+        <div class="sh-meta"><div class="sh-k">SHEET SERIES</div><div class="sh-v">Color &amp; Materials</div></div>
+        <div class="sh-meta"><div class="sh-k">REVISION · STUDIO</div><div class="sh-v">Rev 05 · Omaha, NE</div></div>
+        <div class="sh-code">
+          <div class="sh-code-left"><div class="sh-code-bar"></div><div class="sh-code-sub">SHEET 01 / 03</div></div>
+          <div class="sh-code-num">CG-01</div>
+        </div>
+      </header>
+
+      <div class="hero-pill">
+        <span class="hero-pill-text">We Make The Things That Have Never Been Made Before</span>
+        <span class="hero-pill-meta">CASEGOODSOMAHA.COM · REV 05</span>
+      </div>
+
+      <!-- 01 / CORE 6-COLOR BAUHAUS PALETTE -->
+      <div class="sec">
+        <div class="sec-head bg-orange">
+          <span>01 / Core 6-Color Bauhaus Palette &amp; Surface Tints</span>
+          <span class="sec-head-r">STRICT HEX ONLY · INTEGRATED CARD SYSTEM</span>
+        </div>
+        <div class="sec-body">
+          <div class="swatch-grid">
+            <div class="swatch">
+              <div class="swatch-top bg-orange">
+                <div class="swatch-tag">PILLAR 01 · --CG-ORANGE</div>
+                <div class="swatch-row"><span class="swatch-name">Bauhaus Orange</span><span class="swatch-hex">#EF6922</span></div>
+              </div>
+              <div class="swatch-bot">
+                <div class="swatch-spec"><span>RGB 239, 105, 34<br/>CMYK 0 / 56 / 86 / 6</span><span>INK ■ #000000</span></div>
+                Methodology (01) header, active tabs, A-series sheet banners, Section A bubbles &amp; primary CTA hover.
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-top bg-blue">
+                <div class="swatch-tag">PILLAR 02 · --CG-BLUE</div>
+                <div class="swatch-row"><span class="swatch-name">Fabrication Blue</span><span class="swatch-hex">#27AAE0</span></div>
+              </div>
+              <div class="swatch-bot">
+                <div class="swatch-spec"><span>RGB 39, 170, 224<br/>CMYK 83 / 24 / 0 / 12</span><span>INK ■ #000000</span></div>
+                Selected Work (02) header, Process Step 03, Visualizer Material bar, Section B bubbles, /card CALL &amp; theme-color.
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-top bg-yellow">
+                <div class="swatch-tag">PILLAR 03 · --CG-YELLOW</div>
+                <div class="swatch-row"><span class="swatch-name">Flex Yellow</span><span class="swatch-hex">#FDCB33</span></div>
+              </div>
+              <div class="swatch-bot">
+                <div class="swatch-spec"><span>RGB 253, 203, 51<br/>CMYK 0 / 20 / 80 / 1</span><span>INK ■ #000000</span></div>
+                Capabilities (03) header, Trade &amp; Google Sign-In pills, Section C bubbles, 2700K sconce dot &amp; CAD shop note pills.
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-top bg-gray">
+                <div class="swatch-tag">PILLAR 04 · --CG-GRAY</div>
+                <div class="swatch-row"><span class="swatch-name">CAD Neutral Gray</span><span class="swatch-hex">#CBCBCB</span></div>
+              </div>
+              <div class="swatch-bot">
+                <div class="swatch-spec"><span>RGB 203, 203, 203<br/>CMYK 0 / 0 / 0 / 20</span><span>INK ■ #000000</span></div>
+                Process &amp; Trade (04) header, nested CAD card bars, Spec Key headers, Detail Lens badges, mortise wall slots &amp; dividers.
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-top bg-black">
+                <div class="swatch-tag" style="color:var(--cg-yellow);">PILLAR 05 · 06 · --CG-BLACK</div>
+                <div class="swatch-row"><span class="swatch-name">Drafting Black</span><span class="swatch-hex">#000000</span></div>
+              </div>
+              <div class="swatch-bot">
+                <div class="swatch-spec"><span>RGB 0, 0, 0<br/>CMYK 0 / 0 / 0 / 100</span><span>INK □ #FFF + ACCENTS</span></div>
+                Primary ink, 1.5px/1px strokes, Cover hero pill, Inquiry (05) &amp; Visualizer (06) bars, elevation headers &amp; inverted CTA hover.
+              </div>
+            </div>
+            <div class="swatch">
+              <div class="swatch-top" style="background:#fff;">
+                <div class="swatch-tag">BASE CANVAS · --CG-WHITE</div>
+                <div class="swatch-row"><span class="swatch-name">Canvas White</span><span class="swatch-hex">#FFFFFF</span></div>
+              </div>
+              <div class="swatch-bot">
+                <div class="swatch-spec"><span>RGB 255, 255, 255<br/>CMYK 0 / 0 / 0 / 0</span><span>INK ■ #000000</span></div>
+                Primary page canvas, mortise wall backdrop, architectural drawing sheets, viewport interiors &amp; card bodies.
+              </div>
+            </div>
+          </div>
+
+          <div class="neutrals-strip">
+            <div>
+              PAPER NEUTRALS:
+              <span class="neutral-pill"><span class="neutral-dot" style="background:#F7F5F0;"></span>#F7F5F0</span>
+              <span class="neutral-pill"><span class="neutral-dot" style="background:#F6F6F6;"></span>#F6F6F6</span>
+              <span class="neutral-pill"><span class="neutral-dot" style="background:#FAFAFA;"></span>#FAFAFA</span>
+            </div>
+            <div>OPACITY TINTS: /15 · /20 · /35 FILLS &nbsp;|&nbsp; BLACK/15..50 HAIRLINES</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 / LIVE SURFACES, CAD PATTERNS & 6 VISUALIZER MATERIALS -->
+      <div class="sec">
+        <div class="sec-head bg-blue">
+          <span>02 / Live Surfaces, CAD Patterns &amp; 6 Visualizer Materials</span>
+          <span class="sec-head-r">BALTIC BIRCH · CAD GRIDS · REAL TIMBER TEXTURES</span>
+        </div>
+        <div class="sec-body">
+          <div class="surf-grid">
+            <div>
+              <div class="surf-box"><img src="/assets/textures/baltic-birch-grain.webp" style="width:100%;height:100%;object-fit:cover;opacity:0.78;" /></div>
+              <div class="surf-title">Baltic Birch Toolbar</div>
+              <div class="surf-sub">#EADBC4 · BALTIC-BIRCH-GRAIN</div>
+              <div class="surf-desc">Mortise Wall dropdown &amp; placed pieces with 36% white wash at rest.</div>
+            </div>
+            <div>
+              <div class="surf-box cad-grid-bg"><span class="surf-badge">.cad-grid-bg</span></div>
+              <div class="surf-title">CAD Drafting Grid</div>
+              <div class="surf-sub">24×24PX · 5% BLACK ON #FFF</div>
+              <div class="surf-desc">Light architectural sheet backdrop for elevations &amp; spec stages.</div>
+            </div>
+            <div>
+              <div class="surf-box cad-hatch-bg"><span class="surf-badge">.cad-hatch-bg</span></div>
+              <div class="surf-title">Architectural Hatch</div>
+              <div class="surf-sub">-45° · 12PX · 4% BLACK</div>
+              <div class="surf-desc">Diagonal CAD section hatch texture for technical accents &amp; cut zones.</div>
+            </div>
+            <div>
+              <div class="surf-box cad-dark-bg">
+                <span style="position:absolute;top:5px;left:6px;font-family:var(--mono);font-size:7.2px;color:var(--cg-yellow);">#0D1117</span>
+                <span style="position:absolute;right:6px;bottom:5px;font-family:var(--mono);font-size:7px;color:var(--cg-blue);">.cad-grid-dark · 7%</span>
+              </div>
+              <div class="surf-title">CAD Blueprint Dark</div>
+              <div class="surf-sub">#0D1117 · 24PX · 7% WHITE</div>
+              <div class="surf-desc">Dark Rhino CAD inspection modals &amp; fullscreen blueprint views.</div>
+            </div>
+          </div>
+
+          <div style="margin-top:11px;font-family:var(--mono);font-size:8px;letter-spacing:0.08em;color:#555;">
+            CONCEPT VISUALIZER (PILLAR 06) — 6 CURATED LIVE MATERIAL TEXTURES
+          </div>
+          <div class="mat-grid">
+            <div class="mat-card"><img class="mat-img" src="/assets/textures/american-black-walnut.jpg" /><div class="mat-txt"><div class="mat-name">Black Walnut</div><div class="mat-desc">Dark chocolate heartwood</div></div></div>
+            <div class="mat-card"><img class="mat-img" src="/assets/textures/rift-white-oak.jpg" /><div class="mat-txt"><div class="mat-name">Rift White Oak</div><div class="mat-desc">Pale raw wheat-straw</div></div></div>
+            <div class="mat-card"><img class="mat-img" src="/assets/textures/hard-white-maple.jpg" /><div class="mat-txt"><div class="mat-name">Hard White Maple</div><div class="mat-desc">Bright creamy blonde</div></div></div>
+            <div class="mat-card"><img class="mat-img" src="/assets/textures/ebonized-blackened-ash.jpg" /><div class="mat-txt"><div class="mat-name">Ebonized Ash</div><div class="mat-desc">Matte jet-black open grain</div></div></div>
+            <div class="mat-card"><img class="mat-img" src="/assets/textures/matte-hpl-baltic-birch.jpg" /><div class="mat-txt"><div class="mat-name">Matte HPL + Ply</div><div class="mat-desc">Matte laminate + birch edge</div></div></div>
+            <div class="mat-card"><div class="mat-img" style="background:var(--cg-orange);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-weight:700;font-size:8.5px;">#EF6922</div><div class="mat-txt"><div class="mat-name">Custom / Exotic</div><div class="mat-desc">Custom timber, metal, stone</div></div></div>
+          </div>
+
+          <div class="rule-bar">
+            <span>COLOR RULE: #000000 INK MANDATORY ON ORANGE, BLUE, YELLOW &amp; GRAY · #FFFFFF + ACCENTS ON BLACK</span>
+            <span>ZERO UI GRADIENTS</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>CASEGOODS · HANDCRAFTED IN OMAHA, NEBRASKA</span>
+      <img src="/assets/brand_icons_bc.png" alt="studio icons" />
+      <span>402-830-8782 · CASEGOODSOMAHA.COM</span>
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SHEET 02 / 03 — CG-02 · TYPE & MORTISE WALL (UPDATED TO REV 05 FONTS) -->
+  <!-- ===================================================================== -->
+  <section class="sheet" id="sheet-2">
+    <div>
+      <header class="sheet-header">
+        <div class="sh-logo">
+          <img class="lockup-mark" src="/assets/logo_mark.png" alt="CG" />
+          <div class="lockup-text">
+            <div class="lockup-word">casegoods</div>
+            <div class="lockup-subrow">
+              <span class="lockup-sub">maker of things</span>
+              <img class="lockup-icons" src="/assets/brand_icons_bc.png" alt="" />
+            </div>
+          </div>
+        </div>
+        <div class="sh-meta"><div class="sh-k">DOCUMENT · DWG-CG-BRAND</div><div class="sh-v">Brand &amp; Web Standards</div></div>
+        <div class="sh-meta"><div class="sh-k">SHEET SERIES</div><div class="sh-v">Type &amp; Mortise Wall</div></div>
+        <div class="sh-meta"><div class="sh-k">SHOP TOLERANCE</div><div class="sh-v">± 1/32" · Decimal 2D</div></div>
+        <div class="sh-code">
+          <div class="sh-code-left"><div class="sh-code-bar"></div><div class="sh-code-sub">SHEET 02 / 03</div></div>
+          <div class="sh-code-num">CG-02</div>
+        </div>
+      </header>
+
+      <!-- 03 / TYPOGRAPHY (REV 05 BESPOKE STUDIO FONTS) -->
+      <div class="sec">
+        <div class="sec-head bg-yellow">
+          <span>03 / Typography, Fluid Hero &amp; CAD Tracking Classes</span>
+          <span class="sec-head-r">CASEGOODS STUDIO SANS · CASEGOODS STUDIO MONO</span>
+        </div>
+        <div class="sec-body">
+          <div class="type-two">
+            <div>
+              <div class="type-hero">Aa Bb <span style="color:var(--cg-orange);">casegoods</span></div>
+              <div style="font-family:var(--mono);font-size:7.6px;color:#555;margin-bottom:4px;">
+                PRIMARY TYPEFACE — CASEGOODS STUDIO SANS (.OTF / .WOFF2 · WEIGHTS 300 / 400 / 600)
+              </div>
+              <div class="type-charset">
+                ABCDEFGHIJKLMNOPQRSTUVWXYZ / abcdefghijklmnopqrstuvwxyz / 0123456789
+              </div>
+              <div class="spec-row">
+                <span class="spec-pill bg-black" style="color:#fff;">PRIMARY</span>
+                <span style="font-weight:600;">Casegoods Studio Sans</span>
+                <span style="color:#555;">Hero (300), body (400), headers (600)</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-pill">CAD MONO</span>
+                <span style="font-family:var(--mono);font-weight:700;font-size:8.2px;">Casegoods Studio Mono</span>
+                <span style="color:#555;">400/700 · Mortise, DWG, ⅛–⅞ fractions</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-pill">FALLBACK</span>
+                <span style="font-weight:400;">Montserrat / Questrial</span>
+                <span style="color:#555;">Web geometric sans fallback stack</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-pill">HERO H1</span>
+                <span>Fluid 3.45cqw (300)</span>
+                <span style="color:#555;">Single-Line Title Case, 0.02em tracking</span>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-family:var(--mono);font-size:7.8px;color:#555;letter-spacing:0.08em;margin-bottom:6px;">
+                LIVE CAD LETTER-SPACING CLASSES &amp; STUDIO MONO SPECIMEN
+              </div>
+              <div class="track-pill">
+                <span style="font-weight:600;letter-spacing:0.03em;">Handcrafted In Omaha</span>
+                <span class="track-code">.tracking-cad-tight · 0.03em</span>
+              </div>
+              <div class="track-pill">
+                <span style="font-weight:600;letter-spacing:0.05em;">01 / Design &amp; Methodology</span>
+                <span class="track-code">.tracking-cad · 0.05em</span>
+              </div>
+              <div class="track-pill">
+                <span style="font-family:var(--mono);font-size:9px;letter-spacing:0.12em;">DWG-CG-001 / ± 1/32" · R ¼"</span>
+                <span class="track-code">.tracking-cad-wide · 0.12em</span>
+              </div>
+              <div class="voice-list">
+                <div><span class="dot-sq" style="background:var(--cg-orange);"></span><strong>Logo Lockup Only · all lowercase:</strong> Brand wordmark (<em>casegoods</em>, <em>maker of things</em>) strictly lowercase inside the logo only.</div>
+                <div><span class="dot-sq" style="background:var(--cg-black);"></span><strong>Studio Sans · Title Case (Every Word Capitalized):</strong> Hero statement, Studio Index, card &amp; section headers, CAD titles, buttons &amp; UI labels.</div>
+                <div><span class="dot-sq" style="background:var(--cg-blue);"></span><strong>Studio Mono · ALL UPPERCASE:</strong> DWG codes, hex values, sheet numbers, pills &amp; dimensions (<em>⅛–⅞</em>) — literal case for filenames, CSS &amp; emails.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 04 / INTEGRATED CARD ANATOMY, MORTISE WALL & TOLERANCES -->
+      <div class="sec">
+        <div class="sec-head bg-gray">
+          <span>04 / Integrated Card Anatomy, Mortise Wall &amp; Tolerances</span>
+          <span class="sec-head-r">9PX RADIUS · 7 PIECES · PROPS · 2700K–5000K LIGHTING</span>
+        </div>
+        <div class="sec-body">
+          <div class="anat-grid">
+            <div class="anat-card">
+              <div class="anat-h">CONCENTRIC ARC &amp; CG</div>
+              <div style="display:flex;align-items:center;justify-content:space-around;padding:6px 0;">
+                <div style="width:66px;height:66px;border:1.5px solid #000;border-radius:12px;display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:7px;text-align:center;line-height:1.4;border-style:dashed;">R_out =<br/>R_in + t</div>
+                <img src="/assets/logo_mark.png" style="width:52px;height:52px;display:block;" alt="CG mark" />
+              </div>
+              <div style="font-size:7.6px;line-height:1.35;color:#444;margin-top:6px;">
+                <strong style="color:var(--cg-orange);font-family:var(--mono);">CLEARSPACE ≥ HEIGHT OF "C"</strong><br/>
+                Shared arc center on CG mark, borders &amp; nested cards.
+              </div>
+            </div>
+
+            <div class="anat-card">
+              <div class="anat-h">LIVE CARD ANATOMY (2026)</div>
+              <div style="border:1.5px solid #000;border-radius:9px;overflow:hidden;margin:4px 0;">
+                <div style="background:var(--cg-blue);border-bottom:1.5px solid #000;padding:4px 8px;display:flex;justify-content:space-between;font-family:var(--mono);font-weight:700;font-size:7.2px;">
+                  <span>02 / INTEGRATED BAR</span><span>FLUSH</span>
+                </div>
+                <div style="padding:7px;background:#fff;">
+                  <div style="border:1px solid #000;border-radius:6px;overflow:hidden;">
+                    <div style="background:var(--cg-gray);border-bottom:1px solid #000;padding:3px 6px;font-family:var(--mono);font-size:6.8px;">NESTED CARD (1PX · R=9PX)</div>
+                    <div style="padding:5px 6px;font-family:var(--mono);font-size:6.8px;color:#444;">FLAT · 0PX CARD SHADOW</div>
+                  </div>
+                </div>
+              </div>
+              <div style="font-size:7.6px;line-height:1.35;color:#444;margin-top:5px;">
+                <strong style="color:var(--cg-orange);font-family:var(--mono);">FLUSH HEADERS · ZERO CARD SHADOW</strong><br/>
+                Outer 1.5px / nested 1px. Soft shadow on floating dropdowns only.
+              </div>
+            </div>
+
+            <div class="anat-card">
+              <div class="anat-h">MORTISE WALL — 7 PIECES, PROPS &amp; LIGHTING</div>
+              <div class="mortise-grid">
+                <div class="m-chip"><span style="font-family:var(--sans);font-weight:600;">Hook</span><span>1×1 · W 1-6</span></div>
+                <div class="m-chip"><span style="font-family:var(--sans);font-weight:600;">Shelf+Rod</span><span>5×2 · W 4-9</span></div>
+                <div class="m-chip"><span style="font-family:var(--sans);font-weight:600;">Cabinet</span><span>5×3 · W4-10 H2-6</span></div>
+                <div class="m-chip"><span style="font-family:var(--sans);font-weight:600;">Open Cube</span><span>4×3 · W3-8 H2-5</span></div>
+                <div class="m-chip"><span style="font-family:var(--sans);font-weight:600;">Wall Shelf</span><span>5×2 · W 3-10</span></div>
+                <div class="m-chip"><span style="font-family:var(--sans);font-weight:600;">Book Shelf</span><span>5×2 · W 4-10</span></div>
+                <div class="m-chip" style="grid-column:span 2;background:var(--cg-paper);"><span style="font-family:var(--sans);font-weight:600;">Wall Sconce 4×1 (W 2-8)</span><span>CLICK CANVAS · PROPS: OFF/ON</span></div>
+              </div>
+              <div class="kelvin-row">
+                <span class="k-pill"><span class="k-dot" style="background:#ccc;"></span>OFF</span>
+                <span class="k-pill"><span class="k-dot" style="background:#FDCB33;"></span>2700K</span>
+                <span class="k-pill"><span class="k-dot" style="background:#FFE7A3;"></span>3000K</span>
+                <span class="k-pill"><span class="k-dot" style="background:#E3F0FB;"></span>4000K</span>
+                <span class="k-pill"><span class="k-dot" style="background:#8DD6F7;"></span>5000K</span>
+              </div>
+              <div style="font-size:7.6px;line-height:1.35;color:#444;margin-top:5px;">
+                <strong style="color:var(--cg-orange);font-family:var(--mono);">DESKTOP FULL + MOBILE 7×9 INTERACTIVE</strong><br/>
+                Mobile exposes 4 pieces (Hook, Wall Shelf, Open Cube, Cab) + Rearrange/Clear.
+              </div>
+            </div>
+          </div>
+
+          <div class="kv-grid">
+            <div>
+              <div class="kv-row"><span class="kv-k">Shop / Rhino Tolerance</span><span class="kv-v">± 1/32" FRACTIONAL / 0.00" 2D CAD</span></div>
+              <div class="kv-row"><span class="kv-k">Signature Corner Radius</span><span class="kv-v">9PX (--radius-cg) · 11PX SHEET FRAME</span></div>
+              <div class="kv-row"><span class="kv-k">Control &amp; Card Radii</span><span class="kv-v">6PX TOOLBAR · 7PX JOINERY · 22-26PX /card</span></div>
+              <div class="kv-row"><span class="kv-k">Stroke Hierarchy</span><span class="kv-v">1.5PX OUTER/HEADER · 1PX NESTED · 0.75PX FINE</span></div>
+              <div class="kv-row"><span class="kv-k">Shadow Policy</span><span class="kv-v">0PX CARDS · 0 12PX 28PX #00000029 DROPDOWNS</span></div>
+            </div>
+            <div>
+              <div class="kv-row"><span class="kv-k">Layout Containers</span><span class="kv-v">1152PX STUDIO · 3.5:2 /card · 16:9 PREVIEW</span></div>
+              <div class="kv-row"><span class="kv-k">Sticky Studio Header</span><span class="kv-v">DYNAMIC PILLAR INDEX + LOGO + BLACK CTA</span></div>
+              <div class="kv-row"><span class="kv-k">Scrollbar Spec</span><span class="kv-v">6PX · #F1F1F1 TRACK · #000 THUMB → #EF6922</span></div>
+              <div class="kv-row"><span class="kv-k">Mortise Canvas Layer</span><span class="kv-v">FIXED Z-0 CANVAS · POINTER-THROUGH MARGINS</span></div>
+              <div class="kv-row"><span class="kv-k">Mobile Cover CTAs</span><span class="kv-v">COMPACT 8PX RADIUS: STUDIO / WORK / VISUALIZE</span></div>
+            </div>
+          </div>
+
+          <div class="rule-bar">
+            <span>UI ARCHITECTURE: INTEGRATED FLUSH HEADERS ON ALL OUTER &amp; NESTED CARDS · NO DETACHED TITLE BARS</span>
+            <span>R=9PX · 1.5PX STROKE</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>CASEGOODS · HANDCRAFTED IN OMAHA, NEBRASKA</span>
+      <img src="/assets/brand_icons_bc.png" alt="studio icons" />
+      <span>402-830-8782 · CASEGOODSOMAHA.COM</span>
+    </footer>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- SHEET 03 / 03 — CG-03 · CAD · PILLARS · ASSETS (REV 05)               -->
+  <!-- ===================================================================== -->
+  <section class="sheet" id="sheet-3">
+    <div>
+      <header class="sheet-header">
+        <div class="sh-logo">
+          <img class="lockup-mark" src="/assets/logo_mark.png" alt="CG" />
+          <div class="lockup-text">
+            <div class="lockup-word">casegoods</div>
+            <div class="lockup-subrow">
+              <span class="lockup-sub">maker of things</span>
+              <img class="lockup-icons" src="/assets/brand_icons_bc.png" alt="" />
+            </div>
+          </div>
+        </div>
+        <div class="sh-meta"><div class="sh-k">DOCUMENT · DWG-CG-BRAND</div><div class="sh-v">Brand &amp; Web Standards</div></div>
+        <div class="sh-meta"><div class="sh-k">SHEET SERIES</div><div class="sh-v">CAD · Pillars · Assets</div></div>
+        <div class="sh-meta"><div class="sh-k">DRAWING FORMAT</div><div class="sh-v">A-Series · 6 Pillars</div></div>
+        <div class="sh-code">
+          <div class="sh-code-left"><div class="sh-code-bar"></div><div class="sh-code-sub">SHEET 03 / 03</div></div>
+          <div class="sh-code-num">CG-03</div>
+        </div>
+      </header>
+
+      <!-- 05 / ARCHITECTURAL CAD SHEET STANDARD -->
+      <div class="sec">
+        <div class="sec-head bg-orange">
+          <span>05 / Architectural CAD Sheet Standard (A-101 – A-103)</span>
+          <span class="sec-head-r">ELEVATIONS · SECTIONS · SPECIFICATION SCHEDULE</span>
+        </div>
+        <div class="sec-body">
+          <div class="cad-two">
+            <div>
+              <div style="font-family:var(--mono);font-size:7.6px;color:#555;letter-spacing:0.08em;margin-bottom:6px;">
+                A-101 LANDSCAPE SHEET ARCHITECTURE
+              </div>
+              <div style="border:1.5px solid #000;border-radius:8px;padding:7px;background:#fff;">
+                <div style="display:grid;grid-template-columns:1.1fr 0.9fr 1fr 0.9fr 0.7fr;border:1px solid #000;border-radius:4px;overflow:hidden;font-family:var(--sans);font-weight:600;font-size:6.8px;letter-spacing:0.03em;margin-bottom:5px;">
+                  <div style="padding:4px 5px;border-right:1px solid #000;"><span style="font-weight:400;">cg · casegoods</span><br/><span style="color:#666;font-weight:400;">maker of things</span></div>
+                  <div style="padding:4px 5px;border-right:1px solid #000;">Project · DWG-CG</div>
+                  <div style="padding:4px 5px;border-right:1px solid #000;">Elevations &amp; Secs</div>
+                  <div style="padding:4px 5px;border-right:1px solid #000;">Decimal · 2D CAD</div>
+                  <div style="padding:4px 5px;background:#000;color:#fff;text-align:right;"><span style="color:var(--cg-yellow);font-family:var(--mono);font-weight:400;">SH 01/03</span><br/><span style="font-family:var(--mono);font-weight:400;font-size:8px;">A-101</span></div>
+                </div>
+                <div style="background:var(--cg-orange);border:1px solid #000;border-radius:4px;padding:3px 7px;display:flex;justify-content:space-between;font-family:var(--sans);font-weight:600;font-size:7.2px;letter-spacing:0.02em;margin-bottom:5px;">
+                  <span>A-101 / Architectural Elevations, Sections &amp; Spec Schedule</span><span>Omaha Studio</span>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1.65fr;gap:5px;margin-bottom:5px;">
+                  <div style="border:1px solid #000;border-radius:4px;overflow:hidden;">
+                    <div style="background:#000;color:#fff;padding:2px 6px;display:flex;justify-content:space-between;font-family:var(--sans);font-weight:600;font-size:6.8px;letter-spacing:0.02em;"><span>01 / Elevation A</span><span style="color:var(--cg-orange);font-family:var(--mono);font-weight:400;letter-spacing:0.04em;">32.00" W</span></div>
+                    <div style="height:44px;display:flex;align-items:center;justify-content:center;position:relative;">
+                      <div style="width:60%;height:24px;border:1px solid #000;"></div>
+                      <span style="position:absolute;top:5px;background:var(--cg-orange);border:1px solid #000;border-radius:50%;width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:600;font-size:8px;line-height:1;">a</span>
+                    </div>
+                  </div>
+                  <div style="border:1px solid #000;border-radius:4px;overflow:hidden;">
+                    <div style="background:#000;color:#fff;padding:2px 6px;display:flex;justify-content:space-between;font-family:var(--sans);font-weight:600;font-size:6.8px;letter-spacing:0.02em;"><span>02 / Elevation B</span><span style="color:var(--cg-blue);font-family:var(--mono);font-weight:400;letter-spacing:0.04em;">56.00" L</span></div>
+                    <div style="height:44px;display:flex;align-items:center;justify-content:center;position:relative;">
+                      <div style="width:76%;height:24px;border:1px solid #000;"></div>
+                      <span style="position:absolute;top:5px;left:22%;background:var(--cg-blue);border:1px solid #000;border-radius:50%;width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:600;font-size:8px;line-height:1;">b</span>
+                      <span style="position:absolute;top:5px;left:42%;background:var(--cg-yellow);border:1px solid #000;border-radius:50%;width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:600;font-size:8px;line-height:1;">c</span>
+                    </div>
+                  </div>
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1.45fr;gap:5px;">
+                  <div style="border:1px solid #000;border-radius:4px;overflow:hidden;font-family:var(--mono);font-size:6.2px;">
+                    <div style="background:var(--cg-orange);border-bottom:1px solid #000;padding:2px 5px;font-family:var(--sans);font-weight:600;font-size:6.8px;letter-spacing:0.02em;">03 / Sec A</div>
+                    <div style="padding:5px;height:38px;">SLATS</div>
+                  </div>
+                  <div style="border:1px solid #000;border-radius:4px;overflow:hidden;font-family:var(--mono);font-size:6.2px;">
+                    <div style="background:var(--cg-blue);border-bottom:1px solid #000;padding:2px 5px;font-family:var(--sans);font-weight:600;font-size:6.8px;letter-spacing:0.02em;">04 / Sec B</div>
+                    <div style="padding:5px;height:38px;">L-LEG</div>
+                  </div>
+                  <div style="border:1px solid #000;border-radius:4px;overflow:hidden;font-family:var(--mono);font-size:6.2px;">
+                    <div style="background:var(--cg-yellow);border-bottom:1px solid #000;padding:2px 5px;font-family:var(--sans);font-weight:600;font-size:6.8px;letter-spacing:0.02em;">05 / Sec C</div>
+                    <div style="padding:5px;height:38px;">TENON</div>
+                  </div>
+                  <div style="border:1px solid #000;border-radius:4px;overflow:hidden;font-family:var(--mono);font-size:6.2px;">
+                    <div style="background:var(--cg-gray);border-bottom:1px solid #000;padding:2px 5px;font-family:var(--sans);font-weight:600;font-size:6.8px;letter-spacing:0.02em;">06 / Spec Key</div>
+                    <div style="padding:4px 5px;height:38px;display:flex;flex-direction:column;justify-content:space-between;">
+                      <span>TIMBER · JOINERY</span>
+                      <span style="background:var(--cg-yellow);border:1px solid #000;border-radius:3px;padding:1px 4px;font-weight:700;text-align:center;">¼" ROUNDOVER · DRY-FIT</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex;gap:14px;align-items:center;margin-top:7px;font-family:var(--mono);font-size:7.2px;">
+                <span style="color:#555;">CALLOUT LINKAGE:</span>
+                <span style="display:inline-flex;align-items:center;gap:4px;"><strong style="background:var(--cg-orange);border:1px solid #000;border-radius:50%;width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:600;font-size:8px;line-height:1;">a</strong> section a (#EF6922)</span>
+                <span style="display:inline-flex;align-items:center;gap:4px;"><strong style="background:var(--cg-blue);border:1px solid #000;border-radius:50%;width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:600;font-size:8px;line-height:1;">b</strong> section b (#27AAE0)</span>
+                <span style="display:inline-flex;align-items:center;gap:4px;"><strong style="background:var(--cg-yellow);border:1px solid #000;border-radius:50%;width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--sans);font-weight:600;font-size:8px;line-height:1;">c</strong> section c (#FDCB33)</span>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-family:var(--mono);font-size:7.6px;color:#555;letter-spacing:0.08em;margin-bottom:6px;">
+                CAD LINE-WEIGHT &amp; DRAFTING RULES
+              </div>
+              <div class="kv-row"><span class="kv-k">Sheet Frame</span><span class="kv-v">1.5PX SOLID #000 · CONTINUOUS BORDER</span></div>
+              <div class="kv-row"><span class="kv-k">Profile Cutline</span><span class="kv-v">1.25–1.5PX SOLID #000 (SILHOUETTE)</span></div>
+              <div class="kv-row"><span class="kv-k">Interior Joinery</span><span class="kv-v">0.85–1.0PX SOLID #000 (RAILS, SLATS)</span></div>
+              <div class="kv-row"><span class="kv-k">Hidden Tenons</span><span class="kv-v">0.75PX DASHED #555 (MORTISE/DOWELS)</span></div>
+              <div class="kv-row"><span class="kv-k">CAD Typography</span><span class="kv-v">TITLES: STUDIO SANS (TC) · DIMS: MONO (UC)</span></div>
+              <div class="kv-row"><span class="kv-k">Dimension Leaders</span><span class="kv-v">0.5PX #444 · ARROWS + STUDIO MONO</span></div>
+              <div class="kv-row"><span class="kv-k">Dual Units</span><span class="kv-v">0.00" 2D CAD · ± 1/32" / R ¼" SHOP</span></div>
+              <div class="kv-row"><span class="kv-k">Shop Note Pill</span><span class="kv-v">#FDCB33 FILL · 1PX #000 · SPEC KEY</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 06 / 6-PILLAR SITE ARCHITECTURE, VISUALIZER & LIVE ASSETS -->
+      <div class="sec">
+        <div class="sec-head bg-black">
+          <span>06 / 6-Pillar Site Architecture, Visualizer &amp; Live Assets</span>
+          <span class="sec-head-r" style="color:var(--cg-yellow);">CASEGOODSOMAHA.COM · /CARD · OFFICIAL FILES</span>
+        </div>
+        <div class="sec-body">
+          <div class="pillars-6">
+            <div class="p-card bg-orange"><div class="p-sub">01 · DWG-CG-001</div><div class="p-tit">Methodology</div></div>
+            <div class="p-card bg-blue"><div class="p-sub">02 · 5 PROJECTS</div><div class="p-tit">Selected Work</div></div>
+            <div class="p-card bg-yellow"><div class="p-sub">03 · SPEC-CG-003</div><div class="p-tit">Capabilities</div></div>
+            <div class="p-card bg-gray"><div class="p-sub">04 · TRADE CAD</div><div class="p-tit">Process</div></div>
+            <div class="p-card bg-black"><div class="p-sub" style="color:var(--cg-yellow);">05 · 8-SEC FORM</div><div class="p-tit">Inquiry</div></div>
+            <div class="p-card bg-black"><div class="p-sub" style="color:var(--cg-yellow);">06 · DWG-CG-006</div><div class="p-tit">Visualizer</div></div>
+          </div>
+
+          <div class="vis-3">
+            <div class="vis-box">
+              <div class="vis-h bg-yellow">VISUALIZER DIRECTIONS (6)</div>
+              <div class="vis-b">Bauhaus &amp; Color-Blocked · Architectural Minimalist · Sculptural &amp; Radiused · Mid-Century Low-Slung · Modular &amp; Structural · Custom</div>
+            </div>
+            <div class="vis-box">
+              <div class="vis-h bg-blue">MODES &amp; TEMPLATES (4)</div>
+              <div class="vis-b">Modes: 3D Realistic Render · 2D Elevation Sketch. Templates: Sculptural Wet Bar · Mortise Wall · Hi-Fi Console · Hidden Built-In</div>
+            </div>
+            <div class="vis-box">
+              <div class="vis-h bg-orange">JOINERY TAGS (12 · PICK UP TO 3)</div>
+              <div class="vis-b">Doors: Tambour, Pocket, Flush Inset, Open · Joinery: Fluted, Box Finger, Dovetail, 45° Waterfall · Hardware: Turned Pulls, Push-to-Open, 2700K LED</div>
+            </div>
+          </div>
+
+          <div style="font-family:var(--mono);font-size:7.6px;color:#555;letter-spacing:0.08em;margin-bottom:5px;">
+            OFFICIAL LIVE BRAND ASSET REGISTER (CLEARSPACE ≥ HEIGHT OF "C")
+          </div>
+          <div class="asset-two">
+            <div>
+              <div class="asset-row"><strong style="font-family:var(--mono);">casegoods_logo_1560.png</strong><span style="font-family:var(--mono);color:var(--cg-orange);">1560×368</span><span>Unified primary lockup — Cover, Studio Header &amp; A-series CAD</span></div>
+              <div class="asset-row"><strong style="font-family:var(--mono);">logo_mark.png</strong><span style="font-family:var(--mono);color:var(--cg-orange);">512×512</span><span>Concentric CG monogram — favicon, /card &amp; branding stamp</span></div>
+              <div class="asset-row"><strong style="font-family:var(--mono);">brand_icons_bc.png</strong><span style="font-family:var(--mono);color:var(--cg-orange);">777×140</span><span>4-icon studio strip (chair, cabinetry, timber end-grain, orange bolt)</span></div>
+              <div class="asset-row"><strong style="font-family:var(--mono);">CasegoodsStudioSans</strong><span style="font-family:var(--mono);color:var(--cg-orange);">300/400/600</span><span>Bespoke primary studio sans (.otf / .woff2 · 89 glyphs · GPOS kern)</span></div>
+              <div class="asset-row"><strong style="font-family:var(--mono);">CasegoodsStudioMono</strong><span style="font-family:var(--mono);color:var(--cg-orange);">400 / 700</span><span>Bespoke architectural CAD mono (.otf / .woff2 · 121 glyphs · ⅛–⅞)</span></div>
+            </div>
+            <div class="contact-card">
+              <div style="font-family:var(--sans);font-weight:600;font-size:10.5px;letter-spacing:0.03em;margin-bottom:4px;">Josh Heinke / Maker Of Things</div>
+              <div style="font-family:var(--mono);font-size:8px;">402-830-8782 · OMAHA, NEBRASKA</div>
+              <div style="font-family:var(--mono);font-size:8px;color:var(--cg-orange);font-weight:700;">josh@casegoodsomaha.com</div>
+              <div style="font-family:var(--mono);font-size:8px;">casegoodsomaha.com · /card</div>
+              <div style="font-family:var(--mono);font-size:7.6px;color:#666;margin-top:3px;">DWG-CG-BRAND · REV 05</div>
+            </div>
+          </div>
+
+          <div class="rule-bar">
+            <span>DELIVERABLE GOVERNANCE: USE UNIFIED CASEGOODS_LOGO_1560.PNG + STUDIO FONTS EVERYWHERE · NEVER OUTLINE WORDMARK</span>
+            <span>DWG-CG-BRAND · REV 05</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="sheet-footer">
+      <span>CASEGOODS · HANDCRAFTED IN OMAHA, NEBRASKA</span>
+      <img src="/assets/brand_icons_bc.png" alt="studio icons" />
+      <span>402-830-8782 · CASEGOODSOMAHA.COM</span>
+    </footer>
+  </section>
+
+</body>
+</html>

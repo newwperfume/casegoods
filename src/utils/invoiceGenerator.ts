@@ -599,7 +599,7 @@ export function generateInvoiceSvg(
   const L = INVOICE_LAYOUT;
   const S = L.svgScale;
   const p = (pt: number) => +(pt * S).toFixed(2);
-  const fontStack = `'Nexa Light', 'Montserrat', 'Questrial', sans-serif`;
+  const fontStack = `'Casegoods Studio Sans', 'Montserrat', 'Questrial', sans-serif`;
 
   const logoMainB64 = `data:image/png;base64,${uint8ToBase64(assets.logoMainPng)}`;
   const logoIconsB64 = `data:image/png;base64,${uint8ToBase64(assets.logoIconsPng)}`;
@@ -794,7 +794,7 @@ export function generateInvoiceSvg(
   <defs>
     <style type="text/css"><![CDATA[
       @font-face {
-        font-family: 'Nexa Light';
+        font-family: 'Casegoods Studio Sans';
         src: url('${nexaFontB64}') format('opentype');
         font-weight: 100 900;
         font-style: normal;

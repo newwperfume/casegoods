@@ -102,10 +102,10 @@ export const KitchenDrawingsViewer: React.FC = () => {
           <button
             type="button"
             onClick={handleBackToStudio}
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-[9px] border border-black bg-white text-black text-[0.72rem] tracking-cad uppercase hover:bg-black hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-[9px] border border-black bg-white text-black text-[0.72rem] tracking-cad capitalize hover:bg-black hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>BACK TO STUDIO</span>
+            <span>Back To Studio</span>
           </button>
 
           <img
@@ -118,10 +118,10 @@ export const KitchenDrawingsViewer: React.FC = () => {
           <a
             href={COMBINED_PDF_URL}
             download="casegoods-kitchen-submittal-A101-A103.pdf"
-            className="inline-flex items-center gap-2 px-4 py-2 rounded-[9px] border border-black bg-[#FDCB33] text-black text-[0.72rem] tracking-cad uppercase font-medium hover:bg-black hover:text-white transition-colors whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-[9px] border border-black bg-[#FDCB33] text-black text-[0.72rem] tracking-cad capitalize font-medium hover:bg-black hover:text-white transition-colors whitespace-nowrap shrink-0"
           >
             <FileText className="w-3.5 h-3.5" />
-            <span>DOWNLOAD ALL 3 (PDF)</span>
+            <span>Download All 3 (PDF)</span>
           </a>
         </header>
 
@@ -129,11 +129,11 @@ export const KitchenDrawingsViewer: React.FC = () => {
         <div
           className={`w-full ${activeSheet.pillarBg} text-black border border-black rounded-[9px] px-5 py-3 flex flex-wrap items-center justify-between gap-2`}
         >
-          <span className="text-[0.80rem] sm:text-[0.86rem] tracking-cad uppercase font-medium">
+          <span className="text-[0.80rem] sm:text-[0.86rem] tracking-cad capitalize font-medium">
             {activeSheet.code} / RESIDENTIAL KITCHEN — {activeSheet.title}
           </span>
-          <span className="text-[0.72rem] tracking-cad uppercase font-medium">
-            4800 × 3000 PNG · VECTOR PDF
+          <span className="text-[0.72rem] tracking-cad capitalize font-medium">
+            4800 × 3000 PNG · Vector PDF
           </span>
         </div>
 
@@ -149,7 +149,7 @@ export const KitchenDrawingsViewer: React.FC = () => {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveIndex(idx)}
-                  className={`px-4 py-2 rounded-[9px] border border-black text-[0.72rem] tracking-cad uppercase transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`px-4 py-2 rounded-[9px] border border-black text-[0.72rem] tracking-cad capitalize transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     isSelected
                       ? `${sheet.pillarBg} text-black font-medium`
                       : 'bg-white text-black hover:bg-[#CBCBCB]/40'
@@ -167,24 +167,24 @@ export const KitchenDrawingsViewer: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setViewMode('branded')}
-                className={`px-3 py-2 text-[0.70rem] tracking-cad uppercase transition-colors cursor-pointer whitespace-nowrap ${
+                className={`px-3 py-2 text-[0.70rem] tracking-cad capitalize transition-colors cursor-pointer whitespace-nowrap ${
                   viewMode === 'branded'
                     ? 'bg-black text-white font-medium'
                     : 'bg-white text-black hover:bg-[#CBCBCB]/40'
                 }`}
               >
-                CASEGOODS STYLE
+                casegoods Style
               </button>
               <button
                 type="button"
                 onClick={() => setViewMode('original')}
-                className={`px-3 py-2 text-[0.70rem] tracking-cad uppercase border-l border-black transition-colors cursor-pointer whitespace-nowrap ${
+                className={`px-3 py-2 text-[0.70rem] tracking-cad capitalize border-l border-black transition-colors cursor-pointer whitespace-nowrap ${
                   viewMode === 'original'
                     ? 'bg-[#CBCBCB] text-black font-medium'
                     : 'bg-white text-black hover:bg-[#CBCBCB]/40'
                 }`}
               >
-                ORIGINAL
+                Original
               </button>
             </div>
 
@@ -209,7 +209,7 @@ export const KitchenDrawingsViewer: React.FC = () => {
             <button
               type="button"
               onClick={() => setZoom(1)}
-              className="px-3 py-2 rounded-[9px] border border-black bg-white text-black text-[0.70rem] tracking-cad uppercase tabular-nums hover:bg-[#CBCBCB] transition-colors cursor-pointer"
+              className="px-3 py-2 rounded-[9px] border border-black bg-white text-black text-[0.70rem] tracking-cad capitalize tabular-nums hover:bg-[#CBCBCB] transition-colors cursor-pointer"
               title="Reset zoom"
             >
               {Math.round(zoom * 100)}%
@@ -218,16 +218,16 @@ export const KitchenDrawingsViewer: React.FC = () => {
             <button
               type="button"
               onClick={() => setIsFullscreen(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[9px] border border-black bg-white text-black text-[0.70rem] tracking-cad uppercase hover:bg-black hover:text-white transition-colors cursor-pointer whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[9px] border border-black bg-white text-black text-[0.70rem] tracking-cad capitalize hover:bg-black hover:text-white transition-colors cursor-pointer whitespace-nowrap"
             >
               <Maximize2 className="w-3.5 h-3.5" />
-              <span>FULLSCREEN</span>
+              <span>Fullscreen</span>
             </button>
 
             <a
               href={activeSheet.brandedSrc}
               download={activeSheet.downloadName}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[9px] border border-black bg-[#EF6922] text-black text-[0.70rem] tracking-cad uppercase font-medium hover:bg-black hover:text-white transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[9px] border border-black bg-[#EF6922] text-black text-[0.70rem] tracking-cad capitalize font-medium hover:bg-black hover:text-white transition-colors whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
               <span>SAVE {activeSheet.code} PNG</span>
@@ -243,7 +243,7 @@ export const KitchenDrawingsViewer: React.FC = () => {
                 <div className="w-9 h-9 rounded-[9px] border border-black flex items-center justify-center text-[0.68rem] tracking-cad font-medium">
                   CG
                 </div>
-                <span className="text-[0.72rem] tracking-cad uppercase text-black/75">
+                <span className="text-[0.72rem] tracking-cad capitalize text-black/75">
                   LOADING {activeSheet.code} SHEET...
                 </span>
               </div>
@@ -251,7 +251,7 @@ export const KitchenDrawingsViewer: React.FC = () => {
 
             {imgStatus === 'error' ? (
               <div className="p-10 text-center space-y-3 border border-[#CBCBCB] rounded-[9px] bg-white">
-                <p className="text-[0.82rem] tracking-cad uppercase font-medium">
+                <p className="text-[0.82rem] tracking-cad capitalize font-medium">
                   UNABLE TO LOAD {activeSheet.code} IMAGE
                 </p>
                 <p className="text-[0.85rem] text-black/75">
@@ -313,7 +313,7 @@ export const KitchenDrawingsViewer: React.FC = () => {
                 }`}
               >
                 <div
-                  className={`${sheet.pillarBg} text-black px-3.5 py-2 border-b border-black flex items-center justify-between text-[0.70rem] tracking-cad uppercase font-medium`}
+                  className={`${sheet.pillarBg} text-black px-3.5 py-2 border-b border-black flex items-center justify-between text-[0.70rem] tracking-cad capitalize font-medium`}
                 >
                   <span>{sheet.code}</span>
                   <span>{sheet.title}</span>
@@ -345,15 +345,15 @@ export const KitchenDrawingsViewer: React.FC = () => {
             className="flex items-center justify-between gap-3 bg-white border border-black rounded-[9px] px-4 py-2.5"
             onClick={(e) => e.stopPropagation()}
           >
-            <span className="text-[0.74rem] tracking-cad uppercase font-medium">
+            <span className="text-[0.74rem] tracking-cad capitalize font-medium">
               {activeSheet.code} · {activeSheet.title} — {activeSheet.subtitle}
             </span>
             <button
               type="button"
               onClick={() => setIsFullscreen(false)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[9px] border border-black bg-white text-black text-[0.70rem] tracking-cad uppercase hover:bg-black hover:text-white transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[9px] border border-black bg-white text-black text-[0.70rem] tracking-cad capitalize hover:bg-black hover:text-white transition-colors cursor-pointer"
             >
-              <span>CLOSE</span>
+              <span>Close</span>
               <X className="w-3.5 h-3.5" />
             </button>
           </div>

@@ -24,7 +24,7 @@ export const InvoiceSvgPreview: React.FC<InvoiceSvgPreviewProps> = ({ data }) =>
   const L = INVOICE_LAYOUT;
   const S = L.svgScale;
   const p = (pt: number) => +(pt * S).toFixed(2);
-  const fontStack = "'Nexa Light', 'Montserrat', 'Questrial', sans-serif";
+  const fontStack = "'Casegoods Studio Sans', 'Montserrat', 'Questrial', sans-serif";
 
   const qrDataUri = useMemo(() => {
     if (!vm.hasDriveQr) return null;

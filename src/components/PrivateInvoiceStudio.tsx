@@ -198,7 +198,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
         const [mainRes, iconsRes, fontRes] = await Promise.all([
           fetch('/assets/aistudio/CASEGOODS_LOGO_FINAL6.png'),
           fetch('/assets/aistudio/LOGO_4_IMAGES.png'),
-          fetch('/assets/NexaLight.ttf'),
+          fetch('/fonts/CasegoodsStudioSans-Regular.otf'),
         ]);
         const [mainBuf, iconsBuf, fontBuf] = await Promise.all([
           mainRes.arrayBuffer(),
@@ -353,8 +353,8 @@ export const PrivateInvoiceStudio: React.FC = () => {
   if (loading) {
     return (
       <div className="min-h-screen bg-white text-black flex items-center justify-center p-6">
-        <div className="border-[1.5px] border-black rounded-[9px] px-6 py-4 text-[0.76rem] tracking-cad uppercase">
-          VERIFYING STUDIO OWNER ACCESS...
+        <div className="border-[1.5px] border-black rounded-[9px] px-6 py-4 text-[0.76rem] tracking-cad capitalize">
+          Verifying Studio Owner Access...
         </div>
       </div>
     );
@@ -365,8 +365,8 @@ export const PrivateInvoiceStudio: React.FC = () => {
       <div className="min-h-screen bg-white text-black flex items-center justify-center p-4 sm:p-6">
         <div className="w-full max-w-md bg-white border-[1.5px] border-black rounded-[9px] overflow-hidden">
           <div className="bg-black text-white px-5 py-3 flex items-center justify-between border-b border-black">
-            <span className="text-[0.74rem] tracking-cad uppercase font-medium">
-              PRIVATE STUDIO TOOL
+            <span className="text-[0.74rem] tracking-cad capitalize font-medium">
+              Private Studio Tool
             </span>
             <Lock className="w-4 h-4 text-[#FDCB33]" />
           </div>
@@ -379,7 +379,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
             />
 
             <div className="space-y-1.5">
-              <h1 className="text-[1.05rem] font-medium tracking-cad uppercase">
+              <h1 className="text-[1.05rem] font-medium tracking-cad capitalize">
                 OWNER-ONLY INVOICE &amp; QR STUDIO
               </h1>
               <p className="text-[0.84rem] font-light text-black/80 leading-relaxed">
@@ -405,7 +405,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
                 <button
                   type="button"
                   onClick={handleOwnerLogin}
-                  className="w-full bg-white hover:bg-[#CBCBCB]/40 text-black border-[1.5px] border-black rounded-[9px] py-3 px-4 text-[0.76rem] tracking-cad uppercase font-medium transition-colors cursor-pointer inline-flex items-center justify-center gap-3"
+                  className="w-full bg-white hover:bg-[#CBCBCB]/40 text-black border-[1.5px] border-black rounded-[9px] py-3 px-4 text-[0.76rem] tracking-cad capitalize font-medium transition-colors cursor-pointer inline-flex items-center justify-center gap-3"
                 >
                   <svg viewBox="0 0 48 48" className="w-4 h-4 shrink-0" aria-hidden="true">
                     <path
@@ -431,7 +431,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => signOutUser()}
-                  className="w-full bg-[#FDCB33] hover:bg-black text-black hover:text-white border border-black rounded-[9px] py-3 px-4 text-[0.74rem] tracking-cad uppercase font-medium transition-colors cursor-pointer"
+                  className="w-full bg-[#FDCB33] hover:bg-black text-black hover:text-white border border-black rounded-[9px] py-3 px-4 text-[0.74rem] tracking-cad capitalize font-medium transition-colors cursor-pointer"
                 >
                   SIGN OUT &amp; SWITCH ACCOUNT
                 </button>
@@ -439,10 +439,10 @@ export const PrivateInvoiceStudio: React.FC = () => {
 
               <a
                 href="/"
-                className="w-full bg-white hover:bg-[#CBCBCB] text-black border border-black rounded-[9px] py-2.5 px-4 text-[0.70rem] tracking-cad uppercase font-medium transition-colors inline-flex items-center justify-center gap-1.5"
+                className="w-full bg-white hover:bg-[#CBCBCB] text-black border border-black rounded-[9px] py-2.5 px-4 text-[0.70rem] tracking-cad capitalize font-medium transition-colors inline-flex items-center justify-center gap-1.5"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>RETURN TO CASEGOODS</span>
+                <span>Return To casegoods</span>
               </a>
             </div>
           </div>
@@ -457,7 +457,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
       <div className="min-h-screen bg-white text-black flex items-center justify-center p-4 sm:p-6">
         <div className="w-full max-w-md bg-white border-[1.5px] border-black rounded-[9px] overflow-hidden">
           <div className="bg-black text-white px-5 py-3 flex items-center justify-between border-b border-black">
-            <span className="text-[0.72rem] tracking-cad uppercase font-medium">
+            <span className="text-[0.72rem] tracking-cad capitalize font-medium">
               {isFirstRunSetup
                 ? 'STEP 2 OF 2 · SET STUDIO PASSCODE'
                 : 'STEP 2 OF 2 · STUDIO PASSCODE'}
@@ -473,10 +473,10 @@ export const PrivateInvoiceStudio: React.FC = () => {
             />
 
             <div className="text-center space-y-1.5">
-              <div className="inline-block bg-[#CBCBCB] text-black border border-black rounded-[9px] px-3 py-1 text-[0.62rem] tracking-cad uppercase font-medium">
+              <div className="inline-block bg-[#CBCBCB] text-black border border-black rounded-[9px] px-3 py-1 text-[0.62rem] tracking-cad capitalize font-medium">
                 GOOGLE VERIFIED · {user?.email}
               </div>
-              <h1 className="text-[0.98rem] font-medium tracking-cad uppercase pt-1">
+              <h1 className="text-[0.98rem] font-medium tracking-cad capitalize pt-1">
                 {isFirstRunSetup ? 'CREATE PRIVATE STUDIO PASSCODE' : 'UNLOCK PRIVATE STUDIO'}
               </h1>
               <p className="text-[0.80rem] font-light text-black/80 leading-relaxed">
@@ -487,13 +487,13 @@ export const PrivateInvoiceStudio: React.FC = () => {
             </div>
 
             {passcodeMode === 'loading' ? (
-              <div className="border border-black rounded-[9px] px-4 py-3 text-center text-[0.72rem] tracking-cad uppercase">
-                CHECKING STUDIO SECURITY STATUS...
+              <div className="border border-black rounded-[9px] px-4 py-3 text-center text-[0.72rem] tracking-cad capitalize">
+                Checking Studio Security Status...
               </div>
             ) : (
               <form onSubmit={handlePasscodeSubmit} className="space-y-3.5">
                 <div className="space-y-1">
-                  <label className="block text-[0.64rem] tracking-cad uppercase font-medium">
+                  <label className="block text-[0.64rem] tracking-cad capitalize font-medium">
                     {isFirstRunSetup ? 'NEW STUDIO PASSCODE' : 'STUDIO PASSCODE'}
                   </label>
                   <input
@@ -509,8 +509,8 @@ export const PrivateInvoiceStudio: React.FC = () => {
 
                 {isFirstRunSetup && (
                   <div className="space-y-1">
-                    <label className="block text-[0.64rem] tracking-cad uppercase font-medium">
-                      CONFIRM STUDIO PASSCODE
+                    <label className="block text-[0.64rem] tracking-cad capitalize font-medium">
+                      Confirm Studio Passcode
                     </label>
                     <input
                       type="password"
@@ -532,7 +532,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
                 <button
                   type="submit"
                   disabled={passcodeSubmitting}
-                  className="w-full bg-black hover:bg-[#EF6922] text-white hover:text-black border border-black rounded-[9px] py-3 px-4 text-[0.74rem] tracking-cad uppercase font-medium transition-colors cursor-pointer disabled:opacity-50"
+                  className="w-full bg-black hover:bg-[#EF6922] text-white hover:text-black border border-black rounded-[9px] py-3 px-4 text-[0.74rem] tracking-cad capitalize font-medium transition-colors cursor-pointer disabled:opacity-50"
                 >
                   {passcodeSubmitting
                     ? 'VERIFYING...'
@@ -547,17 +547,17 @@ export const PrivateInvoiceStudio: React.FC = () => {
               <button
                 type="button"
                 onClick={() => signOutUser()}
-                className="bg-white hover:bg-[#FDCB33] text-black border border-black rounded-[9px] py-2.5 px-3 text-[0.66rem] tracking-cad uppercase font-medium transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
+                className="bg-white hover:bg-[#FDCB33] text-black border border-black rounded-[9px] py-2.5 px-3 text-[0.66rem] tracking-cad capitalize font-medium transition-colors cursor-pointer inline-flex items-center justify-center gap-1.5"
               >
                 <LogOut className="w-3.5 h-3.5" />
-                <span>SIGN OUT</span>
+                <span>Sign Out</span>
               </button>
               <a
                 href="/"
-                className="bg-white hover:bg-[#CBCBCB] text-black border border-black rounded-[9px] py-2.5 px-3 text-[0.66rem] tracking-cad uppercase font-medium transition-colors inline-flex items-center justify-center gap-1.5"
+                className="bg-white hover:bg-[#CBCBCB] text-black border border-black rounded-[9px] py-2.5 px-3 text-[0.66rem] tracking-cad capitalize font-medium transition-colors inline-flex items-center justify-center gap-1.5"
               >
                 <ArrowLeft className="w-3.5 h-3.5" />
-                <span>PUBLIC SITE</span>
+                <span>Public Site</span>
               </a>
             </div>
           </div>
@@ -785,23 +785,23 @@ export const PrivateInvoiceStudio: React.FC = () => {
                   href="/card"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="h-[42px] px-1.5 bg-white hover:bg-[#FDCB33] text-black text-[0.58rem] lg:text-[0.62rem] tracking-[0.07em] uppercase font-medium transition-colors flex items-center justify-center text-center whitespace-nowrap"
+                  className="h-[42px] px-1.5 bg-white hover:bg-[#FDCB33] text-black text-[0.58rem] lg:text-[0.62rem] tracking-[0.07em] capitalize font-medium transition-colors flex items-center justify-center text-center whitespace-nowrap"
                 >
-                  MOBILE CARD
+                  Mobile Card
                 </a>
                 <button
                   type="button"
                   onClick={() => lockStudio()}
-                  className="h-[42px] px-1.5 bg-white hover:bg-[#CBCBCB] text-black text-[0.58rem] lg:text-[0.62rem] tracking-[0.07em] uppercase font-medium border-l-[1.5px] border-black transition-colors cursor-pointer flex items-center justify-center text-center whitespace-nowrap"
+                  className="h-[42px] px-1.5 bg-white hover:bg-[#CBCBCB] text-black text-[0.58rem] lg:text-[0.62rem] tracking-[0.07em] capitalize font-medium border-l-[1.5px] border-black transition-colors cursor-pointer flex items-center justify-center text-center whitespace-nowrap"
                 >
-                  LOCK STUDIO
+                  Lock Studio
                 </button>
                 <button
                   type="button"
                   onClick={() => signOutUser()}
-                  className="h-[42px] px-1.5 bg-black hover:bg-[#EF6922] text-white hover:text-black text-[0.58rem] lg:text-[0.62rem] tracking-[0.07em] uppercase font-medium border-l-[1.5px] border-black transition-colors cursor-pointer flex items-center justify-center text-center whitespace-nowrap"
+                  className="h-[42px] px-1.5 bg-black hover:bg-[#EF6922] text-white hover:text-black text-[0.58rem] lg:text-[0.62rem] tracking-[0.07em] capitalize font-medium border-l-[1.5px] border-black transition-colors cursor-pointer flex items-center justify-center text-center whitespace-nowrap"
                 >
-                  SIGN OUT
+                  Sign Out
                 </button>
               </div>
             </div>
@@ -828,29 +828,29 @@ export const PrivateInvoiceStudio: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveTab('invoice')}
-                  className={`h-[42px] px-1.5 text-[0.58rem] lg:text-[0.62rem] tracking-[0.07em] uppercase font-medium transition-colors cursor-pointer flex items-center justify-center text-center whitespace-nowrap ${
+                  className={`h-[42px] px-1.5 text-[0.58rem] lg:text-[0.62rem] tracking-[0.07em] capitalize font-medium transition-colors cursor-pointer flex items-center justify-center text-center whitespace-nowrap ${
                     activeTab === 'invoice'
                       ? 'bg-[#27AAE0] text-black'
                       : 'bg-white text-black hover:bg-[#CBCBCB]'
                   }`}
                 >
-                  INVOICES
+                  Invoices
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab('projects')}
-                  className={`h-[42px] px-1.5 text-[0.58rem] lg:text-[0.62rem] tracking-[0.07em] uppercase font-medium border-l-[1.5px] border-black transition-colors cursor-pointer flex items-center justify-center text-center whitespace-nowrap ${
+                  className={`h-[42px] px-1.5 text-[0.58rem] lg:text-[0.62rem] tracking-[0.07em] capitalize font-medium border-l-[1.5px] border-black transition-colors cursor-pointer flex items-center justify-center text-center whitespace-nowrap ${
                     activeTab === 'projects'
                       ? 'bg-[#FDCB33] text-black'
                       : 'bg-white text-black hover:bg-[#CBCBCB]'
                   }`}
                 >
-                  PROJECTS
+                  Projects
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab('card-qr')}
-                  className={`h-[42px] px-1.5 text-[0.58rem] lg:text-[0.62rem] tracking-[0.07em] uppercase font-medium border-l-[1.5px] border-black transition-colors cursor-pointer flex items-center justify-center text-center whitespace-nowrap ${
+                  className={`h-[42px] px-1.5 text-[0.58rem] lg:text-[0.62rem] tracking-[0.07em] capitalize font-medium border-l-[1.5px] border-black transition-colors cursor-pointer flex items-center justify-center text-center whitespace-nowrap ${
                     activeTab === 'card-qr'
                       ? 'bg-[#EF6922] text-black'
                       : 'bg-white text-black hover:bg-[#CBCBCB]'
@@ -867,29 +867,29 @@ export const PrivateInvoiceStudio: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setActiveTab('invoice')}
-                  className={`h-[40px] px-1.5 text-[0.60rem] tracking-[0.08em] uppercase font-medium transition-colors cursor-pointer flex items-center justify-center text-center whitespace-nowrap ${
+                  className={`h-[40px] px-1.5 text-[0.60rem] tracking-[0.08em] capitalize font-medium transition-colors cursor-pointer flex items-center justify-center text-center whitespace-nowrap ${
                     activeTab === 'invoice'
                       ? 'bg-[#27AAE0] text-black'
                       : 'bg-white text-black hover:bg-[#CBCBCB]'
                   }`}
                 >
-                  INVOICES
+                  Invoices
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab('projects')}
-                  className={`h-[40px] px-1.5 text-[0.60rem] tracking-[0.08em] uppercase font-medium border-l-[1.5px] border-black transition-colors cursor-pointer flex items-center justify-center text-center whitespace-nowrap ${
+                  className={`h-[40px] px-1.5 text-[0.60rem] tracking-[0.08em] capitalize font-medium border-l-[1.5px] border-black transition-colors cursor-pointer flex items-center justify-center text-center whitespace-nowrap ${
                     activeTab === 'projects'
                       ? 'bg-[#FDCB33] text-black'
                       : 'bg-white text-black hover:bg-[#CBCBCB]'
                   }`}
                 >
-                  PROJECTS
+                  Projects
                 </button>
                 <button
                   type="button"
                   onClick={() => setActiveTab('card-qr')}
-                  className={`h-[40px] px-1.5 text-[0.60rem] tracking-[0.08em] uppercase font-medium border-l-[1.5px] border-black transition-colors cursor-pointer flex items-center justify-center text-center whitespace-nowrap ${
+                  className={`h-[40px] px-1.5 text-[0.60rem] tracking-[0.08em] capitalize font-medium border-l-[1.5px] border-black transition-colors cursor-pointer flex items-center justify-center text-center whitespace-nowrap ${
                     activeTab === 'card-qr'
                       ? 'bg-[#EF6922] text-black'
                       : 'bg-white text-black hover:bg-[#CBCBCB]'
@@ -904,23 +904,23 @@ export const PrivateInvoiceStudio: React.FC = () => {
                   href="/card"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="h-[38px] px-1.5 bg-white hover:bg-[#FDCB33] text-black text-[0.60rem] tracking-[0.08em] uppercase font-medium transition-colors flex items-center justify-center text-center whitespace-nowrap"
+                  className="h-[38px] px-1.5 bg-white hover:bg-[#FDCB33] text-black text-[0.60rem] tracking-[0.08em] capitalize font-medium transition-colors flex items-center justify-center text-center whitespace-nowrap"
                 >
-                  MOBILE CARD
+                  Mobile Card
                 </a>
                 <button
                   type="button"
                   onClick={() => lockStudio()}
-                  className="h-[38px] px-1.5 bg-white hover:bg-[#CBCBCB] text-black text-[0.60rem] tracking-[0.08em] uppercase font-medium border-l-[1.5px] border-black transition-colors cursor-pointer flex items-center justify-center text-center whitespace-nowrap"
+                  className="h-[38px] px-1.5 bg-white hover:bg-[#CBCBCB] text-black text-[0.60rem] tracking-[0.08em] capitalize font-medium border-l-[1.5px] border-black transition-colors cursor-pointer flex items-center justify-center text-center whitespace-nowrap"
                 >
-                  LOCK STUDIO
+                  Lock Studio
                 </button>
                 <button
                   type="button"
                   onClick={() => signOutUser()}
-                  className="h-[38px] px-1.5 bg-black hover:bg-[#EF6922] text-white hover:text-black text-[0.60rem] tracking-[0.08em] uppercase font-medium border-l-[1.5px] border-black transition-colors cursor-pointer flex items-center justify-center text-center whitespace-nowrap"
+                  className="h-[38px] px-1.5 bg-black hover:bg-[#EF6922] text-white hover:text-black text-[0.60rem] tracking-[0.08em] capitalize font-medium border-l-[1.5px] border-black transition-colors cursor-pointer flex items-center justify-center text-center whitespace-nowrap"
                 >
-                  SIGN OUT
+                  Sign Out
                 </button>
               </div>
             </div>
@@ -935,10 +935,10 @@ export const PrivateInvoiceStudio: React.FC = () => {
           <div className="w-full bg-white border-[1.5px] border-black rounded-[9px] overflow-hidden">
             {/* Incorporated Section Title Block Bar */}
             <div className="w-full bg-[#27AAE0] text-black border-b-[1.5px] border-black px-5 py-3 flex flex-wrap items-center justify-between gap-2 select-none">
-              <span className="text-[0.80rem] sm:text-[0.86rem] tracking-cad uppercase font-medium">
+              <span className="text-[0.80rem] sm:text-[0.86rem] tracking-cad capitalize font-medium">
                 STUDIO TOOLS / INVOICE GENERATOR — US LETTER 8.5&quot; × 11&quot;
               </span>
-              <span className="text-[0.72rem] tracking-cad uppercase font-medium">
+              <span className="text-[0.72rem] tracking-cad capitalize font-medium">
                 INVOICE {data.invoiceNumber} · NEXA LIGHT
               </span>
             </div>
@@ -948,25 +948,25 @@ export const PrivateInvoiceStudio: React.FC = () => {
               {/* Top Export & Quick Reset Controls */}
               <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="text-[0.72rem] tracking-cad uppercase font-medium">
+                  <span className="text-[0.72rem] tracking-cad capitalize font-medium">
                     EXPORT VECTOR INVOICE (.SVG FOR INKSCAPE · .PDF FOR PDFCRAFT)
                   </span>
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
                       onClick={() => setData(NEW_PROJECT_TEMPLATE)}
-                      className="text-[0.66rem] tracking-cad uppercase font-medium px-3 py-1.5 rounded-[9px] border border-black bg-white hover:bg-[#FDCB33] transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                      className="text-[0.66rem] tracking-cad capitalize font-medium px-3 py-1.5 rounded-[9px] border border-black bg-white hover:bg-[#FDCB33] transition-colors cursor-pointer inline-flex items-center gap-1.5"
                     >
                       <Eraser className="w-3 h-3" />
-                      <span>NEW PROJECT</span>
+                      <span>New Project</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setData(DEFAULT_INVOICE_DATA)}
-                      className="text-[0.66rem] tracking-cad uppercase font-medium px-3 py-1.5 rounded-[9px] border border-black bg-white hover:bg-[#CBCBCB] transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                      className="text-[0.66rem] tracking-cad capitalize font-medium px-3 py-1.5 rounded-[9px] border border-black bg-white hover:bg-[#CBCBCB] transition-colors cursor-pointer inline-flex items-center gap-1.5"
                     >
                       <RotateCcw className="w-3 h-3" />
-                      <span>1070MCG(B) SAMPLE</span>
+                      <span>1070MCG(B) Sample</span>
                     </button>
                   </div>
                 </div>
@@ -976,7 +976,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
                     type="button"
                     disabled={!assets || downloading === 'svg'}
                     onClick={handleDownloadSvg}
-                    className="bg-[#EF6922] hover:bg-black text-black hover:text-white border border-black rounded-[9px] py-3 px-4 text-[0.72rem] tracking-cad uppercase font-medium transition-colors cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="bg-[#EF6922] hover:bg-black text-black hover:text-white border border-black rounded-[9px] py-3 px-4 text-[0.72rem] tracking-cad capitalize font-medium transition-colors cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     <PenTool className="w-4 h-4 shrink-0" />
                     <span>{downloading === 'svg' ? 'EXPORTING...' : 'DOWNLOAD INKSCAPE (.SVG)'}</span>
@@ -986,7 +986,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
                     type="button"
                     disabled={!assets || downloading === 'pdf'}
                     onClick={handleDownloadPdf}
-                    className="bg-[#27AAE0] hover:bg-black text-black hover:text-white border border-black rounded-[9px] py-3 px-4 text-[0.72rem] tracking-cad uppercase font-medium transition-colors cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
+                    className="bg-[#27AAE0] hover:bg-black text-black hover:text-white border border-black rounded-[9px] py-3 px-4 text-[0.72rem] tracking-cad capitalize font-medium transition-colors cursor-pointer flex items-center justify-center gap-2 disabled:opacity-50"
                   >
                     <FileText className="w-4 h-4 shrink-0" />
                     <span>{downloading === 'pdf' ? 'EXPORTING...' : 'DOWNLOAD PDFCRAFT (.PDF)'}</span>
@@ -996,15 +996,15 @@ export const PrivateInvoiceStudio: React.FC = () => {
 
               {/* 01 / Recipient, Invoice & Project Overview — Unified Framed Card */}
               <div className="border border-black rounded-[9px] overflow-hidden bg-white">
-                <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[0.70rem] tracking-cad uppercase font-medium select-none">
+                <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[0.70rem] tracking-cad capitalize font-medium select-none">
                   <span>01 / RECIPIENT, INVOICE &amp; PROJECT OVERVIEW</span>
                   <span>HEADER &amp; SCOPE</span>
                 </div>
 
                 <div className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-3.5">
                   <div className="sm:col-span-5 space-y-1">
-                    <label className="block text-[0.64rem] tracking-cad uppercase font-medium">
-                      RECIPIENT NAME
+                    <label className="block text-[0.64rem] tracking-cad capitalize font-medium">
+                      Recipient Name
                     </label>
                     <input
                       type="text"
@@ -1014,8 +1014,8 @@ export const PrivateInvoiceStudio: React.FC = () => {
                     />
                   </div>
                   <div className="sm:col-span-3 space-y-1">
-                    <label className="block text-[0.64rem] tracking-cad uppercase font-medium">
-                      INVOICE / JOB #
+                    <label className="block text-[0.64rem] tracking-cad capitalize font-medium">
+                      Invoice / Job #
                     </label>
                     <input
                       type="text"
@@ -1025,8 +1025,8 @@ export const PrivateInvoiceStudio: React.FC = () => {
                     />
                   </div>
                   <div className="sm:col-span-4 space-y-1">
-                    <label className="block text-[0.64rem] tracking-cad uppercase font-medium">
-                      PROJECT TITLE BAR
+                    <label className="block text-[0.64rem] tracking-cad capitalize font-medium">
+                      Project Title Bar
                     </label>
                     <input
                       type="text"
@@ -1036,8 +1036,8 @@ export const PrivateInvoiceStudio: React.FC = () => {
                     />
                   </div>
                   <div className="sm:col-span-12 space-y-1">
-                    <label className="block text-[0.64rem] tracking-cad uppercase font-medium">
-                      PROJECT SCOPE PARAGRAPH
+                    <label className="block text-[0.64rem] tracking-cad capitalize font-medium">
+                      Project Scope Paragraph
                     </label>
                     <textarea
                       rows={3}
@@ -1051,10 +1051,10 @@ export const PrivateInvoiceStudio: React.FC = () => {
 
               {/* 02 / Google Drive Project Folder QR — Unified Framed Card */}
               <div className="border border-black rounded-[9px] overflow-hidden bg-white">
-                <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[0.70rem] tracking-cad uppercase font-medium select-none">
+                <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[0.70rem] tracking-cad capitalize font-medium select-none">
                   <span className="inline-flex items-center gap-1.5">
                     <QrCode className="w-3.5 h-3.5 text-black" />
-                    <span>02 / GOOGLE DRIVE PROJECT FOLDER QR</span>
+                    <span>02 / Google Drive Project Folder QR</span>
                   </span>
                   {data.driveFolderUrl?.trim() ? (
                     <button
@@ -1062,13 +1062,13 @@ export const PrivateInvoiceStudio: React.FC = () => {
                       onClick={() =>
                         setData((p) => ({ ...p, driveFolderUrl: '', driveFolderName: '' }))
                       }
-                      className="text-[0.62rem] tracking-cad uppercase px-2 py-0.5 rounded-[9px] border border-black bg-white hover:bg-[#EF6922] inline-flex items-center gap-1 cursor-pointer"
+                      className="text-[0.62rem] tracking-cad capitalize px-2 py-0.5 rounded-[9px] border border-black bg-white hover:bg-[#EF6922] inline-flex items-center gap-1 cursor-pointer"
                     >
                       <X className="w-3 h-3" />
-                      <span>CLEAR QR</span>
+                      <span>Clear QR</span>
                     </button>
                   ) : (
-                    <span>OPTIONAL EMBED</span>
+                    <span>Optional Embed</span>
                   )}
                 </div>
 
@@ -1080,7 +1080,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
                           type="button"
                           disabled={driveLoading}
                           onClick={() => fetchDriveFolders()}
-                          className="px-3.5 py-2 rounded-[9px] border border-black bg-[#FDCB33] hover:bg-black text-black hover:text-white text-[0.68rem] tracking-cad uppercase font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                          className="px-3.5 py-2 rounded-[9px] border border-black bg-[#FDCB33] hover:bg-black text-black hover:text-white text-[0.68rem] tracking-cad capitalize font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
                         >
                           <FolderOpen className="w-3.5 h-3.5" />
                           <span>
@@ -1097,9 +1097,9 @@ export const PrivateInvoiceStudio: React.FC = () => {
                             href={data.driveFolderUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="px-3 py-2 rounded-[9px] border border-black bg-white hover:bg-[#27AAE0] text-black text-[0.68rem] tracking-cad uppercase inline-flex items-center gap-1 transition-colors"
+                            className="px-3 py-2 rounded-[9px] border border-black bg-white hover:bg-[#27AAE0] text-black text-[0.68rem] tracking-cad capitalize inline-flex items-center gap-1 transition-colors"
                           >
-                            <span>OPEN FOLDER</span>
+                            <span>Open Folder</span>
                             <ExternalLink className="w-3 h-3" />
                           </a>
                         )}
@@ -1107,8 +1107,8 @@ export const PrivateInvoiceStudio: React.FC = () => {
 
                       <div className="grid grid-cols-1 sm:grid-cols-12 gap-3">
                         <div className="sm:col-span-7 space-y-1">
-                          <label className="block text-[0.62rem] tracking-cad uppercase font-medium">
-                            GOOGLE DRIVE FOLDER URL
+                          <label className="block text-[0.62rem] tracking-cad capitalize font-medium">
+                            Google Drive Folder URL
                           </label>
                           <input
                             type="url"
@@ -1122,7 +1122,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
                         </div>
 
                         <div className="sm:col-span-5 space-y-1">
-                          <label className="block text-[0.62rem] tracking-cad uppercase font-medium">
+                          <label className="block text-[0.62rem] tracking-cad capitalize font-medium">
                             FOLDER CAPTION (OPTIONAL)
                           </label>
                           <input
@@ -1146,7 +1146,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
                           alt="Project Drive Folder QR Preview"
                           className="w-24 h-24 mx-auto block"
                         />
-                        <div className="text-[0.55rem] tracking-cad uppercase text-black/75 leading-tight">
+                        <div className="text-[0.55rem] tracking-cad capitalize text-black/75 leading-tight">
                           EMBEDDED IN PDF &amp; SVG
                         </div>
                       </div>
@@ -1179,9 +1179,9 @@ export const PrivateInvoiceStudio: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => fetchDriveFolders(undefined, driveQuery)}
-                          className="px-3 py-1.5 rounded-[9px] border border-black bg-black text-white hover:bg-[#27AAE0] hover:text-black text-[0.64rem] tracking-cad uppercase cursor-pointer"
+                          className="px-3 py-1.5 rounded-[9px] border border-black bg-black text-white hover:bg-[#27AAE0] hover:text-black text-[0.64rem] tracking-cad capitalize cursor-pointer"
                         >
-                          SEARCH
+                          Search
                         </button>
                         <button
                           type="button"
@@ -1217,8 +1217,8 @@ export const PrivateInvoiceStudio: React.FC = () => {
                                 <FolderOpen className="w-3.5 h-3.5 shrink-0 text-[#EF6922]" />
                                 <span className="truncate">{folder.name}</span>
                               </span>
-                              <span className="text-[0.62rem] tracking-cad uppercase text-black/60 shrink-0">
-                                SELECT →
+                              <span className="text-[0.62rem] tracking-cad capitalize text-black/60 shrink-0">
+                                Select →
                               </span>
                             </button>
                           ))
@@ -1231,8 +1231,8 @@ export const PrivateInvoiceStudio: React.FC = () => {
 
               {/* 03 / 4-Pillar Budget Distribution Inputs — Unified Framed Card */}
               <div className="border border-black rounded-[9px] overflow-hidden bg-white">
-                <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[0.70rem] tracking-cad uppercase font-medium select-none">
-                  <span>03 / BUDGET DISTRIBUTION (AUTO-CALCULATES PIE CHART)</span>
+                <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[0.70rem] tracking-cad capitalize font-medium select-none">
+                  <span>03 / Budget Distribution (Auto-Calculates Pie Chart)</span>
                   <span className="tabular-nums">TOTAL: {formatCurrency(summary.totalAmount)}</span>
                 </div>
 
@@ -1248,7 +1248,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
                         <div
                           className={`${cfg.bgClass} px-3.5 py-2 border-b border-black flex items-center justify-between gap-2`}
                         >
-                          <span className="text-[0.68rem] tracking-cad uppercase font-medium">
+                          <span className="text-[0.68rem] tracking-cad capitalize font-medium">
                             {cfg.title} ({slice?.percent ?? 0}%)
                           </span>
                           <div className="flex items-center gap-1 shrink-0">
@@ -1281,7 +1281,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
 
               {/* 04 / Deposit & Final Payment — Unified Framed Card */}
               <div className="border border-black rounded-[9px] overflow-hidden bg-white">
-                <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[0.70rem] tracking-cad uppercase font-medium select-none">
+                <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[0.70rem] tracking-cad capitalize font-medium select-none">
                   <span>04 / DEPOSIT &amp; FINAL PAYMENT</span>
                   <span className="tabular-nums">
                     FINAL PAYMENT: {formatCurrency(summary.finalPayment)}
@@ -1290,7 +1290,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
 
                 <div className="p-4 sm:p-5 grid grid-cols-2 sm:grid-cols-12 gap-3.5">
                   <div className="col-span-1 sm:col-span-3 space-y-1">
-                    <label className="block text-[0.64rem] tracking-cad uppercase font-medium">
+                    <label className="block text-[0.64rem] tracking-cad capitalize font-medium">
                       DEPOSIT ($)
                     </label>
                     <input
@@ -1305,8 +1305,8 @@ export const PrivateInvoiceStudio: React.FC = () => {
                     />
                   </div>
                   <div className="col-span-1 sm:col-span-3 space-y-1">
-                    <label className="block text-[0.64rem] tracking-cad uppercase font-medium">
-                      METHOD TAG
+                    <label className="block text-[0.64rem] tracking-cad capitalize font-medium">
+                      Method Tag
                     </label>
                     <input
                       type="text"
@@ -1319,8 +1319,8 @@ export const PrivateInvoiceStudio: React.FC = () => {
                     />
                   </div>
                   <div className="col-span-1 sm:col-span-4 space-y-1">
-                    <label className="block text-[0.64rem] tracking-cad uppercase font-medium">
-                      DEPOSIT STATUS
+                    <label className="block text-[0.64rem] tracking-cad capitalize font-medium">
+                      Deposit Status
                     </label>
                     <input
                       type="text"
@@ -1331,8 +1331,8 @@ export const PrivateInvoiceStudio: React.FC = () => {
                     />
                   </div>
                   <div className="col-span-1 sm:col-span-2 space-y-1">
-                    <label className="block text-[0.64rem] tracking-cad uppercase font-medium">
-                      PAGE #
+                    <label className="block text-[0.64rem] tracking-cad capitalize font-medium">
+                      Page #
                     </label>
                     <input
                       type="text"
@@ -1347,7 +1347,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
               {/* Live US Letter Invoice Preview — Unified Framed Sheet Card */}
               <section className="pt-1">
                 <div className="max-w-[760px] mx-auto bg-white border border-black rounded-[9px] overflow-hidden">
-                  <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[0.70rem] tracking-cad uppercase font-medium select-none">
+                  <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[0.70rem] tracking-cad capitalize font-medium select-none">
                     <span>LIVE US LETTER INVOICE PREVIEW · 8.5&quot; × 11&quot;</span>
                     <span>{data.invoiceNumber}</span>
                   </div>
@@ -1363,8 +1363,8 @@ export const PrivateInvoiceStudio: React.FC = () => {
         /* TAB 2: MOBILE BUSINESS CARD & CASEGOODS CG-STYLED QR STUDIO */
         <main className="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 space-y-5">
           <div className="border border-black rounded-[9px] p-4 sm:p-5 space-y-3.5 bg-white">
-            <span className="block text-[0.72rem] tracking-cad uppercase font-medium">
-              01 / CASEGOODS CG QR DESTINATION MODE
+            <span className="block text-[0.72rem] tracking-cad capitalize font-medium">
+              01 / casegoods CG QR Destination Mode
             </span>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -1380,7 +1380,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
                   key={item.id}
                   type="button"
                   onClick={() => setQrTarget(item.id)}
-                  className={`py-2.5 px-2.5 rounded-[9px] border border-black text-[0.62rem] tracking-cad uppercase transition-colors cursor-pointer ${
+                  className={`py-2.5 px-2.5 rounded-[9px] border border-black text-[0.62rem] tracking-cad capitalize transition-colors cursor-pointer ${
                     qrTarget === item.id
                       ? `${item.bg} text-black font-medium`
                       : 'bg-white text-black hover:bg-[#CBCBCB]/40'
@@ -1393,8 +1393,8 @@ export const PrivateInvoiceStudio: React.FC = () => {
 
             {qrTarget === 'custom' && (
               <div className="space-y-1">
-                <label className="block text-[0.62rem] tracking-cad uppercase font-medium">
-                  CUSTOM URL / FOLDER LINK
+                <label className="block text-[0.62rem] tracking-cad capitalize font-medium">
+                  Custom URL / Folder Link
                 </label>
                 <input
                   type="url"
@@ -1432,14 +1432,14 @@ export const PrivateInvoiceStudio: React.FC = () => {
           </div>
 
           <div className="border border-black rounded-[9px] p-4 sm:p-5 space-y-3.5 bg-white">
-            <span className="block text-[0.72rem] tracking-cad uppercase font-medium">
+            <span className="block text-[0.72rem] tracking-cad capitalize font-medium">
               02 / CONTACT &amp; DOMAIN DETAILS
             </span>
 
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
               <div className="sm:col-span-4 space-y-1">
-                <label className="block text-[0.62rem] tracking-cad uppercase font-medium">
-                  NAME
+                <label className="block text-[0.62rem] tracking-cad capitalize font-medium">
+                  Name
                 </label>
                 <input
                   type="text"
@@ -1451,8 +1451,8 @@ export const PrivateInvoiceStudio: React.FC = () => {
                 />
               </div>
               <div className="sm:col-span-4 space-y-1">
-                <label className="block text-[0.62rem] tracking-cad uppercase font-medium">
-                  TITLE / TAGLINE
+                <label className="block text-[0.62rem] tracking-cad capitalize font-medium">
+                  Title / Tagline
                 </label>
                 <input
                   type="text"
@@ -1464,8 +1464,8 @@ export const PrivateInvoiceStudio: React.FC = () => {
                 />
               </div>
               <div className="sm:col-span-4 space-y-1">
-                <label className="block text-[0.62rem] tracking-cad uppercase font-medium">
-                  PHONE
+                <label className="block text-[0.62rem] tracking-cad capitalize font-medium">
+                  Phone
                 </label>
                 <input
                   type="text"
@@ -1481,8 +1481,8 @@ export const PrivateInvoiceStudio: React.FC = () => {
                 />
               </div>
               <div className="sm:col-span-5 space-y-1">
-                <label className="block text-[0.62rem] tracking-cad uppercase font-medium">
-                  EMAIL
+                <label className="block text-[0.62rem] tracking-cad capitalize font-medium">
+                  Email
                 </label>
                 <input
                   type="email"
@@ -1494,8 +1494,8 @@ export const PrivateInvoiceStudio: React.FC = () => {
                 />
               </div>
               <div className="sm:col-span-7 space-y-1">
-                <label className="block text-[0.62rem] tracking-cad uppercase font-medium">
-                  STUDIO WEBSITE URL
+                <label className="block text-[0.62rem] tracking-cad capitalize font-medium">
+                  Studio Website URL
                 </label>
                 <input
                   type="url"
@@ -1510,7 +1510,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
           </div>
 
           <div className="border border-black rounded-[9px] p-4 sm:p-5 space-y-3 bg-white">
-            <span className="block text-[0.72rem] tracking-cad uppercase font-medium">
+            <span className="block text-[0.72rem] tracking-cad capitalize font-medium">
               03 / EXPORT CG QR MARK &amp; PRINTABLE BUSINESS CARD
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -1518,7 +1518,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
                 type="button"
                 disabled={downloading === 'qr-svg'}
                 onClick={handleDownloadCardQrSvg}
-                className="bg-[#EF6922] hover:bg-black text-black hover:text-white border border-black rounded-[9px] py-2.5 px-3 text-[0.68rem] tracking-cad uppercase font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="bg-[#EF6922] hover:bg-black text-black hover:text-white border border-black rounded-[9px] py-2.5 px-3 text-[0.68rem] tracking-cad capitalize font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 <PenTool className="w-3.5 h-3.5" />
                 <span>QR (.SVG)</span>
@@ -1527,7 +1527,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
                 type="button"
                 disabled={downloading === 'qr-png'}
                 onClick={handleDownloadCardQrPng}
-                className="bg-[#27AAE0] hover:bg-black text-black hover:text-white border border-black rounded-[9px] py-2.5 px-3 text-[0.68rem] tracking-cad uppercase font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="bg-[#27AAE0] hover:bg-black text-black hover:text-white border border-black rounded-[9px] py-2.5 px-3 text-[0.68rem] tracking-cad capitalize font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
                 <span>QR (.PNG)</span>
@@ -1536,7 +1536,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
                 type="button"
                 disabled={!assets || downloading === 'qr-pdf'}
                 onClick={handleDownloadBusinessCardPdf}
-                className="bg-[#FDCB33] hover:bg-black text-black hover:text-white border border-black rounded-[9px] py-2.5 px-3 text-[0.68rem] tracking-cad uppercase font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                className="bg-[#FDCB33] hover:bg-black text-black hover:text-white border border-black rounded-[9px] py-2.5 px-3 text-[0.68rem] tracking-cad capitalize font-medium inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
               >
                 <CreditCard className="w-3.5 h-3.5" />
                 <span>CARD 3.5×2&quot; (.PDF)</span>
@@ -1547,16 +1547,16 @@ export const PrivateInvoiceStudio: React.FC = () => {
                 href="/card"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3.5 py-2 rounded-[9px] border border-black bg-black text-white hover:bg-[#EF6922] hover:text-black text-[0.68rem] tracking-cad uppercase inline-flex items-center gap-1.5 transition-colors"
+                className="px-3.5 py-2 rounded-[9px] border border-black bg-black text-white hover:bg-[#EF6922] hover:text-black text-[0.68rem] tracking-cad capitalize inline-flex items-center gap-1.5 transition-colors"
               >
                 <Smartphone className="w-3.5 h-3.5" />
-                <span>OPEN MOBILE CARD VIEW</span>
+                <span>Open Mobile Card View</span>
               </a>
               <a
                 href="/card?view=qr"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3.5 py-2 rounded-[9px] border border-black bg-white hover:bg-[#CBCBCB] text-black text-[0.68rem] tracking-cad uppercase inline-flex items-center gap-1.5 transition-colors"
+                className="px-3.5 py-2 rounded-[9px] border border-black bg-white hover:bg-[#CBCBCB] text-black text-[0.68rem] tracking-cad capitalize inline-flex items-center gap-1.5 transition-colors"
               >
                 <QrCode className="w-3.5 h-3.5" />
                 <span>BOOKMARKABLE QR SCREEN (/card?view=qr)</span>
@@ -1571,7 +1571,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
               alt="Casegoods CG Monogram QR Preview"
               className="w-64 sm:w-72 h-auto block select-none"
             />
-            <div className="text-[0.68rem] tracking-cad uppercase text-black/75 text-center">
+            <div className="text-[0.68rem] tracking-cad capitalize text-black/75 text-center">
               CONCENTRIC ROUNDED-SQUARE CASEGOODS QR · ECC-H (30% RECOVERY)
             </div>
           </div>

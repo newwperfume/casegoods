@@ -174,7 +174,7 @@ export const CadModal: React.FC<CadModalProps> = ({
           <div
             className={`flex-1 min-w-0 ${activeTheme.barBg} ${activeTheme.barText} border border-black rounded-[9px] px-4 py-2 flex items-center justify-start text-left overflow-hidden`}
           >
-            <span className="text-[0.74rem] tracking-cad uppercase font-medium truncate">
+            <span className="text-[0.74rem] tracking-cad capitalize font-medium truncate">
               {project.code} — {project.title}
             </span>
           </div>
@@ -182,10 +182,10 @@ export const CadModal: React.FC<CadModalProps> = ({
           <button
             type="button"
             onClick={onClose}
-            className="px-3.5 py-2 rounded-[9px] border border-black bg-white text-black text-[0.70rem] tracking-cad uppercase hover:bg-black hover:text-white transition-all cursor-pointer flex items-center gap-1 font-medium shrink-0"
+            className="px-3.5 py-2 rounded-[9px] border border-black bg-white text-black text-[0.70rem] tracking-cad capitalize hover:bg-black hover:text-white transition-all cursor-pointer flex items-center gap-1 font-medium shrink-0"
             aria-label="Close high-resolution viewer"
           >
-            <span>CLOSE</span>
+            <span>Close</span>
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -245,7 +245,7 @@ export const CadModal: React.FC<CadModalProps> = ({
                   className="border-[0.75px] border-black rounded-[9px] overflow-hidden"
                 >
                   <div
-                    className={`${activeTheme.barBg} ${activeTheme.barText} px-5 py-3 text-[0.76rem] tracking-cad uppercase font-light flex flex-wrap items-center justify-between gap-2`}
+                    className={`${activeTheme.barBg} ${activeTheme.barText} px-5 py-3 text-[0.76rem] tracking-cad capitalize font-light flex flex-wrap items-center justify-between gap-2`}
                   >
                     <span>ARCHITECTURAL MATERIAL &amp; JOINERY SCHEDULE — {project.code}</span>
                     <span>{project.dimensions}</span>
@@ -256,7 +256,7 @@ export const CadModal: React.FC<CadModalProps> = ({
                         key={idx}
                         className="p-4 sm:px-6 sm:py-4 grid grid-cols-1 sm:grid-cols-3 gap-2 text-left"
                       >
-                        <span className="text-[0.72rem] tracking-cad uppercase text-black/75 font-light">
+                        <span className="text-[0.72rem] tracking-cad capitalize text-black/75 font-light">
                           {item.label}
                         </span>
                         <span className="sm:col-span-2 text-[0.90rem] font-light tracking-[0.015em] text-black leading-relaxed">
@@ -297,7 +297,7 @@ export const CadModal: React.FC<CadModalProps> = ({
         <div className="pt-0.5 flex flex-wrap items-center justify-between gap-2 text-[0.74rem] tracking-cad transition-colors duration-300">
           <div className="flex items-center gap-1.5 sm:gap-2 w-full md:w-auto justify-between md:justify-start">
             <div className="flex items-center gap-1.5 sm:gap-2">
-              <span className="text-black/75 uppercase hidden sm:inline font-light">ZOOM:</span>
+              <span className="text-black/75 capitalize hidden sm:inline font-light">Zoom:</span>
               <button
                 type="button"
                 onClick={() => handleZoom(0.25)}
@@ -330,14 +330,14 @@ export const CadModal: React.FC<CadModalProps> = ({
                   title="Save Watermarked Sheet PNG"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  <span>SAVE PNG</span>
+                  <span>Save PNG</span>
                 </button>
               )}
             </div>
 
             {/* Mobile: Current Image Name Pill Directly to the Right of SAVE PNG */}
             <span
-              className={`md:hidden ${activeTheme.barBg} text-black border border-black rounded-[9px] px-3 py-1.5 text-[0.70rem] tracking-cad uppercase font-medium whitespace-nowrap truncate`}
+              className={`md:hidden ${activeTheme.barBg} text-black border border-black rounded-[9px] px-3 py-1.5 text-[0.70rem] tracking-cad capitalize font-medium whitespace-nowrap truncate`}
             >
               {isSpecsOpen ? 'SPEC SHEET' : activeImage?.sheetNumber || 'SHEET'}
             </span>
@@ -356,7 +356,7 @@ export const CadModal: React.FC<CadModalProps> = ({
                     setZoomLevel(1);
                     setCurrentIndex(idx);
                   }}
-                  className={`px-3.5 py-2 rounded-[9px] border border-black text-[0.70rem] tracking-cad uppercase transition-all cursor-pointer ${
+                  className={`px-3.5 py-2 rounded-[9px] border border-black text-[0.70rem] tracking-cad capitalize transition-all cursor-pointer ${
                     isSheetActive
                       ? `${activeTheme.barBg} text-black font-medium`
                       : `bg-white text-black font-light ${activeTheme.hoverBg} ${activeTheme.hoverText}`
@@ -373,13 +373,13 @@ export const CadModal: React.FC<CadModalProps> = ({
                 setIsSpecsOpen((prev) => !prev);
                 setZoomLevel(1);
               }}
-              className={`px-3.5 py-2 rounded-[9px] border border-black text-[0.70rem] tracking-cad uppercase transition-all cursor-pointer ${
+              className={`px-3.5 py-2 rounded-[9px] border border-black text-[0.70rem] tracking-cad capitalize transition-all cursor-pointer ${
                 isSpecsOpen
                   ? `${activeTheme.barBg} text-black font-medium`
                   : `bg-white text-black font-light ${activeTheme.hoverBg} ${activeTheme.hoverText}`
               }`}
             >
-              SPEC SHEET
+              SPEC Sheet
             </button>
           </div>
         </div>

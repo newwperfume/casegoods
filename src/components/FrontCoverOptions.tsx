@@ -64,8 +64,8 @@ export const FrontCoverOptions: React.FC<FrontCoverOptionsProps> = ({
 
         {/* 3. Full-Width Black Statement Box */}
         <div className="@container ui-surface w-full bg-black text-white border-[1.5px] border-black rounded-[9px] py-3 md:py-5 px-3 md:px-5 text-center overflow-hidden flex items-center justify-center">
-          <h1 className="w-full text-[3.55cqw] font-light tracking-[0.025em] lowercase text-white leading-none whitespace-nowrap select-none">
-            we make the things that have never been made before
+          <h1 className="w-full text-[3.45cqw] font-light tracking-[0.02em] capitalize text-white leading-none whitespace-nowrap select-none">
+            We Make The Things That Have Never Been Made Before
           </h1>
         </div>
       </div>
@@ -82,12 +82,12 @@ export const FrontCoverOptions: React.FC<FrontCoverOptionsProps> = ({
             className="ui-surface bg-[#EF6922] text-black border border-black rounded-[8px] md:rounded-[9px] px-2.5 py-2.5 md:p-4 flex items-center justify-between gap-1 text-left hover:bg-black hover:text-white transition-colors cursor-pointer group"
           >
             <div className="min-w-0">
-              <div className="hidden md:block text-[0.62rem] tracking-cad uppercase font-medium opacity-80 leading-tight truncate">
-                DESIGN &amp; METHODOLOGY
+              <div className="hidden md:block text-[0.62rem] tracking-cad capitalize font-medium opacity-80 leading-tight truncate">
+                Design &amp; Methodology
               </div>
-              <div className="text-[0.66rem] md:text-[0.80rem] tracking-cad uppercase font-medium md:mt-0.5 leading-tight truncate">
-                <span className="md:hidden">STUDIO</span>
-                <span className="hidden md:inline">ENTER STUDIO</span>
+              <div className="text-[0.66rem] md:text-[0.80rem] tracking-cad capitalize font-medium md:mt-0.5 leading-tight truncate">
+                <span className="md:hidden">Studio</span>
+                <span className="hidden md:inline">Enter Studio</span>
               </div>
             </div>
             <ArrowRight className="w-3.5 h-3.5 md:w-4 md:h-4 shrink-0 transition-transform group-hover:translate-x-1" />
@@ -101,12 +101,12 @@ export const FrontCoverOptions: React.FC<FrontCoverOptionsProps> = ({
             className="ui-surface bg-[#27AAE0] text-black border border-black rounded-[8px] md:rounded-[9px] px-2.5 py-2.5 md:p-4 flex items-center justify-between gap-1 text-left hover:bg-black hover:text-white transition-colors cursor-pointer group"
           >
             <div className="min-w-0">
-              <div className="hidden md:block text-[0.62rem] tracking-cad uppercase font-medium opacity-80 leading-tight truncate">
-                SELECTED WORK
+              <div className="hidden md:block text-[0.62rem] tracking-cad capitalize font-medium opacity-80 leading-tight truncate">
+                Selected Work
               </div>
-              <div className="text-[0.66rem] md:text-[0.80rem] tracking-cad uppercase font-medium md:mt-0.5 leading-tight truncate">
-                <span className="md:hidden">WORK</span>
-                <span className="hidden md:inline">3D RENDERS &amp; 2D CAD</span>
+              <div className="text-[0.66rem] md:text-[0.80rem] tracking-cad capitalize font-medium md:mt-0.5 leading-tight truncate">
+                <span className="md:hidden">Work</span>
+                <span className="hidden md:inline">3D Renders &amp; 2D CAD</span>
               </div>
             </div>
             <ArrowRight className="w-3.5 h-3.5 md:w-4 md:h-4 shrink-0 transition-transform group-hover:translate-x-1" />
@@ -120,12 +120,12 @@ export const FrontCoverOptions: React.FC<FrontCoverOptionsProps> = ({
             className="ui-surface bg-[#FDCB33] text-black border border-black rounded-[8px] md:rounded-[9px] px-2.5 py-2.5 md:p-4 flex items-center justify-between gap-1 text-left hover:bg-black hover:text-white transition-colors cursor-pointer group"
           >
             <div className="min-w-0">
-              <div className="hidden md:block text-[0.62rem] tracking-cad uppercase font-medium opacity-80 leading-tight truncate">
-                CONCEPT VISUALIZER
+              <div className="hidden md:block text-[0.62rem] tracking-cad capitalize font-medium opacity-80 leading-tight truncate">
+                Concept Visualizer
               </div>
-              <div className="text-[0.66rem] md:text-[0.80rem] tracking-cad uppercase font-medium md:mt-0.5 leading-tight truncate">
-                <span className="md:hidden">VISUALIZE</span>
-                <span className="hidden md:inline">BUILD YOUR IDEA</span>
+              <div className="text-[0.66rem] md:text-[0.80rem] tracking-cad capitalize font-medium md:mt-0.5 leading-tight truncate">
+                <span className="md:hidden">Visualize</span>
+                <span className="hidden md:inline">Build Your Idea</span>
               </div>
             </div>
             <ArrowRight className="w-3.5 h-3.5 md:w-4 md:h-4 shrink-0 transition-transform group-hover:translate-x-1" />

@@ -14,27 +14,27 @@ export interface PortfolioProject extends ProjectData {
 export const PILLAR_PRESETS = [
   {
     id: 'pillar-01',
-    label: '01 / ORANGE — ARCHITECTURAL MILLWORK',
+    label: '01 / Orange — Architectural Millwork',
     pillarBg: 'bg-[#EF6922]',
-    pillarCode: 'PILLAR 01 / ARCHITECTURAL MILLWORK',
+    pillarCode: 'Pillar 01 / Architectural Millwork',
     categoryTag: 'architectural' as PortfolioCategoryTag,
-    defaultCategory: 'ARCHITECTURAL BUILT-IN',
+    defaultCategory: 'Architectural Built-In',
   },
   {
     id: 'pillar-02',
-    label: '02 / BLUE — WET BARS, ISLANDS & SPECIALTY',
+    label: '02 / Blue — Wet Bars, Islands & Specialty',
     pillarBg: 'bg-[#27AAE0]',
-    pillarCode: 'PILLAR 02 / WET BARS, ISLANDS & SPECIALTY',
+    pillarCode: 'Pillar 02 / Wet Bars, Islands & Specialty',
     categoryTag: 'commercial' as PortfolioCategoryTag,
-    defaultCategory: 'WET BAR & SPECIALTY CABINETRY',
+    defaultCategory: 'Wet Bar & Specialty Cabinetry',
   },
   {
     id: 'pillar-03',
-    label: '03 / YELLOW — HEIRLOOM FURNITURE & 2D CAD',
+    label: '03 / Yellow — Heirloom Furniture & 2D CAD',
     pillarBg: 'bg-[#FDCB33]',
-    pillarCode: 'PILLAR 03 / HEIRLOOM PRODUCTS & 2D CAD',
+    pillarCode: 'Pillar 03 / Heirloom Products & 2D CAD',
     categoryTag: 'furniture' as PortfolioCategoryTag,
-    defaultCategory: 'HEIRLOOM FURNITURE & CAD SUBMITTAL',
+    defaultCategory: 'Heirloom Furniture & CAD Submittal',
   },
 ] as const;
 
@@ -154,12 +154,12 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'family-room',
     code: '1064HEM',
-    pillarCode: 'PILLAR 01 / ARCHITECTURAL MILLWORK',
+    pillarCode: 'Pillar 01 / Architectural Millwork',
     pillarBg: 'bg-[#EF6922]',
     tolerance: '± 1/32" RHINO 3D',
-    title: 'FAMILY ROOM CABINETS & WINDOW BENCH',
+    title: 'Family Room Cabinets & Window Bench',
     recipient: 'HOLLYE HEMPEL',
-    category: 'ARCHITECTURAL BUILT-IN',
+    category: 'Architectural Built-In',
     categoryTag: 'architectural',
     materials: 'FLUTED BLACK WALNUT · FINGER-JOINTED WHITE OAK · TURNED PULLS',
     dimensions: '144" W × 96" H FULL-WALL INSTALLATION',
@@ -198,19 +198,19 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
     ] as ProjectImage[],
     specs: [
       {
-        label: 'PRIMARY HARDWOODS',
+        label: 'Primary Hardwoods',
         value: 'Select American Black Walnut & Rift/Quarter-Sawn White Oak',
       },
       {
-        label: 'DOOR & DRAWER MILLWORK',
+        label: 'Door & Drawer Millwork',
         value: 'Custom vertical and horizontal semicircular fluting machined in-house',
       },
       {
-        label: 'CASEWORK JOINERY',
+        label: 'Casework Joinery',
         value: 'Exposed 3/4" box finger-joints along solid white oak case corners',
       },
       {
-        label: 'HARDWARE & PULLS',
+        label: 'Hardware & Pulls',
         value: 'Custom lathe-turned solid wood cylindrical pulls & concealed soft-close runners',
       },
     ],
@@ -220,12 +220,12 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'residential-kitchen-cad',
     code: '1036HEI',
-    pillarCode: 'PILLAR 01 / ARCHITECTURAL MILLWORK',
+    pillarCode: 'Pillar 01 / Architectural Millwork',
     pillarBg: 'bg-[#EF6922]',
     tolerance: '± 1/32" 2D CAD',
-    title: 'RESIDENTIAL KITCHEN MILLWORK & ISLAND',
+    title: 'Residential Kitchen Millwork & Island',
     recipient: 'RESIDENTIAL COMMISSION — OMAHA, NE',
-    category: 'ARCHITECTURAL KITCHEN MILLWORK',
+    category: 'Architectural Kitchen Millwork',
     categoryTag: 'architectural',
     materials: 'PAINTED WHITE SHAKER · VERTICAL-GRAIN WALNUT · 1.5" QUARTZ SLAB',
     dimensions: '9\'-0" CEILING DATUM · 72" BASE ISLAND + 12" L-OVERHANG',
@@ -256,32 +256,32 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
     ] as ProjectImage[],
     specs: [
       {
-        label: 'KITCHEN LAYOUT',
+        label: 'Kitchen Layout',
         value:
           'L-shaped perimeter: West Wall 5-lite door, refrigerator alcove & full-height pantry tower; North Wall range under walnut hood, stacked uppers, floating shelves & buffet base run; freestanding working island',
       },
       {
-        label: 'PERIMETER CABINETRY',
+        label: 'Perimeter Cabinetry',
         value:
           'Painted white Shaker base cabinetry, full-height pantry tower, refrigerator alcove & stacked upper cabinets to 9\'-0" ceiling datum',
       },
       {
-        label: 'WALNUT FEATURE MILLWORK',
+        label: 'Walnut Feature Millwork',
         value:
           'Custom vertical-grain American Black Walnut range hood & floating open shelving paired with matte black bar pulls',
       },
       {
-        label: 'COUNTERTOPS & TILE',
+        label: 'Countertops & Tile',
         value:
           '1.5" quartz slab countertops paired with vertical stacked tile backsplash across range and buffet walls',
       },
       {
-        label: 'ISLAND CONFIGURATION',
+        label: 'Island Configuration',
         value:
           '72" working base carcass (24" dishwasher, 30" undermount sink base, 18" trash pull-out), paneled seating back & 12" L-shaped quartz overhang',
       },
       {
-        label: 'ARCHITECTURAL SUBMITTAL',
+        label: 'Architectural Submittal',
         value:
           '3-sheet coordinated 2D CAD package: A-101 Elevations & Sections, A-102 Floor Plan & 30° Isometric, A-103 Island Details',
       },
@@ -292,12 +292,12 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'wet-bar',
     code: '1064HEM-WB',
-    pillarCode: 'PILLAR 02 / WET BARS, ISLANDS & SPECIALTY',
+    pillarCode: 'Pillar 02 / Wet Bars, Islands & Specialty',
     pillarBg: 'bg-[#27AAE0]',
     tolerance: '± 1/32" RHINO 3D',
-    title: 'WET BAR CREDENZA & FLUTED OAK ISLAND',
+    title: 'Wet Bar Credenza & Fluted Oak Island',
     recipient: 'HOLLYE HEMPEL',
-    category: 'WET BAR & SPECIALTY CABINETRY',
+    category: 'Wet Bar & Specialty Cabinetry',
     categoryTag: 'commercial',
     materials: 'BAUHAUS COLOR-BLOCKED DRAWERS · FLUTED WHITE OAK ISLAND · WALNUT RAIL',
     dimensions: '96" BACK BAR + 84" × 36" RADIUS ISLAND',
@@ -329,20 +329,20 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
     ] as ProjectImage[],
     specs: [
       {
-        label: 'ISLAND FRONT',
+        label: 'Island Front',
         value: 'Oversized vertical fluted white oak columns with solid walnut foot rail',
       },
       {
-        label: 'ACCENT DRAWER FRONTS',
+        label: 'Accent Drawer Fronts',
         value:
           'Color-blocked in Bauhaus Orange (#EF6922), Fabrication Blue (#27AAE0) & Gray (#CBCBCB)',
       },
       {
-        label: 'CASEWORK & DOORS',
+        label: 'Casework & Doors',
         value: 'Vertical book-matched walnut doors with integrated black finger pulls',
       },
       {
-        label: 'COUNTERTOPS',
+        label: 'Countertops',
         value: 'Matte black radiused countertop with drop-in stainless bar sink',
       },
     ],
@@ -352,12 +352,12 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'kids-kitchen',
     code: '1070MCG',
-    pillarCode: 'PILLAR 03 / HEIRLOOM PRODUCTS & 2D CAD',
+    pillarCode: 'Pillar 03 / Heirloom Products & 2D CAD',
     pillarBg: 'bg-[#FDCB33]',
     tolerance: 'FRACTIONAL 2D CAD',
-    title: 'HEIRLOOM PLAY KITCHEN & BUILT-IN WALL',
+    title: 'Heirloom Play Kitchen & Built-In Wall',
     recipient: 'LAUREN & JOE MCGILL',
-    category: 'HEIRLOOM FURNITURE & CAD SUBMITTAL',
+    category: 'Heirloom Furniture & CAD Submittal',
     categoryTag: 'furniture',
     materials: 'SOLID BLACK WALNUT · STACKED-BALL LATHE LEGS · SCALLOPED APRON',
     dimensions: '48 1/4" W KITCHENETTE + 72 3/4" W × 101" H BUILT-IN',
@@ -366,19 +366,19 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
     images: [...KIDS_KITCHEN_CAD_SHEETS] as ProjectImage[],
     specs: [
       {
-        label: 'ENGINEERING SOFTWARE',
+        label: 'Engineering Software',
         value: 'Rhino 3D CAD Modeling & Dimensioned 2D Architectural Shop Drawings',
       },
       {
-        label: 'KITCHENETTE WIDTH',
+        label: 'Kitchenette Width',
         value: '48 1/4" Overall Countertop Span × 30 1/2" Counter Height',
       },
       {
-        label: 'TURNED & SHAPED DETAILS',
+        label: 'Turned & Shaped Details',
         value: 'Lathe-turned stacked-ball legs (9 3/4" H) with continuous scalloped apron',
       },
       {
-        label: 'ADJACENT MILLWORK',
+        label: 'Adjacent Millwork',
         value: '72 3/4" W × 101" H full-height architectural storage cabinetry',
       },
     ],
@@ -388,12 +388,12 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
   {
     id: 'coffee-table',
     code: 'CG-CT01',
-    pillarCode: 'PILLAR 03 / HEIRLOOM PRODUCTS & 2D CAD',
+    pillarCode: 'Pillar 03 / Heirloom Products & 2D CAD',
     pillarBg: 'bg-[#FDCB33]',
     tolerance: '± 1/32" RHINO 3D',
-    title: 'WHITE OAK MORTISE & TENON COFFEE TABLE',
+    title: 'White Oak Mortise & Tenon Coffee Table',
     recipient: 'HEIRLOOM COMMISSION — OMAHA, NE',
-    category: 'HEIRLOOM FURNITURE & CAD SUBMITTAL',
+    category: 'Heirloom Furniture & CAD Submittal',
     categoryTag: 'furniture',
     materials: 'SOLID WHITE OAK · TWIN MORTISE & TENON BASE · NOTCHED LOWER SHELF',
     dimensions: '56.00" L × 32.00" W × 18.00" H',
@@ -425,25 +425,25 @@ export const DEFAULT_PORTFOLIO_PROJECTS: PortfolioProject[] = [
     ] as ProjectImage[],
     specs: [
       {
-        label: 'PRIMARY HARDWOOD & EDGES',
+        label: 'Primary Hardwood & Edges',
         value: 'Select Quarter & Rift-Sawn Solid White Oak with 1/4" roundover on all exposed edges',
       },
       {
-        label: 'OVERALL DIMENSIONS',
+        label: 'Overall Dimensions',
         value: '56.00" L × 32.00" W × 18.00" H (1.50" solid slab top · 50.00" × 29.00" base)',
       },
       {
-        label: 'STEPPED L-LEGS & APRONS',
+        label: 'Stepped L-Legs & Aprons',
         value:
           '1.50" square leg shafts stepping inward to 3.00" upper ears, twin-doweled into 23.00" × 3.00" short end aprons',
       },
       {
-        label: 'SLATS & MORTISE-TENONS',
+        label: 'Slats & Mortise-Tenons',
         value:
           '5× upper and 5× lower slats (1.50" H × 3/4" W) each machined with 1/2" L × 1" H × 1/2" W tenons on both ends',
       },
       {
-        label: 'LOWER SHELF & HARDWARE',
+        label: 'Lower Shelf & Hardware',
         value:
           '0.75" solid White Oak lower shelf notched around all four legs with 0.50" overhang, flush oak edge plugs & leveling glides',
       },

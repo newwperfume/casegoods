@@ -1,12 +1,53 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: 'Nexa Light';
-  src: url('/assets/NexaLight.ttf') format('opentype'),
-       url('/assets/NexaLight.ttf') format('truetype');
-  font-weight: 100 900;
+  font-family: 'Casegoods Studio Sans';
+  src: url('/fonts/CasegoodsStudioSans-Light.woff2') format('woff2'),
+       url('/fonts/CasegoodsStudioSans-Light.otf') format('opentype');
+  font-weight: 100 300;
   font-style: normal;
   font-display: swap;
+}
+
+@font-face {
+  font-family: 'Casegoods Studio Sans';
+  src: url('/fonts/CasegoodsStudioSans-Regular.woff2') format('woff2'),
+       url('/fonts/CasegoodsStudioSans-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Casegoods Studio Sans';
+  src: url('/fonts/CasegoodsStudioSans-SemiBold.woff2') format('woff2'),
+       url('/fonts/CasegoodsStudioSans-SemiBold.otf') format('opentype');
+  font-weight: 500 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Casegoods Studio Mono';
+  src: url('/fonts/CasegoodsStudioMono-Regular.woff2') format('woff2'),
+       url('/fonts/CasegoodsStudioMono-Regular.otf') format('opentype');
+  font-weight: 100 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Casegoods Studio Mono';
+  src: url('/fonts/CasegoodsStudioMono-Bold.woff2') format('woff2'),
+       url('/fonts/CasegoodsStudioMono-Bold.otf') format('opentype');
+  font-weight: 600 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  --font-sans: 'Casegoods Studio Sans', 'Montserrat', 'Questrial', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Casegoods Studio Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @layer base {
@@ -18,13 +59,15 @@
     --blue-fabrication: #27AAE0;
     --yellow-flex: #FDCB33;
     --radius-cad: 9px;
-    --font-nexa: 'Nexa Light', 'Montserrat', 'Questrial', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-studio-sans: 'Casegoods Studio Sans', 'Montserrat', 'Questrial', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-studio-mono: 'Casegoods Studio Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-nexa: var(--font-studio-sans);
   }
 
   html {
     scroll-behavior: smooth;
-    font-family: var(--font-nexa);
-    font-weight: 300;
+    font-family: var(--font-studio-sans);
+    font-weight: 400;
     background-color: var(--white);
     color: var(--black);
   }
@@ -35,21 +78,29 @@
   }
 }
 
-/* Nexa Light typographic letter-spacing & proportions */
+/* Casegoods Studio Sans & Mono typographic letter-spacing & proportions */
 .font-nexa {
-  font-family: var(--font-nexa);
+  font-family: var(--font-studio-sans);
+}
+
+.font-studio-sans {
+  font-family: var(--font-studio-sans);
+}
+
+.font-studio-mono {
+  font-family: var(--font-studio-mono);
 }
 
 .tracking-cad {
-  letter-spacing: 0.14em;
+  letter-spacing: 0.05em;
 }
 
 .tracking-cad-wide {
-  letter-spacing: 0.18em;
+  letter-spacing: 0.12em;
 }
 
 .tracking-cad-tight {
-  letter-spacing: 0.08em;
+  letter-spacing: 0.03em;
 }
 
 /* Architectural blueprint grid texture */
@@ -173,8 +224,8 @@ body.wall-dragging * {
   color: var(--cg-black);
   font-size: 0.64rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
   white-space: nowrap;
   cursor: pointer;
   transition: background-color 140ms ease, color 140ms ease;
@@ -232,8 +283,8 @@ body.wall-dragging * {
   color: var(--cg-black);
   font-size: 0.66rem;
   font-weight: 500;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
   text-align: left;
   cursor: pointer;
   transition: background-color 120ms ease, border-color 120ms ease;
@@ -374,8 +425,8 @@ body.wall-dragging * {
   color: var(--cg-black);
   font-size: 0.67rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
   white-space: nowrap;
   cursor: pointer;
   transition: border-color 140ms ease, filter 140ms ease;
@@ -403,7 +454,7 @@ body.wall-dragging * {
 }
 
 .wall-tool-size {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-studio-mono);
   font-size: 0.58rem;
   font-weight: 400;
   letter-spacing: 0.02em;
@@ -432,8 +483,8 @@ body.wall-dragging * {
   flex: 1 1 0;
   min-width: 0;
   font-size: 0.63rem;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
   color: rgba(0, 0, 0, 0.48);
   white-space: nowrap;
   overflow: hidden;
@@ -454,8 +505,8 @@ body.wall-dragging * {
   color: var(--cg-black);
   font-size: 0.64rem;
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
   white-space: nowrap;
   cursor: pointer;
   transition: background-color 140ms ease, color 140ms ease;
@@ -496,8 +547,8 @@ body.wall-dragging * {
   color: var(--cg-black);
   font-size: 0.62rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
   white-space: nowrap;
   flex-shrink: 0;
   cursor: pointer;
@@ -625,8 +676,8 @@ body.wall-dragging * {
   color: var(--cg-white);
   font-size: 0.62rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
   user-select: none;
 }
 
@@ -662,7 +713,7 @@ body.wall-dragging * {
   justify-content: center;
   min-width: 17px;
   height: 100%;
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-studio-mono);
   font-size: 0.68rem;
   font-weight: 700;
   color: var(--cg-black);
@@ -681,8 +732,8 @@ body.wall-dragging * {
 .text-action-link {
   font-size: 0.7rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
   color: var(--cg-black);
   background: none;
   border: 0;

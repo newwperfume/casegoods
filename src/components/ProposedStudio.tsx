@@ -71,10 +71,10 @@ export const STUDIO_INDEX_PAGES: ProposedPageMeta[] = [
   {
     id: 'methodology',
     code: '01',
-    shortTag: '01 / CAD & DESIGN',
-    label: '01 / DESIGN & METHODOLOGY',
-    headerTitle: '01 / DESIGN & METHODOLOGY — FROM 2D RHINO CAD TO HANDCRAFTED REALITY',
-    headerRight: 'DWG-CG-001 · TOLERANCE: ± 1/32"',
+    shortTag: '01 / CAD & Design',
+    label: '01 / Design & Methodology',
+    headerTitle: '01 / Design & Methodology — From 2D Rhino CAD To Handcrafted Reality',
+    headerRight: 'DWG-CG-001 · Tolerance: ± 1/32"',
     bgClass: 'bg-[#EF6922]',
     textClass: 'text-black',
     hoverBgClass: 'hover:bg-[#EF6922]',
@@ -83,10 +83,10 @@ export const STUDIO_INDEX_PAGES: ProposedPageMeta[] = [
   {
     id: 'work',
     code: '02',
-    shortTag: '02 / WORK',
-    label: '02 / SELECTED WORK',
-    headerTitle: '02 / SELECTED WORK — 3D DESIGN PROPOSALS & 2D RHINO SHOP DRAWINGS',
-    headerRight: 'CLICK ANY SHEET TO ZOOM FULLSCREEN',
+    shortTag: '02 / Work',
+    label: '02 / Selected Work',
+    headerTitle: '02 / Selected Work — 3D Design Proposals & 2D Rhino Shop Drawings',
+    headerRight: 'Click Any Sheet To Zoom Fullscreen',
     bgClass: 'bg-[#27AAE0]',
     textClass: 'text-black',
     hoverBgClass: 'hover:bg-[#27AAE0]',
@@ -95,10 +95,10 @@ export const STUDIO_INDEX_PAGES: ProposedPageMeta[] = [
   {
     id: 'capabilities',
     code: '03',
-    shortTag: '03 / CAPABILITIES',
-    label: '03 / CAPABILITIES & SPECS',
-    headerTitle: '03 / STUDIO CAPABILITIES, MATERIALS & JOINERY',
-    headerRight: 'SPEC-CG-003 · OMAHA STUDIO',
+    shortTag: '03 / Capabilities',
+    label: '03 / Capabilities & Specs',
+    headerTitle: '03 / Studio Capabilities, Materials & Joinery',
+    headerRight: 'SPEC-CG-003 · Omaha Studio',
     bgClass: 'bg-[#FDCB33]',
     textClass: 'text-black',
     hoverBgClass: 'hover:bg-[#FDCB33]',
@@ -107,10 +107,10 @@ export const STUDIO_INDEX_PAGES: ProposedPageMeta[] = [
   {
     id: 'process',
     code: '04',
-    shortTag: '04 / PROCESS',
-    label: '04 / PROCESS & TRADE',
-    headerTitle: '04 / CUSTOM DESIGN PROCESS & ARCHITECTURAL TRADE SUBMITTALS',
-    headerRight: 'HOMEOWNERS · ARCHITECTS · BUILDERS',
+    shortTag: '04 / Process',
+    label: '04 / Process & Trade',
+    headerTitle: '04 / Custom Design Process & Architectural Trade Submittals',
+    headerRight: 'Homeowners · Architects · Builders',
     bgClass: 'bg-[#CBCBCB]',
     textClass: 'text-black',
     hoverBgClass: 'hover:bg-[#CBCBCB]',
@@ -119,10 +119,10 @@ export const STUDIO_INDEX_PAGES: ProposedPageMeta[] = [
   {
     id: 'inquire',
     code: '05',
-    shortTag: '05 / INQUIRE',
-    label: '05 / COMMISSION INQUIRY',
-    headerTitle: '05 / COMMISSION A BUILD — PROJECT INQUIRY SCHEDULE',
-    headerRight: 'DIRECT: 402-830-8782',
+    shortTag: '05 / Inquire',
+    label: '05 / Commission Inquiry',
+    headerTitle: '05 / Commission A Build — Project Inquiry Schedule',
+    headerRight: 'Direct: 402-830-8782',
     bgClass: 'bg-black',
     textClass: 'text-white',
     hoverBgClass: 'hover:bg-black',
@@ -132,11 +132,11 @@ export const STUDIO_INDEX_PAGES: ProposedPageMeta[] = [
   {
     id: 'visualizer',
     code: '06',
-    shortTag: '06 / VISUALIZER',
-    label: '06 / CONCEPT VISUALIZER',
+    shortTag: '06 / Visualizer',
+    label: '06 / Concept Visualizer',
     headerTitle:
-      '06 / CUSTOM CONCEPT VISUALIZER — TEST YOUR CUSTOM BUILD IDEA IN 3D RENDER OR 2D CAD',
-    headerRight: 'DWG-CG-006 · 3D PROPOSAL & 2D CAD',
+      '06 / Custom Concept Visualizer — Test Your Custom Build Idea In 3D Render Or 2D CAD',
+    headerRight: 'DWG-CG-006 · 3D Proposal & 2D CAD',
     bgClass: 'bg-black',
     textClass: 'text-white',
     hoverBgClass: 'hover:bg-black',
@@ -162,7 +162,7 @@ const INSPECTION_LENSES: LensItem[] = [
   {
     id: 'joint',
     code: '01 / THE JOINT',
-    title: 'EXPOSED FINGER-JOINTED WHITE OAK',
+    title: 'Exposed Finger-Jointed White Oak',
     dwgRef: 'DWG-1064HEM-R04',
     image: ASSETS.familyRoom.sheet4JoineryDetail,
     imageAlt: 'Exposed finger-jointed white oak and horizontally fluted walnut joinery',
@@ -174,7 +174,7 @@ const INSPECTION_LENSES: LensItem[] = [
   {
     id: 'grain',
     code: '02 / THE TEXTURE',
-    title: 'DEEP-FLUTED BLACK WALNUT & TURNED PULLS',
+    title: 'Deep-Fluted Black Walnut & Turned Pulls',
     dwgRef: 'DWG-1064HEM-R03',
     image: ASSETS.familyRoom.sheet3FlutedDetail,
     imageAlt: 'Macro detail of fluted walnut doors and bespoke turned pulls',
@@ -186,7 +186,7 @@ const INSPECTION_LENSES: LensItem[] = [
   {
     id: 'line',
     code: '03 / THE DRAWING',
-    title: 'DIMENSIONED 2D RHINO SHOP DRAWINGS',
+    title: 'Dimensioned 2D Rhino Shop Drawings',
     dwgRef: 'DWG-1070MCG-A101',
     image: '/downloads/drawings/casegoods-1070MCG-A101-elevations-sections.png',
     imageAlt: 'Casegoods 2D Rhino CAD Sheet A-101 showing elevations, plumbing rough-in, and sections with fractional callouts',
@@ -199,7 +199,7 @@ const INSPECTION_LENSES: LensItem[] = [
   {
     id: 'color',
     code: '04 / THE UNEXPECTED',
-    title: 'BAUHAUS COLOR-BLOCKING & FLUTED ISLANDS',
+    title: 'Bauhaus Color-Blocking & Fluted Islands',
     dwgRef: 'DWG-1064HEM-WB-R02',
     image: ASSETS.wetBar.sheet7ColorBlockedDrawers,
     imageAlt: 'Wet bar peninsula island working elevation with bar sink, walnut doors, and Bauhaus color-blocked drawer stack',
@@ -593,7 +593,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                   aria-expanded={menuOpen}
                   aria-haspopup="true"
                   onClick={() => setMenuOpen((prev) => !prev)}
-                  className={`w-full ${activePageMeta.bgClass} ${activePageMeta.textClass} hover:opacity-90 text-[0.75rem] tracking-cad uppercase py-2.5 px-4 rounded-[9px] border-[1.5px] border-black transition-colors cursor-pointer font-medium whitespace-nowrap flex items-center justify-between gap-2`}
+                  className={`w-full ${activePageMeta.bgClass} ${activePageMeta.textClass} hover:opacity-90 text-[0.75rem] tracking-cad capitalize py-2.5 px-4 rounded-[9px] border-[1.5px] border-black transition-colors cursor-pointer font-medium whitespace-nowrap flex items-center justify-between gap-2`}
                 >
                   <span>STUDIO INDEX {activePageMeta.code}</span>
                   <ChevronDown
@@ -613,7 +613,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                             key={sec.id}
                             type="button"
                             onClick={() => navigateToPage(sec.id)}
-                            className={`w-full py-2.5 px-3 rounded-[9px] border border-black text-[0.70rem] tracking-cad uppercase transition-colors cursor-pointer text-left font-medium whitespace-nowrap ${
+                            className={`w-full py-2.5 px-3 rounded-[9px] border border-black text-[0.70rem] tracking-cad capitalize transition-colors cursor-pointer text-left font-medium whitespace-nowrap ${
                               isSelected
                                 ? `${sec.bgClass} ${sec.textClass}`
                                 : `bg-white text-black ${sec.hoverBgClass} ${sec.hoverTextClass}`
@@ -653,13 +653,13 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                 <button
                   type="button"
                   onClick={() => navigateToPage('inquire')}
-                  className={`w-full text-[0.75rem] tracking-cad uppercase py-2.5 px-4 rounded-[9px] border-[1.5px] border-black transition-colors cursor-pointer text-center font-medium whitespace-nowrap ${
+                  className={`w-full text-[0.75rem] tracking-cad capitalize py-2.5 px-4 rounded-[9px] border-[1.5px] border-black transition-colors cursor-pointer text-center font-medium whitespace-nowrap ${
                     activePage === 'inquire'
                       ? 'bg-[#FDCB33] text-black hover:bg-[#EF6922]'
                       : 'bg-black text-white hover:bg-[#EF6922] hover:text-black'
                   }`}
                 >
-                  COMMISSION A BUILD →
+                  Commission A Build →
                 </button>
               </div>
 
@@ -668,7 +668,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                 <button
                   type="button"
                   onClick={() => setMenuOpen((prev) => !prev)}
-                  className={`flex-1 ${activePageMeta.bgClass} ${activePageMeta.textClass} text-[0.70rem] tracking-cad uppercase py-2.5 px-3 rounded-[9px] border-[1.5px] border-black font-medium whitespace-nowrap flex items-center justify-between gap-1.5 cursor-pointer`}
+                  className={`flex-1 ${activePageMeta.bgClass} ${activePageMeta.textClass} text-[0.70rem] tracking-cad capitalize py-2.5 px-3 rounded-[9px] border-[1.5px] border-black font-medium whitespace-nowrap flex items-center justify-between gap-1.5 cursor-pointer`}
                 >
                   <span>STUDIO INDEX {activePageMeta.code}</span>
                   <ChevronDown
@@ -680,13 +680,13 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                 <button
                   type="button"
                   onClick={() => navigateToPage('inquire')}
-                  className={`shrink-0 text-[0.70rem] tracking-cad uppercase py-2.5 px-3.5 rounded-[9px] border-[1.5px] border-black font-medium whitespace-nowrap text-center transition-colors cursor-pointer ${
+                  className={`shrink-0 text-[0.70rem] tracking-cad capitalize py-2.5 px-3.5 rounded-[9px] border-[1.5px] border-black font-medium whitespace-nowrap text-center transition-colors cursor-pointer ${
                     activePage === 'inquire'
                       ? 'bg-[#FDCB33] text-black hover:bg-[#EF6922]'
                       : 'bg-black text-white hover:bg-[#EF6922] hover:text-black'
                   }`}
                 >
-                  COMMISSION →
+                  Commission →
                 </button>
               </div>
 
@@ -699,7 +699,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                         key={sec.id}
                         type="button"
                         onClick={() => navigateToPage(sec.id)}
-                        className={`w-full py-2.5 px-3.5 rounded-[9px] border border-black text-[0.72rem] tracking-cad uppercase text-left font-medium ${
+                        className={`w-full py-2.5 px-3.5 rounded-[9px] border border-black text-[0.72rem] tracking-cad capitalize text-left font-medium ${
                           isSelected
                             ? `${sec.bgClass} ${sec.textClass}`
                             : `bg-white text-black ${sec.hoverBgClass} ${sec.hoverTextClass}`
@@ -717,7 +717,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
       )}
 
       {/* =======================================================================
-          SEPARATED SINGLE-PAGE STUDIO VIEWPORT
+          Separated Single-Page Studio Viewport
           Opens on the clean minimal front page ('cover'), or renders the
           currently selected studio sheet (01–06) without information overload.
       ======================================================================= */}
@@ -745,10 +745,10 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
               <div className="w-full bg-white border-[1.5px] border-black rounded-[9px] overflow-hidden">
                 {/* Incorporated Section Title Block Bar — Bauhaus Orange (#EF6922) + Black Ink */}
                 <div className="w-full bg-[#EF6922] text-black border-b-[1.5px] border-black px-5 py-3 flex flex-wrap items-center justify-between gap-2 select-none">
-                  <span className="text-[0.80rem] sm:text-[0.86rem] tracking-cad uppercase font-medium">
+                  <span className="text-[0.80rem] sm:text-[0.86rem] tracking-cad capitalize font-medium">
                     01 / DESIGN &amp; METHODOLOGY — FROM 2D RHINO CAD TO HANDCRAFTED REALITY
                   </span>
-                  <span className="text-[0.72rem] tracking-cad uppercase font-medium">
+                  <span className="text-[0.72rem] tracking-cad capitalize font-medium">
                     DWG-CG-001 · TOLERANCE: ± 1/32&quot;
                   </span>
                 </div>
@@ -758,7 +758,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                   {/* Top Lead Row: Open Left-Aligned Studio Proposition (No Outline) + 3 Pillar Quick Links */}
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
                     <div className="lg:col-span-8 py-2 pr-2 sm:pr-4 flex flex-col justify-center text-left">
-                      <p className="text-[0.72rem] tracking-cad uppercase text-black font-medium mb-2">
+                      <p className="text-[0.72rem] tracking-cad capitalize text-black font-medium mb-2">
                         OMAHA, NEBRASKA · CUSTOM FURNITURE &amp; ARCHITECTURAL MILLWORK
                       </p>
                       <h1 className="text-[1.35rem] sm:text-[1.65rem] font-normal text-black leading-snug mb-3">
@@ -778,8 +778,8 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                         onClick={() => navigateToPage('work')}
                         className="flex-1 bg-[#27AAE0] text-black border border-black rounded-[9px] px-4 py-3 flex flex-col justify-center text-left hover:opacity-90 transition-opacity cursor-pointer"
                       >
-                        <span className="text-[0.68rem] tracking-cad uppercase font-medium">
-                          02 / SELECTED WORK →
+                        <span className="text-[0.68rem] tracking-cad capitalize font-medium">
+                          02 / Selected Work →
                         </span>
                         <span className="text-[0.88rem] font-normal mt-0.5">
                           Explore Proposals, Drawings &amp; Builds
@@ -790,7 +790,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                         onClick={() => navigateToPage('capabilities')}
                         className="flex-1 bg-[#FDCB33] text-black border border-black rounded-[9px] px-4 py-3 flex flex-col justify-center text-left hover:opacity-90 transition-opacity cursor-pointer"
                       >
-                        <span className="text-[0.68rem] tracking-cad uppercase font-medium">
+                        <span className="text-[0.68rem] tracking-cad capitalize font-medium">
                           03 / CAPABILITIES &amp; SPECS →
                         </span>
                         <span className="text-[0.88rem] font-normal mt-0.5">
@@ -802,7 +802,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                         onClick={() => navigateToPage('process')}
                         className="flex-1 bg-[#CBCBCB] text-black border border-black rounded-[9px] px-4 py-3 flex flex-col justify-center text-left hover:opacity-90 transition-opacity cursor-pointer"
                       >
-                        <span className="text-[0.68rem] tracking-cad uppercase font-medium">
+                        <span className="text-[0.68rem] tracking-cad capitalize font-medium">
                           04 / PROCESS &amp; TRADE →
                         </span>
                         <span className="text-[0.88rem] font-normal mt-0.5">
@@ -814,7 +814,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
 
                   {/* Section Subheading Above Sheet A-101 & Render 04 */}
                   <div className="pt-1 text-left">
-                    <span className="text-[0.74rem] tracking-cad uppercase font-medium text-black">
+                    <span className="text-[0.74rem] tracking-cad capitalize font-medium text-black">
                       TECHNICAL CAD DRAWINGS &amp; PHOTOREALISTIC PROPOSALS:
                     </span>
                   </div>
@@ -823,8 +823,8 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-stretch">
                     {/* Left Card: 2D Rhino CAD */}
                     <div className="border border-black rounded-[9px] bg-white overflow-hidden flex flex-col">
-                      <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 flex items-center justify-between text-[0.70rem] tracking-cad uppercase font-medium">
-                        <span>02 / ELEVATION B — NORTH WALL</span>
+                      <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 flex items-center justify-between text-[0.70rem] tracking-cad capitalize font-medium">
+                        <span>02 / Elevation B — North Wall</span>
                         <span>DWG-1036HEI</span>
                       </div>
 
@@ -838,7 +838,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                       </div>
 
                       <p className="text-[0.88rem] font-light text-black leading-relaxed text-left px-4 py-3.5">
-                        <strong className="font-medium uppercase tracking-cad-tight text-[0.74rem] mr-2">
+                        <strong className="font-medium capitalize tracking-cad-tight text-[0.74rem] mr-2">
                           2D CAD:
                         </strong>
                         Every joint, reveal, and spatial clearance dialed in prior to milling.
@@ -847,8 +847,8 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
 
                     {/* Right Card: 3D Proposal */}
                     <div className="border border-black rounded-[9px] bg-white overflow-hidden flex flex-col">
-                      <div className="bg-[#EF6922] text-black border-b border-black px-4 py-2.5 flex items-center justify-between text-[0.70rem] tracking-cad uppercase font-medium">
-                        <span>RENDER 04 · 3D HARDWOOD PROPOSAL</span>
+                      <div className="bg-[#EF6922] text-black border-b border-black px-4 py-2.5 flex items-center justify-between text-[0.70rem] tracking-cad capitalize font-medium">
+                        <span>Render 04 · 3D Hardwood Proposal</span>
                         <span>DWG-1064HEM</span>
                       </div>
 
@@ -862,8 +862,8 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                       </div>
 
                       <p className="text-[0.88rem] font-light text-black leading-relaxed text-left px-4 py-3.5">
-                        <strong className="font-medium uppercase tracking-cad-tight text-[0.74rem] mr-2">
-                          3D RENDER:
+                        <strong className="font-medium capitalize tracking-cad-tight text-[0.74rem] mr-2">
+                          3D Render:
                         </strong>
                         Visualize exact hardwood grain, fluting profiles, and proportions in your space.
                       </p>
@@ -874,7 +874,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                   <div className="pt-2 space-y-5">
                     <div className="space-y-3">
                       <div className="bg-black text-white border border-black rounded-[9px] px-5 py-2.5 flex items-center justify-between gap-2">
-                        <span className="text-[0.74rem] tracking-cad uppercase font-normal">
+                        <span className="text-[0.74rem] tracking-cad capitalize font-normal">
                           CLOSER INSPECTION — SELECT A DETAIL LENS TO EXAMINE JOINERY &amp; FINISHES
                         </span>
                       </div>
@@ -887,7 +887,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                               key={lens.id}
                               type="button"
                               onClick={() => setActiveLens(lens.id)}
-                              className={`py-2.5 px-3 rounded-[9px] border border-black text-[0.72rem] tracking-cad uppercase transition-colors cursor-pointer text-center ${
+                              className={`py-2.5 px-3 rounded-[9px] border border-black text-[0.72rem] tracking-cad capitalize transition-colors cursor-pointer text-center ${
                                 isSelected
                                   ? 'bg-[#EF6922] text-black font-medium'
                                   : 'bg-white text-black hover:bg-[#CBCBCB] font-normal'
@@ -920,7 +920,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
 
                       <div className="lg:col-span-6 flex flex-col justify-between gap-5 py-1 text-left">
                         <div className="space-y-3">
-                          <div className="inline-block bg-[#CBCBCB] text-black border-[0.75px] border-black rounded-[9px] px-3.5 py-1 text-[0.68rem] tracking-cad uppercase font-medium">
+                          <div className="inline-block bg-[#CBCBCB] text-black border-[0.75px] border-black rounded-[9px] px-3.5 py-1 text-[0.68rem] tracking-cad capitalize font-medium">
                             {currentLens.title}
                           </div>
                           <h2 className="text-[1.2rem] sm:text-[1.35rem] font-normal text-black leading-snug">
@@ -935,9 +935,9 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                           <button
                             type="button"
                             onClick={() => navigateToPage('work', currentLens.targetProjectId)}
-                            className="bg-black text-white hover:bg-[#EF6922] hover:text-black text-[0.74rem] tracking-cad uppercase py-2.5 px-5 rounded-[9px] border-[0.75px] border-black transition-colors cursor-pointer font-medium inline-flex items-center gap-2"
+                            className="bg-black text-white hover:bg-[#EF6922] hover:text-black text-[0.74rem] tracking-cad capitalize py-2.5 px-5 rounded-[9px] border-[0.75px] border-black transition-colors cursor-pointer font-medium inline-flex items-center gap-2"
                           >
-                            <span>OPEN COMMISSION SHEET IN 02 / WORK</span>
+                            <span>Open Commission Sheet In 02 / Work</span>
                             <ArrowDownRight className="w-4 h-4" />
                           </button>
                         </div>
@@ -948,8 +948,8 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                   {/* Open Bottom Callout for Studio Index 06 Concept Visualizer (No Outer Box Outline) */}
                   <div className="border-t border-black/20 pt-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 text-left">
                     <div className="space-y-2">
-                      <div className="inline-block bg-[#EF6922] text-black border-[0.75px] border-black rounded-[9px] px-3.5 py-1 text-[0.68rem] tracking-cad uppercase font-medium">
-                        06 / INTERACTIVE CONCEPT VISUALIZER
+                      <div className="inline-block bg-[#EF6922] text-black border-[0.75px] border-black rounded-[9px] px-3.5 py-1 text-[0.68rem] tracking-cad capitalize font-medium">
+                        06 / Interactive Concept Visualizer
                       </div>
                       <h3 className="text-[1.12rem] sm:text-[1.24rem] font-normal text-black leading-snug">
                         Have a custom furniture or built-in idea? See a visual concept in 3D or 2D CAD.
@@ -963,9 +963,9 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                     <button
                       type="button"
                       onClick={() => navigateToPage('visualizer')}
-                      className="w-full lg:w-auto shrink-0 bg-[#EF6922] text-black hover:bg-black hover:text-white text-[0.76rem] tracking-cad uppercase py-3.5 px-6 rounded-[9px] border border-black transition-colors cursor-pointer font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap"
+                      className="w-full lg:w-auto shrink-0 bg-[#EF6922] text-black hover:bg-black hover:text-white text-[0.76rem] tracking-cad capitalize py-3.5 px-6 rounded-[9px] border border-black transition-colors cursor-pointer font-medium inline-flex items-center justify-center gap-2 whitespace-nowrap"
                     >
-                      <span>OPEN 06 / CONCEPT VISUALIZER</span>
+                      <span>Open 06 / Concept Visualizer</span>
                       <ArrowRight className="w-4 h-4" />
                     </button>
                   </div>
@@ -983,11 +983,11 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
               <div className="w-full bg-white border-[1.5px] border-black rounded-[9px] overflow-hidden">
                 {/* Incorporated Section Title Block Bar — Fabrication Blue (#27AAE0) + Black Ink */}
                 <div className="w-full bg-[#27AAE0] text-black border-b-[1.5px] border-black px-5 py-3 flex flex-wrap items-center justify-between gap-2 select-none">
-                  <span className="text-[0.82rem] sm:text-[0.88rem] tracking-cad uppercase font-medium">
+                  <span className="text-[0.82rem] sm:text-[0.88rem] tracking-cad capitalize font-medium">
                     02 / SELECTED WORK — 3D DESIGN PROPOSALS &amp; 2D RHINO SHOP DRAWINGS
                   </span>
-                  <span className="text-[0.72rem] tracking-cad uppercase font-medium">
-                    CLICK ANY SHEET TO ZOOM FULLSCREEN
+                  <span className="text-[0.72rem] tracking-cad capitalize font-medium">
+                    Click Any Sheet To Zoom Fullscreen
                   </span>
                 </div>
 
@@ -1027,7 +1027,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                               tab.id as 'all' | 'architectural' | 'furniture' | 'commercial'
                             )
                           }
-                          className={`py-2.5 px-3 text-[0.72rem] tracking-cad uppercase rounded-[9px] border border-black transition-colors cursor-pointer text-center ${
+                          className={`py-2.5 px-3 text-[0.72rem] tracking-cad capitalize rounded-[9px] border border-black transition-colors cursor-pointer text-center ${
                             isSelected
                               ? tab.activeClass
                               : 'bg-white text-black hover:bg-[#CBCBCB] font-normal'
@@ -1056,10 +1056,10 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                           <div
                             className={`w-full ${project.pillarBg} text-black border-b border-black px-5 py-3 flex flex-wrap items-center justify-between gap-2 select-none`}
                           >
-                            <span className="text-[0.82rem] sm:text-[0.88rem] tracking-cad uppercase font-medium">
+                            <span className="text-[0.82rem] sm:text-[0.88rem] tracking-cad capitalize font-medium">
                               {project.title} — DWG {project.code}
                             </span>
-                            <span className="text-[0.72rem] tracking-cad uppercase font-medium">
+                            <span className="text-[0.72rem] tracking-cad capitalize font-medium">
                               {project.pillarCode}
                             </span>
                           </div>
@@ -1076,7 +1076,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                                       key={`${img.sheetNumber}-${idx}`}
                                       type="button"
                                       onClick={() => setSheetIndex(project.id, idx)}
-                                      className={`text-[0.70rem] tracking-cad uppercase px-3.5 py-2 rounded-[9px] border border-black transition-colors cursor-pointer ${
+                                      className={`text-[0.70rem] tracking-cad capitalize px-3.5 py-2 rounded-[9px] border border-black transition-colors cursor-pointer ${
                                         isSheetActive
                                           ? `${project.pillarBg} text-black font-medium`
                                           : 'bg-white text-black hover:bg-[#CBCBCB] font-normal'
@@ -1095,13 +1095,13 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                                       [project.id]: !prev[project.id],
                                     }))
                                   }
-                                  className={`text-[0.70rem] tracking-cad uppercase px-3.5 py-2 rounded-[9px] border border-black transition-colors cursor-pointer ${
+                                  className={`text-[0.70rem] tracking-cad capitalize px-3.5 py-2 rounded-[9px] border border-black transition-colors cursor-pointer ${
                                     isSpecsOpen
                                       ? `${project.pillarBg} text-black font-medium`
                                       : 'bg-white text-black hover:bg-[#CBCBCB] font-normal'
                                   }`}
                                 >
-                                  SPEC SCHEDULE
+                                  SPEC Schedule
                                 </button>
                               </div>
 
@@ -1114,11 +1114,11 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                                     showSpecs: isSpecsOpen,
                                   })
                                 }
-                                className="text-[0.70rem] tracking-cad uppercase px-3.5 py-2 rounded-[9px] border border-black bg-black text-white hover:bg-[#EF6922] hover:text-black transition-colors cursor-pointer flex items-center gap-1.5 font-medium"
+                                className="text-[0.70rem] tracking-cad capitalize px-3.5 py-2 rounded-[9px] border border-black bg-black text-white hover:bg-[#EF6922] hover:text-black transition-colors cursor-pointer flex items-center gap-1.5 font-medium"
                                 title="Open High-Resolution Fullscreen Viewer"
                               >
                                 <Maximize2 className="w-3.5 h-3.5" />
-                                <span className="hidden md:inline">FULLSCREEN</span>
+                                <span className="hidden md:inline">Fullscreen</span>
                               </button>
                             </div>
 
@@ -1127,7 +1127,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                               <div className="space-y-4">
                                 <div className="border border-black rounded-[9px] bg-white overflow-hidden flex flex-col">
                                   {/* Flush Grey Header Bar: Materials (Left) + Active Image Title (Right) */}
-                                  <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[0.70rem] tracking-cad uppercase font-medium select-none">
+                                  <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[0.70rem] tracking-cad capitalize font-medium select-none">
                                     <span>{project.materials}</span>
                                     <span className="text-right">
                                       {currentImg.sheetNumber} · {currentImg.label}
@@ -1198,7 +1198,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
 
                                   {/* Integrated Bottom Description Strip (Matches Page 01 Sheet Cards) */}
                                   <p className="text-[0.88rem] font-light text-black leading-relaxed text-left px-4 py-3.5 bg-white">
-                                    <strong className="font-medium uppercase tracking-cad-tight text-[0.74rem] mr-2">
+                                    <strong className="font-medium capitalize tracking-cad-tight text-[0.74rem] mr-2">
                                       {project.dimensions} · {project.tolerance}:
                                     </strong>
                                     {project.description}
@@ -1238,9 +1238,9 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                                   <button
                                     type="button"
                                     onClick={() => navigateToPage('inquire')}
-                                    className={`ml-auto shrink-0 ${project.pillarBg} text-black hover:bg-black hover:text-white text-[0.74rem] tracking-cad uppercase py-3 px-5 rounded-[9px] border-[0.75px] border-black transition-colors cursor-pointer font-medium whitespace-nowrap`}
+                                    className={`ml-auto shrink-0 ${project.pillarBg} text-black hover:bg-black hover:text-white text-[0.74rem] tracking-cad capitalize py-3 px-5 rounded-[9px] border-[0.75px] border-black transition-colors cursor-pointer font-medium whitespace-nowrap`}
                                   >
-                                    INQUIRE ABOUT THIS BUILD →
+                                    Inquire About This Build →
                                   </button>
                                 </div>
                               </div>
@@ -1249,7 +1249,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                               <div className="space-y-4">
                                 <div className="border border-black rounded-[9px] overflow-hidden bg-white">
                                   <div
-                                    className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 text-[0.70rem] tracking-cad uppercase font-medium flex flex-wrap items-center justify-between gap-2"
+                                    className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 text-[0.70rem] tracking-cad capitalize font-medium flex flex-wrap items-center justify-between gap-2"
                                   >
                                     <span>{project.materials}</span>
                                     <span>
@@ -1262,7 +1262,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                                         key={idx}
                                         className="p-4 sm:px-6 grid grid-cols-1 sm:grid-cols-3 gap-2 text-left"
                                       >
-                                        <span className="text-[0.74rem] tracking-cad uppercase font-medium text-black">
+                                        <span className="text-[0.74rem] tracking-cad capitalize font-medium text-black">
                                           {item.label}
                                         </span>
                                         <span className="sm:col-span-2 text-[0.92rem] font-light text-black">
@@ -1272,7 +1272,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                                     ))}
                                   </div>
                                   <p className="border-t border-black text-[0.88rem] font-light text-black leading-relaxed text-left px-4 py-3.5 bg-white">
-                                    <strong className="font-medium uppercase tracking-cad-tight text-[0.74rem] mr-2">
+                                    <strong className="font-medium capitalize tracking-cad-tight text-[0.74rem] mr-2">
                                       {project.dimensions} · {project.tolerance}:
                                     </strong>
                                     {project.description}
@@ -1283,9 +1283,9 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                                   <button
                                     type="button"
                                     onClick={() => navigateToPage('inquire')}
-                                    className={`shrink-0 ${project.pillarBg} text-black hover:bg-black hover:text-white text-[0.74rem] tracking-cad uppercase py-3 px-5 rounded-[9px] border-[0.75px] border-black transition-colors cursor-pointer font-medium whitespace-nowrap`}
+                                    className={`shrink-0 ${project.pillarBg} text-black hover:bg-black hover:text-white text-[0.74rem] tracking-cad capitalize py-3 px-5 rounded-[9px] border-[0.75px] border-black transition-colors cursor-pointer font-medium whitespace-nowrap`}
                                   >
-                                    INQUIRE ABOUT THIS BUILD →
+                                    Inquire About This Build →
                                   </button>
                                 </div>
                               </div>
@@ -1309,11 +1309,11 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
               <div className="w-full bg-white border-[1.5px] border-black rounded-[9px] overflow-hidden">
                 {/* Incorporated Section Title Block Bar — Flex Yellow (#FDCB33) + Black Ink */}
                 <div className="w-full bg-[#FDCB33] text-black border-b-[1.5px] border-black px-5 py-3 flex flex-wrap items-center justify-between gap-2 select-none">
-                  <span className="text-[0.82rem] sm:text-[0.88rem] tracking-cad uppercase font-medium">
+                  <span className="text-[0.82rem] sm:text-[0.88rem] tracking-cad capitalize font-medium">
                     03 / STUDIO CAPABILITIES, MATERIALS &amp; JOINERY
                   </span>
-                  <span className="text-[0.72rem] tracking-cad uppercase font-medium">
-                    SPEC-CG-003 · OMAHA STUDIO
+                  <span className="text-[0.72rem] tracking-cad capitalize font-medium">
+                    SPEC-CG-003 · Omaha Studio
                   </span>
                 </div>
 
@@ -1322,7 +1322,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                   {/* Open Introductory Specification Overview (No Outer Box Outline) */}
                   <div className="border-b border-black/20 pb-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 text-left">
                     <div className="space-y-2">
-                      <div className="inline-block bg-[#FDCB33] text-black border-[0.75px] border-black rounded-[9px] px-3.5 py-1 text-[0.68rem] tracking-cad uppercase font-medium">
+                      <div className="inline-block bg-[#FDCB33] text-black border-[0.75px] border-black rounded-[9px] px-3.5 py-1 text-[0.68rem] tracking-cad capitalize font-medium">
                         MATERIAL &amp; FABRICATION STANDARDS
                       </div>
                       <p className="text-[0.94rem] sm:text-[1.0rem] font-light text-black leading-relaxed max-w-[66ch]">
@@ -1334,7 +1334,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                     <button
                       type="button"
                       onClick={() => navigateToPage('work')}
-                      className="shrink-0 bg-black text-white hover:bg-[#FDCB33] hover:text-black text-[0.72rem] tracking-cad uppercase py-3 px-5 rounded-[9px] border border-black transition-colors cursor-pointer font-medium whitespace-nowrap"
+                      className="shrink-0 bg-black text-white hover:bg-[#FDCB33] hover:text-black text-[0.72rem] tracking-cad capitalize py-3 px-5 rounded-[9px] border border-black transition-colors cursor-pointer font-medium whitespace-nowrap"
                     >
                       VIEW SELECTED WORK (02) →
                     </button>
@@ -1390,7 +1390,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                       >
                         {/* Flush Pillar Header Bar */}
                         <div
-                          className={`w-full ${pillar.headerBg} text-black border-b border-black py-2.5 px-4 text-[0.74rem] tracking-cad uppercase font-medium text-center select-none`}
+                          className={`w-full ${pillar.headerBg} text-black border-b border-black py-2.5 px-4 text-[0.74rem] tracking-cad capitalize font-medium text-center select-none`}
                         >
                           {pillar.code}
                         </div>
@@ -1426,11 +1426,11 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
               <div className="w-full bg-white border-[1.5px] border-black rounded-[9px] overflow-hidden">
                 {/* Incorporated Section Title Block Bar — CAD Grey (#CBCBCB) + Black Ink */}
                 <div className="w-full bg-[#CBCBCB] text-black border-b-[1.5px] border-black px-5 py-3 flex flex-wrap items-center justify-between gap-2 select-none">
-                  <span className="text-[0.82rem] sm:text-[0.88rem] tracking-cad uppercase font-medium">
+                  <span className="text-[0.82rem] sm:text-[0.88rem] tracking-cad capitalize font-medium">
                     04 / CUSTOM DESIGN PROCESS &amp; ARCHITECTURAL TRADE SUBMITTALS
                   </span>
-                  <span className="text-[0.72rem] tracking-cad uppercase font-medium">
-                    HOMEOWNERS · ARCHITECTS · BUILDERS
+                  <span className="text-[0.72rem] tracking-cad capitalize font-medium">
+                    Homeowners · Architects · Builders
                   </span>
                 </div>
 
@@ -1469,7 +1469,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                         className="border border-black rounded-[9px] bg-white overflow-hidden flex flex-col"
                       >
                         <div
-                          className={`w-full ${item.headerBg} text-black border-b border-black py-2.5 px-4 text-[0.74rem] tracking-cad uppercase font-medium text-center select-none`}
+                          className={`w-full ${item.headerBg} text-black border-b border-black py-2.5 px-4 text-[0.74rem] tracking-cad capitalize font-medium text-center select-none`}
                         >
                           {item.step}
                         </div>
@@ -1488,7 +1488,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                     className="border-t border-black/20 pt-6 grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center"
                   >
                     <div className="lg:col-span-7 space-y-4 text-left">
-                      <div className="inline-block bg-[#CBCBCB] text-black border-[0.75px] border-black rounded-[9px] px-4 py-1.5 text-[0.72rem] tracking-cad uppercase font-medium">
+                      <div className="inline-block bg-[#CBCBCB] text-black border-[0.75px] border-black rounded-[9px] px-4 py-1.5 text-[0.72rem] tracking-cad capitalize font-medium">
                         FOR ARCHITECTS, INTERIOR DESIGNERS &amp; CUSTOM BUILDERS
                       </div>
                       <h2 className="text-[1.15rem] sm:text-[1.3rem] font-normal text-black leading-snug">
@@ -1503,24 +1503,24 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                         <button
                           type="button"
                           onClick={() => navigateToPage('inquire')}
-                          className="bg-[#FDCB33] text-black hover:bg-black hover:text-white text-[0.74rem] tracking-cad uppercase py-3 px-5 rounded-[9px] border border-black transition-colors cursor-pointer font-medium"
+                          className="bg-[#FDCB33] text-black hover:bg-black hover:text-white text-[0.74rem] tracking-cad capitalize py-3 px-5 rounded-[9px] border border-black transition-colors cursor-pointer font-medium"
                         >
-                          SUBMIT FLOOR PLANS OR DRAWINGS →
+                          Submit Floor Plans Or Drawings →
                         </button>
                         <a
                           href="mailto:josh@casegoodsomaha.com?subject=Trade%20%2F%20Architectural%20Collaboration%20Inquiry"
-                          className="bg-white text-black hover:bg-[#CBCBCB] text-[0.74rem] tracking-cad uppercase py-3 px-5 rounded-[9px] border border-black transition-colors font-medium"
+                          className="bg-white text-black hover:bg-[#CBCBCB] text-[0.74rem] tracking-cad capitalize py-3 px-5 rounded-[9px] border border-black transition-colors font-medium"
                         >
-                          EMAIL JOSH@CASEGOODSOMAHA.COM
+                          Email josh@casegoodsomaha.com
                         </a>
                       </div>
                     </div>
 
                     {/* Flush-Header Submittal Sheet Card (Matching Sheet A-101 Style) */}
                     <div className="lg:col-span-5 border border-black rounded-[9px] bg-white overflow-hidden flex flex-col">
-                      <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 text-[0.70rem] tracking-cad uppercase font-medium flex items-center justify-between select-none">
-                        <span>SAMPLE SUBMITTAL — 1070MCG</span>
-                        <span>SHEET A-101</span>
+                      <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 text-[0.70rem] tracking-cad capitalize font-medium flex items-center justify-between select-none">
+                        <span>Sample Submittal — 1070MCG</span>
+                        <span>Sheet A-101</span>
                       </div>
                       <div
                         onClick={() => {
@@ -1559,10 +1559,10 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
               <div className="w-full bg-white border-[1.5px] border-black rounded-[9px] overflow-hidden">
                 {/* Incorporated Section Title Block Bar — Drafting Black (#000000) + White Ink */}
                 <div className="w-full bg-black text-white border-b-[1.5px] border-black px-5 py-3 flex flex-wrap items-center justify-between gap-2 select-none">
-                  <span className="text-[0.82rem] sm:text-[0.88rem] tracking-cad uppercase font-normal">
-                    05 / COMMISSION A BUILD — PROJECT INQUIRY SCHEDULE
+                  <span className="text-[0.82rem] sm:text-[0.88rem] tracking-cad capitalize font-normal">
+                    05 / Commission A Build — Project Inquiry Schedule
                   </span>
-                  <span className="text-[0.72rem] tracking-cad uppercase text-[#FDCB33] font-medium">
+                  <span className="text-[0.72rem] tracking-cad capitalize text-[#FDCB33] font-medium">
                     DIRECT: {OWNER_PHONE_DISPLAY}
                   </span>
                 </div>
@@ -1581,9 +1581,9 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                     <button
                       type="button"
                       onClick={() => navigateToPage('visualizer')}
-                      className="shrink-0 bg-[#EF6922] text-black hover:bg-black hover:text-white text-[0.72rem] tracking-cad uppercase py-3 px-5 rounded-[9px] border border-black transition-colors cursor-pointer font-medium inline-flex items-center gap-2 whitespace-nowrap"
+                      className="shrink-0 bg-[#EF6922] text-black hover:bg-black hover:text-white text-[0.72rem] tracking-cad capitalize py-3 px-5 rounded-[9px] border border-black transition-colors cursor-pointer font-medium inline-flex items-center gap-2 whitespace-nowrap"
                     >
-                      <span>VISUALIZE YOUR IDEA FIRST (PAGE 06)</span>
+                      <span>Visualize Your Idea First (Page 06)</span>
                       <ArrowRight className="w-3.5 h-3.5" />
                     </button>
                   </div>
@@ -1603,8 +1603,8 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                           className="w-20 h-12 object-cover rounded-[6px] border-[0.75px] border-black bg-white shrink-0"
                         />
                         <div className="min-w-0">
-                          <span className="block text-[0.68rem] tracking-cad uppercase font-medium text-black">
-                            ATTACHED CONCEPT FROM PAGE 06 VISUALIZER
+                          <span className="block text-[0.68rem] tracking-cad capitalize font-medium text-black">
+                            Attached Concept From Page 06 Visualizer
                           </span>
                           <p className="text-[0.82rem] font-light text-black truncate">
                             {
@@ -1620,9 +1620,9 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                       <button
                         type="button"
                         onClick={() => navigateToPage('visualizer')}
-                        className="shrink-0 bg-[#EF6922] text-black hover:bg-black hover:text-white text-[0.68rem] tracking-cad uppercase py-2 px-3.5 rounded-[9px] border-[0.75px] border-black font-medium cursor-pointer"
+                        className="shrink-0 bg-[#EF6922] text-black hover:bg-black hover:text-white text-[0.68rem] tracking-cad capitalize py-2 px-3.5 rounded-[9px] border-[0.75px] border-black font-medium cursor-pointer"
                       >
-                        EDIT ON PAGE 06 →
+                        Edit ON Page 06 →
                       </button>
                     </div>
                   )}
@@ -1633,9 +1633,9 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                       <div className="border border-black rounded-[9px] bg-white overflow-hidden flex flex-col text-left">
                         <label
                           htmlFor="prop-inquiry-name"
-                          className="bg-[#CBCBCB] text-black border-b border-black py-2 px-4 text-[0.72rem] tracking-cad uppercase font-medium cursor-pointer"
+                          className="bg-[#CBCBCB] text-black border-b border-black py-2 px-4 text-[0.72rem] tracking-cad capitalize font-medium cursor-pointer"
                         >
-                          01 / YOUR NAME *
+                          01 / Your Name *
                         </label>
                         <input
                           id="prop-inquiry-name"
@@ -1651,9 +1651,9 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                       <div className="border border-black rounded-[9px] bg-white overflow-hidden flex flex-col text-left">
                         <label
                           htmlFor="prop-inquiry-contact"
-                          className="bg-[#CBCBCB] text-black border-b border-black py-2 px-4 text-[0.72rem] tracking-cad uppercase font-medium cursor-pointer"
+                          className="bg-[#CBCBCB] text-black border-b border-black py-2 px-4 text-[0.72rem] tracking-cad capitalize font-medium cursor-pointer"
                         >
-                          02 / PHONE OR EMAIL *
+                          02 / Phone Or Email *
                         </label>
                         <input
                           id="prop-inquiry-contact"
@@ -1669,9 +1669,9 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                       <div className="border border-black rounded-[9px] bg-white overflow-hidden flex flex-col text-left">
                         <label
                           htmlFor="prop-inquiry-category"
-                          className="bg-[#CBCBCB] text-black border-b border-black py-2 px-4 text-[0.72rem] tracking-cad uppercase font-medium cursor-pointer"
+                          className="bg-[#CBCBCB] text-black border-b border-black py-2 px-4 text-[0.72rem] tracking-cad capitalize font-medium cursor-pointer"
                         >
-                          03 / PROJECT CATEGORY
+                          03 / Project Category
                         </label>
                         <select
                           id="prop-inquiry-category"
@@ -1701,9 +1701,9 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                       <div className="border border-black rounded-[9px] bg-white overflow-hidden flex flex-col text-left">
                         <label
                           htmlFor="prop-inquiry-location"
-                          className="bg-[#CBCBCB] text-black border-b border-black py-2 px-4 text-[0.72rem] tracking-cad uppercase font-medium cursor-pointer"
+                          className="bg-[#CBCBCB] text-black border-b border-black py-2 px-4 text-[0.72rem] tracking-cad capitalize font-medium cursor-pointer"
                         >
-                          04 / LOCATION
+                          04 / Location
                         </label>
                         <input
                           id="prop-inquiry-location"
@@ -1718,9 +1718,9 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                       <div className="border border-black rounded-[9px] bg-white overflow-hidden flex flex-col text-left">
                         <label
                           htmlFor="prop-inquiry-timeline"
-                          className="bg-[#CBCBCB] text-black border-b border-black py-2 px-4 text-[0.72rem] tracking-cad uppercase font-medium cursor-pointer"
+                          className="bg-[#CBCBCB] text-black border-b border-black py-2 px-4 text-[0.72rem] tracking-cad capitalize font-medium cursor-pointer"
                         >
-                          05 / TARGET TIMELINE
+                          05 / Target Timeline
                         </label>
                         <input
                           id="prop-inquiry-timeline"
@@ -1739,7 +1739,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                         <div className="border border-black rounded-[9px] bg-white overflow-hidden flex flex-col">
                           <label
                             htmlFor="prop-inquiry-attachments"
-                            className="bg-[#27AAE0] text-black border-b border-black py-2 px-4 text-[0.72rem] tracking-cad uppercase font-medium cursor-pointer"
+                            className="bg-[#27AAE0] text-black border-b border-black py-2 px-4 text-[0.72rem] tracking-cad capitalize font-medium cursor-pointer"
                           >
                             06 / SPACE PHOTOS, SKETCHES OR PLANS (OPTIONAL)
                           </label>
@@ -1793,7 +1793,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                       <div className="border border-black rounded-[9px] bg-white overflow-hidden flex flex-col text-left">
                         <label
                           htmlFor="prop-inquiry-link"
-                          className="bg-[#27AAE0] text-black border-b border-black py-2 px-4 text-[0.72rem] tracking-cad uppercase font-medium cursor-pointer"
+                          className="bg-[#27AAE0] text-black border-b border-black py-2 px-4 text-[0.72rem] tracking-cad capitalize font-medium cursor-pointer"
                         >
                           07 / INSPIRATION OR SHARED FOLDER LINK (OPTIONAL)
                         </label>
@@ -1814,9 +1814,9 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                     <div className="border border-black rounded-[9px] bg-white overflow-hidden flex flex-col text-left">
                       <label
                         htmlFor="prop-inquiry-details"
-                        className="bg-[#EF6922] text-black border-b border-black py-2 px-4 text-[0.72rem] tracking-cad uppercase font-medium cursor-pointer"
+                        className="bg-[#EF6922] text-black border-b border-black py-2 px-4 text-[0.72rem] tracking-cad capitalize font-medium cursor-pointer"
                       >
-                        08 / BRIEF PROJECT EXPLANATION *
+                        08 / Brief Project Explanation *
                       </label>
                       <textarea
                         id="prop-inquiry-details"
@@ -1846,7 +1846,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                       <button
                         type="button"
                         onClick={(e) => handleSubmit(e, 'sms')}
-                        className="w-full bg-[#FDCB33] text-black text-[0.78rem] tracking-cad uppercase py-3.5 px-6 rounded-[9px] border border-black hover:bg-black hover:text-white transition-colors cursor-pointer flex items-center justify-center gap-2 font-medium"
+                        className="w-full bg-[#FDCB33] text-black text-[0.78rem] tracking-cad capitalize py-3.5 px-6 rounded-[9px] border border-black hover:bg-black hover:text-white transition-colors cursor-pointer flex items-center justify-center gap-2 font-medium"
                       >
                         <MessageSquare className="w-4 h-4" />
                         <span>TEXT JOSH ({OWNER_PHONE_DISPLAY})</span>
@@ -1855,7 +1855,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                       <button
                         type="button"
                         onClick={(e) => handleSubmit(e, 'email')}
-                        className="w-full bg-black text-white text-[0.78rem] tracking-cad uppercase py-3.5 px-6 rounded-[9px] border border-black hover:bg-[#EF6922] hover:text-black transition-colors cursor-pointer flex items-center justify-center gap-2 font-medium"
+                        className="w-full bg-black text-white text-[0.78rem] tracking-cad capitalize py-3.5 px-6 rounded-[9px] border border-black hover:bg-[#EF6922] hover:text-black transition-colors cursor-pointer flex items-center justify-center gap-2 font-medium"
                       >
                         <Mail className="w-4 h-4" />
                         <span>EMAIL ({OWNER_EMAIL})</span>
@@ -1901,7 +1901,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                     key={sec.id}
                     type="button"
                     onClick={() => navigateToPage(sec.id)}
-                    className={`py-2.5 px-3 rounded-[9px] border border-black text-[0.68rem] tracking-cad uppercase transition-colors cursor-pointer text-center whitespace-nowrap ${
+                    className={`py-2.5 px-3 rounded-[9px] border border-black text-[0.68rem] tracking-cad capitalize transition-colors cursor-pointer text-center whitespace-nowrap ${
                       isSelected
                         ? `${sec.bgClass} ${sec.textClass} font-medium`
                         : `bg-white text-black ${sec.hoverBgClass} ${sec.hoverTextClass} font-normal`
@@ -1919,7 +1919,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                 <button
                   type="button"
                   onClick={() => navigateToPage(prevPageMeta.id)}
-                  className={`w-full sm:w-auto ${prevPageMeta.bgClass} ${prevPageMeta.textClass} text-[0.72rem] tracking-cad uppercase py-2.5 px-5 rounded-[9px] border border-black hover:opacity-90 transition-opacity cursor-pointer font-medium inline-flex items-center justify-center gap-2`}
+                  className={`w-full sm:w-auto ${prevPageMeta.bgClass} ${prevPageMeta.textClass} text-[0.72rem] tracking-cad capitalize py-2.5 px-5 rounded-[9px] border border-black hover:opacity-90 transition-opacity cursor-pointer font-medium inline-flex items-center justify-center gap-2`}
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
                   <span>{prevPageMeta.label}</span>
@@ -1928,7 +1928,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                 <div className="hidden sm:block" />
               )}
 
-              <span className="sm:absolute sm:left-1/2 sm:-translate-x-1/2 text-center whitespace-nowrap text-[0.70rem] tracking-cad uppercase font-medium text-black select-none">
+              <span className="sm:absolute sm:left-1/2 sm:-translate-x-1/2 text-center whitespace-nowrap text-[0.70rem] tracking-cad capitalize font-medium text-black select-none">
                 STUDIO PAGE {activePageMeta.code} OF 06
               </span>
 
@@ -1936,7 +1936,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                 <button
                   type="button"
                   onClick={() => navigateToPage(nextPageMeta.id)}
-                  className={`w-full sm:w-auto ${nextPageMeta.bgClass} ${nextPageMeta.textClass} text-[0.72rem] tracking-cad uppercase py-2.5 px-5 rounded-[9px] border border-black hover:opacity-90 transition-opacity cursor-pointer font-medium inline-flex items-center justify-center gap-2`}
+                  className={`w-full sm:w-auto ${nextPageMeta.bgClass} ${nextPageMeta.textClass} text-[0.72rem] tracking-cad capitalize py-2.5 px-5 rounded-[9px] border border-black hover:opacity-90 transition-opacity cursor-pointer font-medium inline-flex items-center justify-center gap-2`}
                 >
                   <span>{nextPageMeta.label}</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -1945,7 +1945,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                 <button
                   type="button"
                   onClick={() => navigateToPage('methodology')}
-                  className="w-full sm:w-auto bg-[#EF6922] text-black text-[0.72rem] tracking-cad uppercase py-2.5 px-5 rounded-[9px] border border-black hover:opacity-90 transition-opacity cursor-pointer font-medium inline-flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto bg-[#EF6922] text-black text-[0.72rem] tracking-cad capitalize py-2.5 px-5 rounded-[9px] border border-black hover:opacity-90 transition-opacity cursor-pointer font-medium inline-flex items-center justify-center gap-2"
                 >
                   <span>RETURN TO 01 / DESIGN &amp; METHODOLOGY</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -1982,12 +1982,12 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
             onClick={(e) => e.stopPropagation()}
           >
             <div className="bg-[#FDCB33] text-black border border-black rounded-[9px] px-4 py-2.5 flex items-center justify-between">
-              <span className="text-[0.76rem] tracking-cad uppercase font-medium">
-                COMMISSION INQUIRY READY
+              <span className="text-[0.76rem] tracking-cad capitalize font-medium">
+                Commission Inquiry Ready
               </span>
               <button
                 onClick={() => setSubmitState('idle')}
-                className="text-[0.72rem] text-black font-medium uppercase tracking-cad cursor-pointer hover:underline"
+                className="text-[0.72rem] text-black font-medium capitalize tracking-cad cursor-pointer hover:underline"
               >
                 [CLOSE]
               </button>
@@ -2007,26 +2007,26 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
             <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
               <button
                 onClick={handleCopy}
-                className="flex items-center gap-1.5 py-2.5 px-4 rounded-[9px] border-[0.75px] border-black text-[0.72rem] tracking-cad uppercase hover:bg-black hover:text-white transition-colors cursor-pointer font-medium"
+                className="flex items-center gap-1.5 py-2.5 px-4 rounded-[9px] border-[0.75px] border-black text-[0.72rem] tracking-cad capitalize hover:bg-black hover:text-white transition-colors cursor-pointer font-medium"
               >
                 {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-                <span>{copied ? 'COPIED TO CLIPBOARD' : 'COPY SUMMARY'}</span>
+                <span>{copied ? 'Copied To Clipboard' : 'Copy Summary'}</span>
               </button>
 
               <div className="flex items-center gap-2">
                 <a
                   href={`sms:${OWNER_PHONE}?&body=${encodeURIComponent(formatSummary())}`}
-                  className="py-2.5 px-4 rounded-[9px] bg-[#EF6922] text-black border-[0.75px] border-black text-[0.72rem] tracking-cad uppercase font-medium"
+                  className="py-2.5 px-4 rounded-[9px] bg-[#EF6922] text-black border-[0.75px] border-black text-[0.72rem] tracking-cad capitalize font-medium"
                 >
-                  OPEN SMS
+                  Open Sms
                 </a>
                 <a
                   href={`mailto:${OWNER_EMAIL}?subject=${encodeURIComponent(
                     `Commission Inquiry: ${formData.projectType}`
                   )}&body=${encodeURIComponent(formatSummary())}`}
-                  className="py-2.5 px-4 rounded-[9px] bg-[#27AAE0] text-black border-[0.75px] border-black text-[0.72rem] tracking-cad uppercase font-medium"
+                  className="py-2.5 px-4 rounded-[9px] bg-[#27AAE0] text-black border-[0.75px] border-black text-[0.72rem] tracking-cad capitalize font-medium"
                 >
-                  OPEN EMAIL
+                  Open Email
                 </a>
               </div>
             </div>

@@ -28,21 +28,21 @@ export const Footer: React.FC<FooterProps> = ({
       )}
 
       {!compact && (
-        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[0.68rem] tracking-cad uppercase text-black/80 font-normal">
-          <span>OMAHA, NEBRASKA</span>
+        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[0.68rem] tracking-cad text-black/80 font-normal">
+          <span className="capitalize">Omaha, Nebraska</span>
           <span aria-hidden="true">·</span>
           <a
             href="tel:+14028308782"
-            className="hover:text-[#EF6922] transition-colors"
+            className="font-mono hover:text-[#EF6922] transition-colors"
           >
             402-830-8782
           </a>
           <span aria-hidden="true">·</span>
           <a
             href="mailto:josh@casegoodsomaha.com"
-            className="hover:text-[#EF6922] transition-colors"
+            className="font-mono hover:text-[#EF6922] transition-colors"
           >
-            JOSH@CASEGOODSOMAHA.COM
+            josh@casegoodsomaha.com
           </a>
         </div>
       )}
@@ -51,9 +51,9 @@ export const Footer: React.FC<FooterProps> = ({
       <div>
         <a
           href="/card"
-          className="inline-block px-3 py-1 rounded-[9px] bg-white/92 backdrop-blur-[4px] border border-black/40 hover:border-black hover:bg-[#FDCB33] text-black text-[0.62rem] tracking-cad uppercase font-light transition-colors"
+          className="inline-block px-3 py-1 rounded-[9px] bg-white/92 backdrop-blur-[4px] border border-black/40 hover:border-black hover:bg-[#FDCB33] text-black text-[0.62rem] tracking-cad capitalize font-light transition-colors"
         >
-          MOBILE BUSINESS CARD &amp; QR →
+          Mobile Business Card &amp; QR →
         </a>
       </div>
     </footer>

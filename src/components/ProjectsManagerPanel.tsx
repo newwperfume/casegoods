@@ -674,7 +674,7 @@ export const ProjectsManagerPanel: React.FC = () => {
       <div className="bg-[#FDCB33] text-black border-[1.5px] border-black rounded-[9px] px-4 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <Layers className="w-4 h-4 shrink-0" />
-          <span className="text-[0.76rem] sm:text-[0.82rem] tracking-cad uppercase font-medium">
+          <span className="text-[0.76rem] sm:text-[0.82rem] tracking-cad capitalize font-medium">
             {mode === 'list'
               ? `PORTFOLIO MANAGER — ${publishedCount} LIVE · ${projects.length} TOTAL`
               : form.dbId
@@ -690,18 +690,18 @@ export const ProjectsManagerPanel: React.FC = () => {
                 href="/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-3 py-1.5 rounded-[9px] border border-black bg-white hover:bg-[#CBCBCB] text-black text-[0.66rem] tracking-cad uppercase font-medium inline-flex items-center gap-1.5 transition-colors"
+                className="px-3 py-1.5 rounded-[9px] border border-black bg-white hover:bg-[#CBCBCB] text-black text-[0.66rem] tracking-cad capitalize font-medium inline-flex items-center gap-1.5 transition-colors"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
-                <span>VIEW LIVE SITE</span>
+                <span>View Live Site</span>
               </a>
               <button
                 type="button"
                 onClick={openNewProjectForm}
-                className="px-3.5 py-1.5 rounded-[9px] border border-black bg-[#EF6922] hover:bg-black text-black hover:text-white text-[0.68rem] tracking-cad uppercase font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                className="px-3.5 py-1.5 rounded-[9px] border border-black bg-[#EF6922] hover:bg-black text-black hover:text-white text-[0.68rem] tracking-cad capitalize font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
-                <span>ADD NEW PROJECT</span>
+                <span>Add New Project</span>
               </button>
             </>
           ) : (
@@ -711,10 +711,10 @@ export const ProjectsManagerPanel: React.FC = () => {
                 setMode('list');
                 setError(null);
               }}
-              className="px-3.5 py-1.5 rounded-[9px] border border-black bg-white hover:bg-[#CBCBCB] text-black text-[0.68rem] tracking-cad uppercase font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              className="px-3.5 py-1.5 rounded-[9px] border border-black bg-white hover:bg-[#CBCBCB] text-black text-[0.68rem] tracking-cad capitalize font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
-              <span>BACK TO ALL PROJECTS</span>
+              <span>Back To All Projects</span>
             </button>
           )}
         </div>
@@ -722,7 +722,7 @@ export const ProjectsManagerPanel: React.FC = () => {
 
       {/* Status & Error Banners */}
       {statusBanner && (
-        <div className="bg-[#27AAE0]/20 border-[1.5px] border-black rounded-[9px] px-4 py-2.5 flex items-center justify-between gap-3 text-[0.74rem] tracking-cad uppercase font-medium">
+        <div className="bg-[#27AAE0]/20 border-[1.5px] border-black rounded-[9px] px-4 py-2.5 flex items-center justify-between gap-3 text-[0.74rem] tracking-cad capitalize font-medium">
           <div className="flex items-center gap-2">
             <Check className="w-4 h-4 shrink-0" />
             <span>{statusBanner}</span>
@@ -753,13 +753,13 @@ export const ProjectsManagerPanel: React.FC = () => {
       )}
 
       {/* =====================================================================
-          MODE 1: PROJECT LIST VIEW
+          Mode 1: Project List View
       ===================================================================== */}
       {mode === 'list' && (
         <div className="space-y-4">
           {loading ? (
-            <div className="border-[1.5px] border-black rounded-[9px] bg-white p-10 text-center text-[0.76rem] tracking-cad uppercase text-black/70">
-              LOADING PORTFOLIO PROJECTS...
+            <div className="border-[1.5px] border-black rounded-[9px] bg-white p-10 text-center text-[0.76rem] tracking-cad capitalize text-black/70">
+              Loading Portfolio Projects...
             </div>
           ) : projects.length === 0 ? (
             <div className="border-[1.5px] border-black rounded-[9px] bg-white p-10 text-center space-y-4">
@@ -769,10 +769,10 @@ export const ProjectsManagerPanel: React.FC = () => {
               <button
                 type="button"
                 onClick={openNewProjectForm}
-                className="px-5 py-2.5 rounded-[9px] border-[1.5px] border-black bg-[#EF6922] hover:bg-black text-black hover:text-white text-[0.72rem] tracking-cad uppercase font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
+                className="px-5 py-2.5 rounded-[9px] border-[1.5px] border-black bg-[#EF6922] hover:bg-black text-black hover:text-white text-[0.72rem] tracking-cad capitalize font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <Plus className="w-4 h-4" />
-                <span>ADD FIRST PROJECT</span>
+                <span>Add First Project</span>
               </button>
             </div>
           ) : (
@@ -791,7 +791,7 @@ export const ProjectsManagerPanel: React.FC = () => {
                     <div
                       className={`${project.pillarBg} text-black border-b border-black px-4 py-2 flex flex-wrap items-center justify-between gap-2`}
                     >
-                      <div className="flex flex-wrap items-center gap-2 text-[0.72rem] tracking-cad uppercase font-medium">
+                      <div className="flex flex-wrap items-center gap-2 text-[0.72rem] tracking-cad capitalize font-medium">
                         <span>#{String(idx + 1).padStart(2, '0')}</span>
                         <span>·</span>
                         <span>DWG {project.code}</span>
@@ -801,13 +801,13 @@ export const ProjectsManagerPanel: React.FC = () => {
 
                       <div className="flex items-center gap-2">
                         <span
-                          className={`px-2.5 py-0.5 rounded-[6px] border border-black text-[0.62rem] tracking-cad uppercase font-medium ${
+                          className={`px-2.5 py-0.5 rounded-[6px] border border-black text-[0.62rem] tracking-cad capitalize font-medium ${
                             isPublished ? 'bg-white text-black' : 'bg-[#CBCBCB] text-black'
                           }`}
                         >
                           {isPublished ? 'LIVE ON SITE' : 'DRAFT / HIDDEN'}
                         </span>
-                        <span className="px-2.5 py-0.5 rounded-[6px] border border-black bg-white text-black text-[0.62rem] tracking-cad uppercase">
+                        <span className="px-2.5 py-0.5 rounded-[6px] border border-black bg-white text-black text-[0.62rem] tracking-cad capitalize">
                           {project.images.length}{' '}
                           {project.images.length === 1 ? 'SHEET' : 'SHEETS'}
                         </span>
@@ -831,7 +831,7 @@ export const ProjectsManagerPanel: React.FC = () => {
 
                       {/* Metadata */}
                       <div className="flex-1 min-w-0 space-y-1.5 text-left">
-                        <div className="flex flex-wrap items-center gap-2 text-[0.68rem] tracking-cad uppercase text-black/75">
+                        <div className="flex flex-wrap items-center gap-2 text-[0.68rem] tracking-cad capitalize text-black/75">
                           <span>{project.category}</span>
                           {project.dimensions && (
                             <>
@@ -841,7 +841,7 @@ export const ProjectsManagerPanel: React.FC = () => {
                           )}
                         </div>
                         {project.materials && (
-                          <div className="text-[0.72rem] tracking-cad uppercase font-medium text-black truncate">
+                          <div className="text-[0.72rem] tracking-cad capitalize font-medium text-black truncate">
                             {project.materials}
                           </div>
                         )}
@@ -879,18 +879,18 @@ export const ProjectsManagerPanel: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => handleTogglePublished(project)}
-                          className="px-3 py-2 rounded-[9px] border border-black bg-white hover:bg-[#FDCB33] text-black text-[0.66rem] tracking-cad uppercase font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                          className="px-3 py-2 rounded-[9px] border border-black bg-white hover:bg-[#FDCB33] text-black text-[0.66rem] tracking-cad capitalize font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                           title={isPublished ? 'Hide from public site' : 'Publish to public site'}
                         >
                           {isPublished ? (
                             <>
                               <EyeOff className="w-3.5 h-3.5" />
-                              <span>HIDE</span>
+                              <span>Hide</span>
                             </>
                           ) : (
                             <>
                               <Eye className="w-3.5 h-3.5" />
-                              <span>PUBLISH</span>
+                              <span>Publish</span>
                             </>
                           )}
                         </button>
@@ -898,10 +898,10 @@ export const ProjectsManagerPanel: React.FC = () => {
                         <button
                           type="button"
                           onClick={() => openEditProjectForm(project)}
-                          className="px-3.5 py-2 rounded-[9px] border border-black bg-[#27AAE0] hover:bg-black text-black hover:text-white text-[0.66rem] tracking-cad uppercase font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+                          className="px-3.5 py-2 rounded-[9px] border border-black bg-[#27AAE0] hover:bg-black text-black hover:text-white text-[0.66rem] tracking-cad capitalize font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer"
                         >
                           <Pencil className="w-3.5 h-3.5" />
-                          <span>EDIT</span>
+                          <span>Edit</span>
                         </button>
 
                         {project.dbId && !isDeletingThis && (
@@ -920,16 +920,16 @@ export const ProjectsManagerPanel: React.FC = () => {
                             <button
                               type="button"
                               onClick={() => handleDeleteProject(project.dbId!, project.code)}
-                              className="px-3 py-2 rounded-[9px] border border-black bg-[#EF6922] text-black text-[0.64rem] tracking-cad uppercase font-medium cursor-pointer"
+                              className="px-3 py-2 rounded-[9px] border border-black bg-[#EF6922] text-black text-[0.64rem] tracking-cad capitalize font-medium cursor-pointer"
                             >
-                              CONFIRM DELETE
+                              Confirm Delete
                             </button>
                             <button
                               type="button"
                               onClick={() => setConfirmDeleteId(null)}
-                              className="px-2.5 py-2 rounded-[9px] border border-black bg-white text-black text-[0.64rem] tracking-cad uppercase cursor-pointer"
+                              className="px-2.5 py-2 rounded-[9px] border border-black bg-white text-black text-[0.64rem] tracking-cad capitalize cursor-pointer"
                             >
-                              CANCEL
+                              Cancel
                             </button>
                           </div>
                         )}
@@ -944,17 +944,17 @@ export const ProjectsManagerPanel: React.FC = () => {
       )}
 
       {/* =====================================================================
-          MODE 2: ADD / EDIT PROJECT FORM
+          Mode 2: Add / Edit Project Form
       ===================================================================== */}
       {mode === 'edit' && (
         <form onSubmit={handleSaveProject} className="space-y-5">
           {/* SECTION 01: MULTI-IMAGE UPLOAD, SHEETS & AUTO-FILL ANALYSIS */}
           <div className="border border-black rounded-[9px] p-4 sm:p-6 bg-white space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[0.74rem] tracking-cad uppercase font-medium">
+              <span className="text-[0.74rem] tracking-cad capitalize font-medium">
                 01 / PROJECT DRAWINGS, 3D RENDERS &amp; PHOTOGRAPHS ({form.images.length})
               </span>
-              <span className="text-[0.66rem] tracking-cad uppercase text-black/70">
+              <span className="text-[0.66rem] tracking-cad capitalize text-black/70">
                 FIRST SHEET = COVER PHOTO · UPLOAD TO AUTO-FILL OR ENTER MANUALLY BELOW
               </span>
             </div>
@@ -985,7 +985,7 @@ export const ProjectsManagerPanel: React.FC = () => {
                 onChange={(e) => handleFilesSelected(e.target.files)}
               />
               <Upload className="w-6 h-6 mx-auto mb-2 text-black" />
-              <div className="text-[0.76rem] tracking-cad uppercase font-medium text-black">
+              <div className="text-[0.76rem] tracking-cad capitalize font-medium text-black">
                 {uploadingCount > 0
                   ? `OPTIMIZING ${uploadingCount} IMAGE${uploadingCount > 1 ? 'S' : ''}...`
                   : 'DROP CAD DRAWINGS, 3D RENDERS, OR FINISHED PHOTOS HERE — OR CLICK TO BROWSE'}
@@ -998,10 +998,10 @@ export const ProjectsManagerPanel: React.FC = () => {
             {/* Smart Auto-Fill Control Bar (Appears once images are added) */}
             {form.images.length > 0 && (
               <div className="border border-black rounded-[9px] overflow-hidden bg-white">
-                <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-[0.66rem] tracking-cad uppercase font-medium">
+                <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2 flex flex-wrap items-center justify-between gap-2 text-[0.66rem] tracking-cad capitalize font-medium">
                   <span className="inline-flex items-center gap-1.5">
                     <ScanSearch className="w-3.5 h-3.5" />
-                    <span>AUTO-FILL PROJECT DETAILS FROM UPLOADED FILES</span>
+                    <span>Auto-Fill Project Details From Uploaded Files</span>
                   </span>
                   <span className="text-black/75">
                     {form.images.length > 4
@@ -1023,12 +1023,12 @@ export const ProjectsManagerPanel: React.FC = () => {
                       type="button"
                       disabled={analyzing || uploadingCount > 0}
                       onClick={handleAnalyzeUploadedImages}
-                      className="shrink-0 px-4 py-2.5 rounded-[9px] border border-black bg-[#27AAE0] hover:bg-black text-black hover:text-white disabled:opacity-50 text-[0.70rem] tracking-cad uppercase font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
+                      className="shrink-0 px-4 py-2.5 rounded-[9px] border border-black bg-[#27AAE0] hover:bg-black text-black hover:text-white disabled:opacity-50 text-[0.70rem] tracking-cad capitalize font-medium inline-flex items-center justify-center gap-2 transition-colors cursor-pointer whitespace-nowrap"
                     >
                       {analyzing ? (
                         <>
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                          <span>ANALYZING SHEETS...</span>
+                          <span>Analyzing Sheets...</span>
                         </>
                       ) : (
                         <>
@@ -1050,8 +1050,8 @@ export const ProjectsManagerPanel: React.FC = () => {
                         onChange={(e) => setOverwriteExisting(e.target.checked)}
                         className="accent-black w-3.5 h-3.5 cursor-pointer"
                       />
-                      <span className="tracking-cad uppercase text-[0.64rem]">
-                        OVERWRITE FIELDS THAT ALREADY HAVE TEXT
+                      <span className="tracking-cad capitalize text-[0.64rem]">
+                        Overwrite Fields That Already Have Text
                       </span>
                     </label>
                     <span className="text-[0.72rem] font-light text-black/70">
@@ -1093,8 +1093,8 @@ export const ProjectsManagerPanel: React.FC = () => {
                       />
 
                       {idx === 0 && (
-                        <span className="absolute top-2 left-2 px-2.5 py-1 rounded-[6px] border border-black bg-[#EF6922] text-black text-[0.60rem] tracking-cad uppercase font-medium">
-                          COVER PHOTO
+                        <span className="absolute top-2 left-2 px-2.5 py-1 rounded-[6px] border border-black bg-[#EF6922] text-black text-[0.60rem] tracking-cad capitalize font-medium">
+                          Cover Photo
                         </span>
                       )}
 
@@ -1132,20 +1132,20 @@ export const ProjectsManagerPanel: React.FC = () => {
                     <div className="p-3 space-y-2.5 bg-white">
                       <div className="grid grid-cols-12 gap-2">
                         <div className="col-span-5">
-                          <label className="block text-[0.58rem] tracking-cad uppercase text-black/70 mb-0.5">
-                            SHEET TAB LABEL
+                          <label className="block text-[0.58rem] tracking-cad capitalize text-black/70 mb-0.5">
+                            Sheet Tab Label
                           </label>
                           <input
                             type="text"
                             value={sheet.sheetNumber}
                             onChange={(e) => updateSheet(idx, { sheetNumber: e.target.value })}
                             placeholder="SHEET 01"
-                            className="w-full px-2.5 py-1.5 border border-black rounded-[7px] text-[0.74rem] uppercase"
+                            className="w-full px-2.5 py-1.5 border border-black rounded-[7px] text-[0.74rem] capitalize"
                           />
                         </div>
                         <div className="col-span-7">
-                          <label className="block text-[0.58rem] tracking-cad uppercase text-black/70 mb-0.5">
-                            SHEET TYPE
+                          <label className="block text-[0.58rem] tracking-cad capitalize text-black/70 mb-0.5">
+                            Sheet Type
                           </label>
                           <div className="grid grid-cols-3 rounded-[7px] border border-black overflow-hidden">
                             {(
@@ -1159,7 +1159,7 @@ export const ProjectsManagerPanel: React.FC = () => {
                                 key={t.id}
                                 type="button"
                                 onClick={() => updateSheet(idx, { type: t.id })}
-                                className={`py-1.5 text-[0.60rem] tracking-cad uppercase font-medium cursor-pointer transition-colors ${
+                                className={`py-1.5 text-[0.60rem] tracking-cad capitalize font-medium cursor-pointer transition-colors ${
                                   tIdx > 0 ? 'border-l border-black' : ''
                                 } ${
                                   sheet.type === t.id
@@ -1175,8 +1175,8 @@ export const ProjectsManagerPanel: React.FC = () => {
                       </div>
 
                       <div>
-                        <label className="block text-[0.58rem] tracking-cad uppercase text-black/70 mb-0.5">
-                          CAPTION
+                        <label className="block text-[0.58rem] tracking-cad capitalize text-black/70 mb-0.5">
+                          Caption
                         </label>
                         <input
                           type="text"
@@ -1195,13 +1195,13 @@ export const ProjectsManagerPanel: React.FC = () => {
 
           {/* SECTION 02: PROJECT IDENTITY & PILLAR */}
           <div className="border border-black rounded-[9px] p-4 sm:p-6 bg-white space-y-4">
-            <span className="block text-[0.74rem] tracking-cad uppercase font-medium">
+            <span className="block text-[0.74rem] tracking-cad capitalize font-medium">
               02 / PROJECT IDENTITY &amp; COLOR PILLAR
             </span>
 
             {/* Pillar Color Selector */}
             <div>
-              <label className="block text-[0.64rem] tracking-cad uppercase text-black/75 mb-1.5">
+              <label className="block text-[0.64rem] tracking-cad capitalize text-black/75 mb-1.5">
                 PORTFOLIO PILLAR COLOR &amp; SECTION
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
@@ -1212,7 +1212,7 @@ export const ProjectsManagerPanel: React.FC = () => {
                       key={preset.id}
                       type="button"
                       onClick={() => handleSelectPillar(preset)}
-                      className={`px-3.5 py-2.5 rounded-[9px] border border-black text-[0.66rem] tracking-cad uppercase font-medium transition-all cursor-pointer text-left flex items-center gap-2.5 ${
+                      className={`px-3.5 py-2.5 rounded-[9px] border border-black text-[0.66rem] tracking-cad capitalize font-medium transition-all cursor-pointer text-left flex items-center gap-2.5 ${
                         isActive
                           ? `${preset.pillarBg} text-black`
                           : 'bg-white text-black hover:bg-[#CBCBCB]/40'
@@ -1231,8 +1231,8 @@ export const ProjectsManagerPanel: React.FC = () => {
             {/* Row 1: Job Code (3) + Title (6) + Client (3) */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
               <div className="md:col-span-3">
-                <label className="block text-[0.64rem] tracking-cad uppercase text-black/75 mb-1">
-                  JOB / DWG CODE *
+                <label className="block text-[0.64rem] tracking-cad capitalize text-black/75 mb-1">
+                  Job / DWG Code *
                 </label>
                 <input
                   type="text"
@@ -1240,13 +1240,13 @@ export const ProjectsManagerPanel: React.FC = () => {
                   placeholder="e.g. 1075ABC"
                   value={form.code}
                   onChange={(e) => setForm((f) => ({ ...f, code: e.target.value }))}
-                  className="w-full px-3 py-2 border border-black rounded-[9px] text-[0.84rem] uppercase"
+                  className="w-full px-3 py-2 border border-black rounded-[9px] text-[0.84rem] capitalize"
                 />
               </div>
 
               <div className="md:col-span-6">
-                <label className="block text-[0.64rem] tracking-cad uppercase text-black/75 mb-1">
-                  PROJECT TITLE *
+                <label className="block text-[0.64rem] tracking-cad capitalize text-black/75 mb-1">
+                  Project Title *
                 </label>
                 <input
                   type="text"
@@ -1254,12 +1254,12 @@ export const ProjectsManagerPanel: React.FC = () => {
                   placeholder="e.g. WALNUT MEDIA CONSOLE & FLOATING SHELVES"
                   value={form.title}
                   onChange={(e) => setForm((f) => ({ ...f, title: e.target.value }))}
-                  className="w-full px-3 py-2 border border-black rounded-[9px] text-[0.84rem] uppercase"
+                  className="w-full px-3 py-2 border border-black rounded-[9px] text-[0.84rem] capitalize"
                 />
               </div>
 
               <div className="md:col-span-3">
-                <label className="block text-[0.64rem] tracking-cad uppercase text-black/75 mb-1">
+                <label className="block text-[0.64rem] tracking-cad capitalize text-black/75 mb-1">
                   CLIENT / LOCATION (OPTIONAL)
                 </label>
                 <input
@@ -1267,7 +1267,7 @@ export const ProjectsManagerPanel: React.FC = () => {
                   placeholder="e.g. OMAHA, NE"
                   value={form.recipient}
                   onChange={(e) => setForm((f) => ({ ...f, recipient: e.target.value }))}
-                  className="w-full px-3 py-2 border border-black rounded-[9px] text-[0.84rem] uppercase"
+                  className="w-full px-3 py-2 border border-black rounded-[9px] text-[0.84rem] capitalize"
                 />
               </div>
             </div>
@@ -1275,8 +1275,8 @@ export const ProjectsManagerPanel: React.FC = () => {
             {/* Row 2: Filter Tab (4) + Dimensions (4) + Tolerance / Build Tag (4) */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
               <div className="md:col-span-4">
-                <label className="block text-[0.64rem] tracking-cad uppercase text-black/75 mb-1">
-                  PORTFOLIO FILTER TAB
+                <label className="block text-[0.64rem] tracking-cad capitalize text-black/75 mb-1">
+                  Portfolio Filter Tab
                 </label>
                 <select
                   value={form.categoryTag}
@@ -1286,44 +1286,44 @@ export const ProjectsManagerPanel: React.FC = () => {
                       categoryTag: e.target.value as PortfolioCategoryTag,
                     }))
                   }
-                  className="w-full px-3 py-2 border border-black rounded-[9px] text-[0.82rem] bg-white uppercase"
+                  className="w-full px-3 py-2 border border-black rounded-[9px] text-[0.82rem] bg-white capitalize"
                 >
-                  <option value="architectural">02 / ARCHITECTURAL</option>
+                  <option value="architectural">02 / Architectural</option>
                   <option value="commercial">03 / WET BARS &amp; ISLANDS</option>
                   <option value="furniture">04 / HEIRLOOM &amp; CAD</option>
                 </select>
               </div>
 
               <div className="md:col-span-4">
-                <label className="block text-[0.64rem] tracking-cad uppercase text-black/75 mb-1">
-                  OVERALL DIMENSIONS
+                <label className="block text-[0.64rem] tracking-cad capitalize text-black/75 mb-1">
+                  Overall Dimensions
                 </label>
                 <input
                   type="text"
                   placeholder='e.g. 96" W × 32" H × 20" D'
                   value={form.dimensions}
                   onChange={(e) => setForm((f) => ({ ...f, dimensions: e.target.value }))}
-                  className="w-full px-3 py-2 border border-black rounded-[9px] text-[0.84rem] uppercase"
+                  className="w-full px-3 py-2 border border-black rounded-[9px] text-[0.84rem] capitalize"
                 />
               </div>
 
               <div className="md:col-span-4">
-                <label className="block text-[0.64rem] tracking-cad uppercase text-black/75 mb-1">
-                  BUILD / TOLERANCE TAG
+                <label className="block text-[0.64rem] tracking-cad capitalize text-black/75 mb-1">
+                  Build / Tolerance Tag
                 </label>
                 <input
                   type="text"
                   placeholder='e.g. FINISHED BUILD · ± 1/32"'
                   value={form.tolerance}
                   onChange={(e) => setForm((f) => ({ ...f, tolerance: e.target.value }))}
-                  className="w-full px-3 py-2 border border-black rounded-[9px] text-[0.84rem] uppercase"
+                  className="w-full px-3 py-2 border border-black rounded-[9px] text-[0.84rem] capitalize"
                 />
               </div>
             </div>
 
             {/* Row 3: Materials Tag */}
             <div>
-              <label className="block text-[0.64rem] tracking-cad uppercase text-black/75 mb-1">
+              <label className="block text-[0.64rem] tracking-cad capitalize text-black/75 mb-1">
                 MATERIALS HIGHLIGHT BAR (SEPARATE WITH ·)
               </label>
               <input
@@ -1331,14 +1331,14 @@ export const ProjectsManagerPanel: React.FC = () => {
                 placeholder="e.g. SOLID BLACK WALNUT · RIFT WHITE OAK · SOFT-CLOSE DRAWERS"
                 value={form.materials}
                 onChange={(e) => setForm((f) => ({ ...f, materials: e.target.value }))}
-                className="w-full px-3 py-2 border border-black rounded-[9px] text-[0.84rem] uppercase"
+                className="w-full px-3 py-2 border border-black rounded-[9px] text-[0.84rem] capitalize"
               />
             </div>
 
             {/* Row 4: Description */}
             <div>
-              <label className="block text-[0.64rem] tracking-cad uppercase text-black/75 mb-1">
-                PROJECT NOTES / DESCRIPTION
+              <label className="block text-[0.64rem] tracking-cad capitalize text-black/75 mb-1">
+                Project Notes / Description
               </label>
               <textarea
                 rows={3}
@@ -1353,16 +1353,16 @@ export const ProjectsManagerPanel: React.FC = () => {
           {/* SECTION 03: TECHNICAL SPECIFICATION SCHEDULE */}
           <div className="border border-black rounded-[9px] p-4 sm:p-6 bg-white space-y-3.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-[0.74rem] tracking-cad uppercase font-medium">
+              <span className="text-[0.74rem] tracking-cad capitalize font-medium">
                 03 / SPECIFICATION SCHEDULE ROWS (OPTIONAL)
               </span>
               <button
                 type="button"
                 onClick={addSpecRow}
-                className="px-3 py-1.5 rounded-[9px] border border-black bg-white hover:bg-[#FDCB33] text-black text-[0.64rem] tracking-cad uppercase font-medium inline-flex items-center gap-1 transition-colors cursor-pointer"
+                className="px-3 py-1.5 rounded-[9px] border border-black bg-white hover:bg-[#FDCB33] text-black text-[0.64rem] tracking-cad capitalize font-medium inline-flex items-center gap-1 transition-colors cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5" />
-                <span>ADD SPEC ROW</span>
+                <span>Add SPEC Row</span>
               </button>
             </div>
 
@@ -1375,7 +1375,7 @@ export const ProjectsManagerPanel: React.FC = () => {
                       placeholder="e.g. PRIMARY HARDWOODS"
                       value={spec.label}
                       onChange={(e) => updateSpec(idx, 'label', e.target.value)}
-                      className="w-full px-3 py-2 border border-black rounded-[9px] text-[0.78rem] uppercase"
+                      className="w-full px-3 py-2 border border-black rounded-[9px] text-[0.78rem] capitalize"
                     />
                   </div>
                   <div className="md:col-span-7">
@@ -1408,26 +1408,26 @@ export const ProjectsManagerPanel: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setForm((f) => ({ ...f, published: true }))}
-                className={`px-4 py-2.5 text-[0.68rem] tracking-cad uppercase font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                className={`px-4 py-2.5 text-[0.68rem] tracking-cad capitalize font-medium inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                   form.published
                     ? 'bg-[#27AAE0] text-black'
                     : 'bg-white text-black hover:bg-[#CBCBCB]'
                 }`}
               >
                 <Eye className="w-3.5 h-3.5" />
-                <span>PUBLISHED (LIVE)</span>
+                <span>Published (Live)</span>
               </button>
               <button
                 type="button"
                 onClick={() => setForm((f) => ({ ...f, published: false }))}
-                className={`px-4 py-2.5 text-[0.68rem] tracking-cad uppercase font-medium border-l-[1.5px] border-black inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                className={`px-4 py-2.5 text-[0.68rem] tracking-cad capitalize font-medium border-l-[1.5px] border-black inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                   !form.published
                     ? 'bg-[#CBCBCB] text-black'
                     : 'bg-white text-black hover:bg-[#CBCBCB]'
                 }`}
               >
                 <EyeOff className="w-3.5 h-3.5" />
-                <span>DRAFT (HIDDEN)</span>
+                <span>Draft (Hidden)</span>
               </button>
             </div>
 
@@ -1438,14 +1438,14 @@ export const ProjectsManagerPanel: React.FC = () => {
                   setMode('list');
                   setError(null);
                 }}
-                className="px-4 py-2.5 rounded-[9px] border border-black bg-white hover:bg-[#CBCBCB] text-black text-[0.70rem] tracking-cad uppercase font-medium transition-colors cursor-pointer"
+                className="px-4 py-2.5 rounded-[9px] border border-black bg-white hover:bg-[#CBCBCB] text-black text-[0.70rem] tracking-cad capitalize font-medium transition-colors cursor-pointer"
               >
-                CANCEL
+                Cancel
               </button>
               <button
                 type="submit"
                 disabled={saving || uploadingCount > 0}
-                className="px-6 py-2.5 rounded-[9px] border-[1.5px] border-black bg-[#EF6922] hover:bg-black text-black hover:text-white disabled:opacity-50 text-[0.72rem] tracking-cad uppercase font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
+                className="px-6 py-2.5 rounded-[9px] border-[1.5px] border-black bg-[#EF6922] hover:bg-black text-black hover:text-white disabled:opacity-50 text-[0.72rem] tracking-cad capitalize font-medium inline-flex items-center gap-2 transition-colors cursor-pointer"
               >
                 <Check className="w-4 h-4" />
                 <span>
