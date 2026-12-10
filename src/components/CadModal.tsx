@@ -162,11 +162,11 @@ export const CadModal: React.FC<CadModalProps> = ({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/85 backdrop-blur-sm animate-fadeIn"
+      className="fixed inset-0 z-50 flex items-center justify-center p-1 sm:p-2 bg-black/85 backdrop-blur-sm animate-fadeIn"
       onClick={onClose}
     >
       <div
-        className="relative w-full max-w-6xl bg-white border-[1.5px] border-black rounded-[9px] p-3 sm:p-4 shadow-2xl flex flex-col gap-2.5 max-h-[96vh] transition-colors duration-300"
+        className="relative w-full max-w-[98vw] bg-white border-[1.5px] border-black rounded-[9px] p-2 sm:p-3 shadow-2xl flex flex-col gap-2 max-h-[97vh] transition-colors duration-300"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Compact Top Header: [Project Name/Number] — [Close Button] */}
@@ -195,7 +195,7 @@ export const CadModal: React.FC<CadModalProps> = ({
           style={
             isStandardCadSheet
               ? {
-                  width: 'min(100%, calc((96vh - 125px) * 1560 / 960))',
+                  width: 'min(100%, calc((97vh - 110px) * 1560 / 960))',
                   aspectRatio: '1560 / 960',
                 }
               : undefined
@@ -235,7 +235,7 @@ export const CadModal: React.FC<CadModalProps> = ({
                 className={
                   isStandardCadSheet
                     ? 'shrink-0 object-fill select-none block'
-                    : 'w-full h-full max-h-[calc(96vh-125px)] object-contain select-none block'
+                    : 'w-full h-full max-h-[calc(97vh-110px)] object-contain select-none block'
                 }
                 referrerPolicy="no-referrer"
               />

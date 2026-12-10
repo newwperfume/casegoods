@@ -476,7 +476,7 @@ export const SconceConceptsModal: React.FC<SconceConceptsModalProps> = ({
       className={
         standalone
           ? 'w-full max-w-[1080px] mx-auto px-4 sm:px-6 py-8 sm:py-10'
-          : 'relative w-full max-w-[1040px] max-h-[90vh] overflow-y-auto bg-white border-[1.5px] border-black rounded-[9px] p-5 sm:p-7'
+          : 'relative w-full max-w-[96vw] max-h-[95vh] overflow-y-auto bg-white border-[1.5px] border-black rounded-[9px] p-4 sm:p-6'
       }
       onClick={(e) => e.stopPropagation()}
     >
@@ -890,7 +890,7 @@ export const SconceConceptsModal: React.FC<SconceConceptsModalProps> = ({
       role="dialog"
       aria-modal="true"
       aria-label="Wall Sconce STL Studio — Upload and Downloads"
-      className="fixed inset-0 z-[100] bg-black/55 flex items-center justify-center p-3 sm:p-6 ui-surface"
+      className="fixed inset-0 z-[100] bg-black/55 flex items-center justify-center p-1.5 sm:p-2.5 ui-surface"
       onClick={onClose}
     >
       {content}

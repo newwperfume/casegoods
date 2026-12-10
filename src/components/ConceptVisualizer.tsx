@@ -1429,11 +1429,11 @@ Concept Image Link: ${imageLink}`;
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-1.5 sm:p-2.5"
           onClick={() => setShowArchiveModal(false)}
         >
           <div
-            className="w-full max-w-4xl max-h-[85vh] bg-white border-[1.5px] border-black rounded-[9px] flex flex-col overflow-hidden text-left"
+            className="w-full max-w-[96vw] max-h-[94vh] bg-white border-[1.5px] border-black rounded-[9px] flex flex-col overflow-hidden text-left"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="bg-black text-white border-b-[1.5px] border-black px-5 py-3 flex items-center justify-between gap-2 shrink-0">
@@ -1525,11 +1525,11 @@ Concept Image Link: ${imageLink}`;
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-2 sm:p-6"
+          className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-1 sm:p-2"
           onClick={() => setFullscreenConcept(null)}
         >
           <div
-            className="w-full max-w-6xl bg-white border-[1.5px] border-black rounded-[9px] p-3 sm:p-5 space-y-3.5"
+            className="w-full max-w-[98vw] max-h-[97vh] bg-white border-[1.5px] border-black rounded-[9px] p-2 sm:p-3.5 space-y-2.5 flex flex-col overflow-hidden"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Top 3-Zone Architectural Header:
@@ -1563,8 +1563,8 @@ Concept Image Link: ${imageLink}`;
                 >
                   <span className="text-[0.72rem] tracking-cad capitalize font-medium truncate">
                     {fullscreenConcept.visualStyle === 'cad-2d'
-                      ? '2D CAD ELEVATION SKETCH'
-                      : '3D HARDWOOD RENDERING'}
+                      ? '2D CAD Elevation Sketch'
+                      : '3D Hardwood Rendering'}
                   </span>
                 </div>
                 <button
@@ -1584,11 +1584,11 @@ Concept Image Link: ${imageLink}`;
               </div>
             </div>
 
-            <div className="bg-white border border-black rounded-[9px] p-4 sm:p-6 flex items-center justify-center">
+            <div className="bg-white border border-black rounded-[9px] p-2 sm:p-3 flex-1 min-h-0 flex items-center justify-center overflow-hidden">
               <img
                 src={fullscreenConcept.imageUrl}
                 alt={fullscreenConcept.summarySpec}
-                className="w-full max-h-[68vh] object-contain select-none"
+                className="w-full h-full max-h-[78vh] object-contain select-none"
               />
             </div>
 

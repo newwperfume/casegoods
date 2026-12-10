@@ -353,7 +353,7 @@ export const FamilyRoomDrawingsViewer: React.FC = () => {
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 bg-black/90 p-3 sm:p-6 flex flex-col gap-3"
+          className="fixed inset-0 z-50 bg-black/90 p-1.5 sm:p-2.5 flex flex-col gap-2"
           onClick={() => setIsFullscreen(false)}
         >
           <div
