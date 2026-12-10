@@ -28,7 +28,7 @@ export const Footer: React.FC<FooterProps> = ({
       )}
 
       {!compact && (
-        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[0.68rem] tracking-cad text-black/80 font-normal">
+        <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[0.68rem] tracking-cad text-black/80 font-light">
           <span className="capitalize">Omaha, Nebraska</span>
           <span aria-hidden="true">·</span>
           <a
@@ -51,7 +51,7 @@ export const Footer: React.FC<FooterProps> = ({
       <div>
         <a
           href="/card"
-          className="inline-block px-4 py-1.5 rounded-[9px] bg-white/92 backdrop-blur-[4px] border border-black/40 hover:border-black hover:bg-[#FDCB33] text-black text-[0.90rem] tracking-cad capitalize font-light transition-colors"
+          className="inline-block px-3 py-1 rounded-[9px] bg-white/92 backdrop-blur-[4px] border border-black/40 hover:border-black hover:bg-[#FDCB33] text-black text-[0.62rem] tracking-cad capitalize font-medium transition-colors"
         >
           Mobile Business Card &amp; QR →
         </a>

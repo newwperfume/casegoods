@@ -2,9 +2,36 @@
 
 @font-face {
   font-family: 'Casegoods Sans';
+  src: url('/fonts/CasegoodsSans-Light.woff2') format('woff2'),
+       url('/fonts/CasegoodsSans-Light.otf') format('opentype');
+  font-weight: 100 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Casegoods Sans';
   src: url('/fonts/CasegoodsSans-Regular.woff2') format('woff2'),
        url('/fonts/CasegoodsSans-Regular.otf') format('opentype');
-  font-weight: 100 900;
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Casegoods Sans';
+  src: url('/fonts/CasegoodsSans-Medium.woff2') format('woff2'),
+       url('/fonts/CasegoodsSans-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Casegoods Sans';
+  src: url('/fonts/CasegoodsSans-Bold.woff2') format('woff2'),
+       url('/fonts/CasegoodsSans-Bold.otf') format('opentype');
+  font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
@@ -213,7 +240,7 @@ body.wall-dragging * {
   border-radius: 6px;
   background-color: var(--cg-white);
   color: var(--cg-black);
-  font-size: 0.90rem;
+  font-size: 0.64rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: capitalize;
@@ -272,7 +299,7 @@ body.wall-dragging * {
   border-radius: 6px;
   background: transparent;
   color: var(--cg-black);
-  font-size: 0.92rem;
+  font-size: 0.66rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: capitalize;
@@ -414,7 +441,7 @@ body.wall-dragging * {
   background-position: center;
   background-repeat: no-repeat;
   color: var(--cg-black);
-  font-size: 0.92rem;
+  font-size: 0.67rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: capitalize;
@@ -473,7 +500,7 @@ body.wall-dragging * {
 .wall-micro-hint {
   flex: 1 1 0;
   min-width: 0;
-  font-size: 0.88rem;
+  font-size: 0.63rem;
   letter-spacing: 0.04em;
   text-transform: capitalize;
   color: rgba(0, 0, 0, 0.48);
@@ -494,7 +521,7 @@ body.wall-dragging * {
   border-radius: 6px;
   background-color: var(--cg-yellow);
   color: var(--cg-black);
-  font-size: 0.90rem;
+  font-size: 0.64rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: capitalize;
@@ -536,7 +563,7 @@ body.wall-dragging * {
   border-right: 1px solid rgba(0, 0, 0, 0.22);
   background-color: var(--cg-white);
   color: var(--cg-black);
-  font-size: 0.88rem;
+  font-size: 0.62rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: capitalize;
@@ -665,7 +692,7 @@ body.wall-dragging * {
   padding: 0 7px;
   background-color: var(--cg-black);
   color: var(--cg-white);
-  font-size: 0.88rem;
+  font-size: 0.62rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: capitalize;
@@ -721,7 +748,7 @@ body.wall-dragging * {
 }
 
 .text-action-link {
-  font-size: 0.94rem;
+  font-size: 0.7rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: capitalize;
