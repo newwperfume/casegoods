@@ -4,10 +4,87 @@ import { execFileSync } from 'node:child_process';
 import { PDFDocument, rgb, PDFPage, PDFFont, PDFImage, LineCapStyle } from 'pdf-lib';
 
 export const ROOT = process.cwd();
-export const LOGO_FULL = path.join(ROOT, 'public/assets/aistudio/CASEGOODS_LOGO_FINAL6.png');
-export const LOGO_ICONS = path.join(ROOT, 'public/assets/aistudio/LOGO_4_IMAGES.png');
-export const FONT_NEXA = path.join(ROOT, 'public/assets/NexaLight.ttf');
+export const LOGO_FULL = path.join(ROOT, 'public/assets/casegoods_logo_1560.png');
+export const LOGO_ICONS = path.join(ROOT, 'public/assets/brand_icons_bc.png');
+export const FONT_SANS = path.join(ROOT, 'public/fonts/CasegoodsSans-Regular.otf');
+export const FONT_MONO = path.join(ROOT, 'public/fonts/CasegoodsCADMono-Regular.otf');
+export const FONT_MONO_BOLD = path.join(ROOT, 'public/fonts/CasegoodsCADMono-Bold.otf');
+export const FONT_NEXA = FONT_SANS;
 export const OUT_DIR = path.join(ROOT, 'public/downloads/drawings');
+
+export interface CadFontBundle {
+  sans: PDFFont;
+  mono: PDFFont;
+  monoBold: PDFFont;
+}
+
+const docFontRegistry = new WeakMap<PDFDocument, CadFontBundle>();
+
+export async function embedCadFonts(pdfDoc: PDFDocument): Promise<CadFontBundle> {
+  const [sans, mono, monoBold] = await Promise.all([
+    pdfDoc.embedFont(fs.readFileSync(FONT_SANS)),
+    pdfDoc.embedFont(fs.readFileSync(FONT_MONO)),
+    pdfDoc.embedFont(fs.readFileSync(FONT_MONO_BOLD)),
+  ]);
+  const bundle: CadFontBundle = { sans, mono, monoBold };
+  docFontRegistry.set(pdfDoc, bundle);
+  return bundle;
+}
+
+export function getCadFonts(page: PDFPage, fallback: PDFFont): CadFontBundle {
+  return docFontRegistry.get(page.doc) ?? { sans: fallback, mono: fallback, monoBold: fallback };
+}
+
+const CAD_KEEP_UPPER = new Set([
+  'CAD', '2D', '3D', 'LED', 'HPL', 'CNC', 'NE', 'VOC', 'PDF', 'SVG', 'PNG',
+  'DWG', 'NTS', 'SPEC', 'REV', 'THK', 'O.C.', 'M&T', 'T&G', 'TYP', 'TYP.',
+  'MAX', 'MIN', 'CLR', 'EQ', 'EA', 'SQ', 'DIA', 'RAD', 'REF', 'ALT',
+  'W', 'L', 'H', 'D', 'R', 'A', 'B', 'C', 'G', 'CG', 'WB', 'S', 'N', 'E',
+  'I', 'II', 'III', 'IV', 'V', 'VI', 'L-LEG', 'L-LEGS', 'L-SHAPED', 'T-SLOT',
+  'X', 'BY', 'US', 'OK', 'TV', 'AV', 'HI-FI', 'USB', 'AC', 'DC', '2700K', '3000K',
+]);
+
+export function toTitleCaseCad(input: string): string {
+  if (!input) return input;
+  const letters = input.replace(/[^A-Za-z]/g, '');
+  if (!letters || letters !== letters.toUpperCase()) return input;
+  return input
+    .split(/(\s+)/)
+    .map((tok) => {
+      if (!tok || /^\s+$/.test(tok)) return tok;
+      const m = tok.match(/^([^A-Za-z0-9]*)([A-Za-z0-9]+(?:[-'/.&][A-Za-z0-9]+)*)([^A-Za-z0-9]*)$/);
+      if (!m) return tok;
+      const [, pre, core, post] = m;
+      const upper = core.toUpperCase();
+      if (
+        CAD_KEEP_UPPER.has(upper) ||
+        /^(A|CG|DWG|SPEC)-\w+$/.test(upper) ||
+        /^\d+[A-Z]{2,}(-\w+)?$/.test(upper) ||
+        /^\d+(?:\.\d+)?["']?[WLHDR]$/.test(upper)
+      ) {
+        return pre + upper + post;
+      }
+      if (upper === 'CASEGOODS') return pre + 'casegoods' + post;
+      if (core.includes('-') || core.includes('/')) {
+        const parts = core.split(/([-/])/);
+        return (
+          pre +
+          parts
+            .map((p) => {
+              if (p === '-' || p === '/') return p;
+              const pu = p.toUpperCase();
+              if (CAD_KEEP_UPPER.has(pu) || /^\d+[A-Z]+$/.test(pu)) return pu;
+              if (pu === 'CASEGOODS') return 'casegoods';
+              return p ? p[0].toUpperCase() + p.slice(1).toLowerCase() : p;
+            })
+            .join('') +
+          post
+        );
+      }
+      return pre + core[0].toUpperCase() + core.slice(1).toLowerCase() + post;
+    })
+    .join('');
+}
 
 // Brand Palette — Casegoods Omaha (identical to Kitchen & Family Room A-101..A-103)
 export const C = {
@@ -91,9 +168,8 @@ export function drawTrackedText(
   } = {}
 ) {
   const color = opts.color ?? C.black;
-  const tracking = opts.tracking ?? size * 0.12;
+  const tracking = opts.tracking ?? size * 0.04;
   const align = opts.align ?? 'left';
-  const weight = opts.weight ?? 'light';
 
   const totalW = measureTrackedText(font, text, size, tracking);
   let cursorX = x;
@@ -101,32 +177,15 @@ export function drawTrackedText(
   else if (align === 'center') cursorX = x - totalW / 2;
 
   const yPdf = py(yTopBaseline);
-  const offsets: Array<[number, number]> =
-    weight === 'bold'
-      ? [
-          [0, 0],
-          [0.24, 0],
-          [0, 0.2],
-          [0.24, 0.2],
-        ]
-      : weight === 'medium'
-      ? [
-          [0, 0],
-          [0.18, 0],
-        ]
-      : [[0, 0]];
-
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
-    for (const [dx, dy] of offsets) {
-      page.drawText(ch, {
-        x: cursorX + dx,
-        y: yPdf + dy,
-        size,
-        font,
-        color,
-      });
-    }
+    page.drawText(ch, {
+      x: cursorX,
+      y: yPdf,
+      size,
+      font,
+      color,
+    });
     cursorX += font.widthOfTextAtSize(ch, size) + tracking;
   }
 }
@@ -145,17 +204,17 @@ export function drawCadLabel(
     weight?: 'light' | 'medium' | 'bold';
   } = {}
 ) {
-  const size = opts.size ?? 7.2;
-  const lh = opts.lineHeight ?? size * 1.38;
+  const fonts = getCadFonts(page, font);
+  const useFont = opts.weight === 'bold' ? fonts.monoBold : fonts.mono;
+  const size = opts.size ?? 7.0;
+  const lh = opts.lineHeight ?? size * 1.4;
   const color = opts.color ?? C.inkMid;
   const align = opts.align ?? 'left';
-  const weight = opts.weight ?? 'medium';
   lines.forEach((ln, idx) => {
-    drawTrackedText(page, font, ln, x, yTop + idx * lh, size, {
+    drawTrackedText(page, useFont, ln, x, yTop + idx * lh, size, {
       color,
-      tracking: size * 0.08,
+      tracking: size * 0.03,
       align,
-      weight,
     });
   });
 }
@@ -263,33 +322,32 @@ export function drawViewportCard(
     topRoundedOnly: true,
   });
 
+  const fonts = getCadFonts(page, font);
   drawTrackedText(
     page,
-    font,
-    opts.title,
+    fonts.sans,
+    toTitleCaseCad(opts.title),
     opts.x + 14,
     opts.yTop + headerH * 0.65,
-    opts.titleSize ?? 10.2,
+    opts.titleSize ?? 10.6,
     {
       color: opts.headerTextColor,
-      tracking: 1.15,
-      weight: 'bold',
+      tracking: 0.35,
     }
   );
 
   if (opts.subtitle) {
     drawTrackedText(
       page,
-      font,
+      fonts.monoBold,
       opts.subtitle,
       opts.x + opts.w - 14,
       opts.yTop + headerH * 0.64,
-      opts.subtitleSize ?? 8.2,
+      opts.subtitleSize ?? 7.8,
       {
         color: opts.subtitleColor ?? opts.headerTextColor,
-        tracking: 0.9,
+        tracking: 0.45,
         align: 'right',
-        weight: 'medium',
       }
     );
   }
@@ -383,37 +441,33 @@ export function drawSheetChrome(
     color: C.gray,
   });
 
-  drawTrackedText(page, font, opts.projectCodeLine, col1X, metaY + 22, 7.6, {
+  const fonts = getCadFonts(page, font);
+
+  drawTrackedText(page, fonts.mono, opts.projectCodeLine, col1X, metaY + 22, 7.2, {
     color: C.grayDark,
-    tracking: 1.1,
-    weight: 'medium',
+    tracking: 0.45,
   });
-  drawTrackedText(page, font, opts.projectTitleLine, col1X, metaY + 44, 10.4, {
+  drawTrackedText(page, fonts.sans, toTitleCaseCad(opts.projectTitleLine), col1X, metaY + 44, 11.0, {
     color: C.black,
-    tracking: 1.05,
-    weight: 'bold',
+    tracking: 0.25,
   });
 
-  drawTrackedText(page, font, 'SHEET SERIES', col2X, metaY + 22, 7.6, {
+  drawTrackedText(page, fonts.mono, 'SHEET SERIES', col2X, metaY + 22, 7.2, {
     color: C.grayDark,
-    tracking: 1.1,
-    weight: 'medium',
+    tracking: 0.45,
   });
-  drawTrackedText(page, font, opts.sheetCategory, col2X, metaY + 44, 10.4, {
+  drawTrackedText(page, fonts.sans, toTitleCaseCad(opts.sheetCategory), col2X, metaY + 44, 11.0, {
     color: C.black,
-    tracking: 1.0,
-    weight: 'bold',
+    tracking: 0.25,
   });
 
-  drawTrackedText(page, font, 'DRAWING SCALE', col3X, metaY + 22, 7.6, {
+  drawTrackedText(page, fonts.mono, 'DRAWING SCALE', col3X, metaY + 22, 7.2, {
     color: C.grayDark,
-    tracking: 1.1,
-    weight: 'medium',
+    tracking: 0.45,
   });
-  drawTrackedText(page, font, opts.scaleText ?? 'SCHEMATIC · NTS', col3X, metaY + 44, 10.4, {
+  drawTrackedText(page, fonts.sans, toTitleCaseCad(opts.scaleText ?? 'SCHEMATIC · NTS'), col3X, metaY + 44, 11.0, {
     color: C.black,
-    tracking: 1.0,
-    weight: 'bold',
+    tracking: 0.25,
   });
 
   // Far-Right: Solid Black Sheet Code Block
@@ -429,16 +483,14 @@ export function drawSheetChrome(
   drawRoundedRect(page, codeX + 14, codeY + 16, 36, 7, 3, {
     fill: opts.accentColor,
   });
-  drawTrackedText(page, font, opts.sheetIndexText, codeX + 14, codeY + 47, 8.2, {
+  drawTrackedText(page, fonts.monoBold, opts.sheetIndexText, codeX + 14, codeY + 47, 7.6, {
     color: C.yellow,
-    tracking: 0.9,
-    weight: 'bold',
+    tracking: 0.4,
   });
-  drawTrackedText(page, font, opts.sheetCode, codeX + codeW - 15, codeY + 41, 24.5, {
+  drawTrackedText(page, fonts.mono, opts.sheetCode, codeX + codeW - 15, codeY + 41, 22.5, {
     color: C.white,
-    tracking: 1.6,
+    tracking: 0.6,
     align: 'right',
-    weight: 'bold',
   });
 
   // Header divider rule
@@ -455,17 +507,15 @@ export function drawSheetChrome(
     borderColor: C.black,
     borderWidth: 1.1,
   });
-  drawTrackedText(page, font, opts.bannerLeft, 60, 147.2, 11.2, {
+  drawTrackedText(page, fonts.sans, toTitleCaseCad(opts.bannerLeft), 60, 147.2, 11.6, {
     color: C.black,
-    tracking: 1.45,
+    tracking: 0.35,
     align: 'left',
-    weight: 'bold',
   });
-  drawTrackedText(page, font, opts.bannerRight, PAGE_W - 60, 146.8, 9.2, {
+  drawTrackedText(page, fonts.monoBold, opts.bannerRight, PAGE_W - 60, 146.8, 8.6, {
     color: C.black,
-    tracking: 1.15,
+    tracking: 0.5,
     align: 'right',
-    weight: 'bold',
   });
 
   // Bottom Architectural Footer Strip
@@ -484,24 +534,22 @@ export function drawSheetChrome(
     height: iconsDims.height,
   });
 
-  drawTrackedText(page, font, 'CASEGOODS  ·  HANDCRAFTED IN OMAHA, NEBRASKA', 44, 951, 8.8, {
+  drawTrackedText(page, fonts.mono, 'CASEGOODS · HANDCRAFTED IN OMAHA, NEBRASKA', 44, 951, 8.2, {
     color: C.black,
-    tracking: 1.25,
+    tracking: 0.5,
     align: 'left',
-    weight: 'bold',
   });
   drawTrackedText(
     page,
-    font,
-    'JOSH HEINKE  ·  MAKER OF THINGS  ·  402-830-8782  ·  CASEGOODSOMAHA.COM',
+    fonts.mono,
+    'JOSH HEINKE · MAKER OF THINGS · 402-830-8782 · CASEGOODSOMAHA.COM',
     PAGE_W - 44,
     951,
-    8.6,
+    8.0,
     {
       color: C.black,
-      tracking: 1.1,
+      tracking: 0.45,
       align: 'right',
-      weight: 'bold',
     }
   );
 }
@@ -642,6 +690,7 @@ export function drawSpecKeyCard(
     showCornerTicks: false,
   });
 
+  const fonts = getCadFonts(page, font);
   const tableStartY = yTop + 34;
   const rowStep = 40;
   specs.forEach(([label, value], idx) => {
@@ -654,15 +703,13 @@ export function drawSpecKeyCard(
         color: C.gray,
       });
     }
-    drawTrackedText(page, font, label, x + 18, ry + 24, 8.5, {
+    drawTrackedText(page, fonts.sans, toTitleCaseCad(label), x + 18, ry + 24, 9.0, {
       color: C.black,
-      tracking: 0.95,
-      weight: 'bold',
+      tracking: 0.25,
     });
-    drawTrackedText(page, font, value, x + 176, ry + 24, 8.6, {
+    drawTrackedText(page, fonts.mono, value, x + 176, ry + 24, 8.0, {
       color: C.black,
-      tracking: 0.65,
-      weight: 'medium',
+      tracking: 0.3,
     });
   });
 
@@ -672,11 +719,10 @@ export function drawSpecKeyCard(
     borderColor: C.black,
     borderWidth: 0.9,
   });
-  drawTrackedText(page, font, verificationNote, x + w / 2, noteY + 17.8, 7.9, {
+  drawTrackedText(page, fonts.monoBold, verificationNote, x + w / 2, noteY + 17.8, 7.6, {
     color: C.black,
-    tracking: 0.9,
+    tracking: 0.4,
     align: 'center',
-    weight: 'bold',
   });
 }
 
@@ -688,15 +734,15 @@ export function drawSectionCutLegend(
   w: number,
   items: Array<{ code: string; text: string; color: ReturnType<typeof rgb>; x: number }>
 ) {
+  const fonts = getCadFonts(page, font);
   drawRoundedRect(page, x, yTop, w, 34, 8, {
     fill: C.white,
     borderColor: C.black,
     borderWidth: 0.9,
   });
-  drawTrackedText(page, font, 'SECTION CUTS', x + 16, yTop + 20.5, 8.2, {
+  drawTrackedText(page, fonts.monoBold, 'SECTION CUTS', x + 16, yTop + 20.5, 8.0, {
     color: C.black,
-    tracking: 1.15,
-    weight: 'bold',
+    tracking: 0.5,
   });
   page.drawLine({
     start: { x: x + 126, y: py(yTop + 7) },
@@ -705,11 +751,10 @@ export function drawSectionCutLegend(
     color: C.gray,
   });
   for (const item of items) {
-    drawSectionBadge(page, font, item.x, yTop + 17, 9.5, item.code, item.color);
-    drawTrackedText(page, font, item.text, item.x + 16, yTop + 20.5, 8.0, {
+    drawSectionBadge(page, fonts.sans, item.x, yTop + 17, 9.5, item.code, item.color);
+    drawTrackedText(page, fonts.mono, item.text, item.x + 16, yTop + 20.5, 7.8, {
       color: C.black,
-      tracking: 0.85,
-      weight: 'bold',
+      tracking: 0.35,
     });
   }
 }
@@ -718,21 +763,41 @@ export function rasterizeSubmittalPdf(
   pdfOutPath: string,
   pngSpecs: Array<{ page: number; name: string }>
 ) {
+  const swiftBin = '/tmp/rasterize-pdf';
+  const objcSrc = path.join(ROOT, 'scripts/lib/rasterize-pdf.m');
+  if (!fs.existsSync(swiftBin) && fs.existsSync(objcSrc)) {
+    execFileSync('clang', [
+      '-O2',
+      '-fobjc-arc',
+      '-framework', 'Foundation',
+      '-framework', 'CoreGraphics',
+      '-framework', 'ImageIO',
+      '-framework', 'UniformTypeIdentifiers',
+      objcSrc,
+      '-o', swiftBin,
+    ]);
+  }
+  const useSwift = fs.existsSync(swiftBin);
+
   for (const s of pngSpecs) {
     const outPng = path.join(OUT_DIR, s.name);
-    execFileSync('gs', [
-      '-dSAFER',
-      '-dBATCH',
-      '-dNOPAUSE',
-      '-sDEVICE=png16m',
-      '-r216',
-      '-dTextAlphaBits=4',
-      '-dGraphicsAlphaBits=4',
-      `-dFirstPage=${s.page}`,
-      `-dLastPage=${s.page}`,
-      `-sOutputFile=${outPng}`,
-      pdfOutPath,
-    ]);
+    if (useSwift) {
+      execFileSync(swiftBin, [pdfOutPath, String(s.page), outPng, '216']);
+    } else {
+      execFileSync('gs', [
+        '-dSAFER',
+        '-dBATCH',
+        '-dNOPAUSE',
+        '-sDEVICE=png16m',
+        '-r216',
+        '-dTextAlphaBits=4',
+        '-dGraphicsAlphaBits=4',
+        `-dFirstPage=${s.page}`,
+        `-dLastPage=${s.page}`,
+        `-sOutputFile=${outPng}`,
+        pdfOutPath,
+      ]);
+    }
     const buf = fs.readFileSync(outPng);
     const w = buf.readUInt32BE(16);
     const h = buf.readUInt32BE(20);

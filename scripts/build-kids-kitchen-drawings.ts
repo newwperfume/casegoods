@@ -10,6 +10,7 @@ import {
   LOGO_FULL,
   LOGO_ICONS,
   FONT_NEXA,
+  embedCadFonts,
   py,
   drawTrackedText,
   drawCadLabel,
@@ -390,7 +391,7 @@ function drawPlayKitchenFrontElevation(
       fill: C.steelTint,
       stroke: C.inkMid,
       strokeWidth: 0.65,
-      dash: [3, 2],
+      dashArray: [3, 2],
     });
     // Cold & Hot water supply stubs (20" AFF)
     const supplyY = floorY - DIM.supplyH * s;
@@ -1346,7 +1347,7 @@ async function buildKidsKitchenSheets() {
   const pdfDoc = await PDFDocument.create();
   pdfDoc.registerFontkit(fontkit);
 
-  const nexaFont = await pdfDoc.embedFont(fs.readFileSync(FONT_NEXA));
+  const { sans: nexaFont } = await embedCadFonts(pdfDoc);
   const logoFullImg = await pdfDoc.embedPng(fs.readFileSync(LOGO_FULL));
   const logoIconsImg = await pdfDoc.embedPng(fs.readFileSync(LOGO_ICONS));
 

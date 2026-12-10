@@ -3,15 +3,19 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { PDFDocument, rgb, PDFPage, PDFFont, PDFImage } from 'pdf-lib';
 import fontkit from '@pdf-lib/fontkit';
+import {
+  LOGO_FULL,
+  LOGO_ICONS,
+  embedCadFonts,
+  getCadFonts,
+  toTitleCaseCad,
+  rasterizeSubmittalPdf,
+} from './lib/cadSheetChrome.ts';
 
 const ROOT = process.cwd();
 const SRC_A101 = path.join(ROOT, 'public/assets/aistudio/Code_Generated_Image_61941781.png');
 const SRC_A102 = path.join(ROOT, 'public/assets/aistudio/Code_Generated_Image__1__3512361b.png');
 const SRC_A103 = path.join(ROOT, 'public/assets/aistudio/Code_Generated_Image__2__3d9afa37.png');
-
-const LOGO_FULL = path.join(ROOT, 'public/assets/aistudio/CASEGOODS_LOGO_FINAL6.png');
-const LOGO_ICONS = path.join(ROOT, 'public/assets/aistudio/LOGO_4_IMAGES.png');
-const FONT_NEXA = path.join(ROOT, 'public/assets/NexaLight.ttf');
 
 const OUT_DIR = path.join(ROOT, 'public/downloads/drawings');
 const TMP_DIR = path.join(ROOT, '.tmp-kitchen-crops');
@@ -162,18 +166,15 @@ const CROPS: Record<string, CropSpec> = {
 
 function cropAsset(spec: CropSpec): string {
   const outPath = path.join(TMP_DIR, `${spec.id}.png`);
-  // Pad 8px white border so edge anti-aliasing is spotless
-  execFileSync('convert', [
+  execFileSync('sips', [
+    '--cropOffset',
+    String(spec.y),
+    String(spec.x),
+    '--cropToHeightWidth',
+    String(spec.h),
+    String(spec.w),
     spec.src,
-    '-crop',
-    `${spec.w}x${spec.h}+${spec.x}+${spec.y}`,
-    '+repage',
-    '-background',
-    'white',
-    '-alpha',
-    'remove',
-    '-alpha',
-    'off',
+    '--out',
     outPath,
   ]);
   return outPath;
@@ -240,9 +241,8 @@ function drawTrackedText(
   } = {}
 ) {
   const color = opts.color ?? C.black;
-  const tracking = opts.tracking ?? size * 0.12;
+  const tracking = opts.tracking ?? size * 0.04;
   const align = opts.align ?? 'left';
-  const weight = opts.weight ?? 'light';
 
   const totalW = measureTrackedText(font, text, size, tracking);
   let cursorX = x;
@@ -250,23 +250,7 @@ function drawTrackedText(
   else if (align === 'center') cursorX = x - totalW / 2;
 
   const baseY = py(yTopBaseline);
-
-  const offsets: Array<[number, number]> =
-    weight === 'bold'
-      ? [
-          [0, 0],
-          [0.36, 0],
-          [-0.22, 0],
-          [0, 0.24],
-          [0.22, 0.18],
-        ]
-      : weight === 'medium'
-      ? [
-          [0, 0],
-          [0.24, 0],
-          [0, 0.14],
-        ]
-      : [[0, 0]];
+  const offsets: Array<[number, number]> = [[0, 0]];
 
   let cx = cursorX;
   for (let i = 0; i < text.length; i++) {
@@ -375,23 +359,22 @@ function drawViewportCard(page: PDFPage, font: PDFFont, opts: ViewportCardOpts) 
     topRoundedOnly: true,
   });
 
+  const fonts = getCadFonts(page, font);
   const textCol = opts.headerTextColor ?? C.black;
-  const titleSize = opts.titleSize ?? 10.4;
-  const subSize = opts.subtitleSize ?? 8.6;
+  const titleSize = opts.titleSize ?? 10.6;
+  const subSize = opts.subtitleSize ?? 8.0;
 
-  drawTrackedText(page, font, opts.title, opts.x + 14, opts.yTop + 19.5, titleSize, {
+  drawTrackedText(page, fonts.sans, toTitleCaseCad(opts.title), opts.x + 14, opts.yTop + 19.5, titleSize, {
     color: textCol,
-    tracking: titleSize * 0.125,
+    tracking: 0.35,
     align: 'left',
-    weight: 'bold',
   });
 
   if (opts.subtitle) {
-    drawTrackedText(page, font, opts.subtitle, opts.x + opts.w - 14, opts.yTop + 19.2, subSize, {
+    drawTrackedText(page, fonts.monoBold, opts.subtitle, opts.x + opts.w - 14, opts.yTop + 19.2, subSize, {
       color: opts.subtitleColor ?? textCol,
-      tracking: subSize * 0.105,
+      tracking: 0.45,
       align: 'right',
-      weight: 'bold',
     });
   }
 
@@ -529,37 +512,33 @@ function drawSheetChrome(
     color: C.gray,
   });
 
-  drawTrackedText(page, font, 'PROJECT', col1X, metaY + 22, 7.6, {
+  const fonts = getCadFonts(page, font);
+
+  drawTrackedText(page, fonts.mono, 'PROJECT · DWG 1036HEI', col1X, metaY + 22, 7.2, {
     color: C.grayDark,
-    tracking: 1.1,
-    weight: 'medium',
+    tracking: 0.45,
   });
-  drawTrackedText(page, font, 'RESIDENTIAL KITCHEN', col1X, metaY + 44, 11.2, {
+  drawTrackedText(page, fonts.sans, 'Residential Kitchen', col1X, metaY + 44, 11.2, {
     color: C.black,
-    tracking: 1.2,
-    weight: 'bold',
+    tracking: 0.25,
   });
 
-  drawTrackedText(page, font, 'SHEET SERIES', col2X, metaY + 22, 7.6, {
+  drawTrackedText(page, fonts.mono, 'SHEET SERIES', col2X, metaY + 22, 7.2, {
     color: C.grayDark,
-    tracking: 1.1,
-    weight: 'medium',
+    tracking: 0.45,
   });
-  drawTrackedText(page, font, opts.sheetCategory, col2X, metaY + 44, 10.6, {
+  drawTrackedText(page, fonts.sans, toTitleCaseCad(opts.sheetCategory), col2X, metaY + 44, 11.0, {
     color: C.black,
-    tracking: 1.1,
-    weight: 'bold',
+    tracking: 0.25,
   });
 
-  drawTrackedText(page, font, 'DRAWING SCALE', col3X, metaY + 22, 7.6, {
+  drawTrackedText(page, fonts.mono, 'DRAWING SCALE', col3X, metaY + 22, 7.2, {
     color: C.grayDark,
-    tracking: 1.1,
-    weight: 'medium',
+    tracking: 0.45,
   });
-  drawTrackedText(page, font, 'SCHEMATIC · NTS', col3X, metaY + 44, 10.6, {
+  drawTrackedText(page, fonts.sans, 'Schematic · NTS', col3X, metaY + 44, 11.0, {
     color: C.black,
-    tracking: 1.0,
-    weight: 'bold',
+    tracking: 0.25,
   });
 
   // Far-Right: Solid Black Rounded Sheet Code Block (mirrors Invoice top-right block)
@@ -577,16 +556,14 @@ function drawSheetChrome(
   drawRoundedRect(page, codeX + 14, codeY + 16, 36, 7, 3, {
     fill: opts.accentColor,
   });
-  drawTrackedText(page, font, opts.sheetIndexText, codeX + 14, codeY + 47, 8.2, {
+  drawTrackedText(page, fonts.monoBold, opts.sheetIndexText, codeX + 14, codeY + 47, 7.6, {
     color: C.yellow,
-    tracking: 0.9,
-    weight: 'bold',
+    tracking: 0.4,
   });
-  drawTrackedText(page, font, opts.sheetCode, codeX + codeW - 15, codeY + 41, 24.5, {
+  drawTrackedText(page, fonts.mono, opts.sheetCode, codeX + codeW - 15, codeY + 41, 22.5, {
     color: C.white,
-    tracking: 1.6,
+    tracking: 0.6,
     align: 'right',
-    weight: 'bold',
   });
 
   // Thin Black Rule Under Header
@@ -603,17 +580,15 @@ function drawSheetChrome(
     borderColor: C.black,
     borderWidth: 1.1,
   });
-  drawTrackedText(page, font, opts.bannerLeft, 60, 147.2, 11.2, {
+  drawTrackedText(page, fonts.sans, toTitleCaseCad(opts.bannerLeft), 60, 147.2, 11.6, {
     color: C.black,
-    tracking: 1.45,
+    tracking: 0.35,
     align: 'left',
-    weight: 'bold',
   });
-  drawTrackedText(page, font, opts.bannerRight, PAGE_W - 60, 146.8, 9.2, {
+  drawTrackedText(page, fonts.monoBold, opts.bannerRight, PAGE_W - 60, 146.8, 8.6, {
     color: C.black,
-    tracking: 1.15,
+    tracking: 0.5,
     align: 'right',
-    weight: 'bold',
   });
 
   // --- BOTTOM ARCHITECTURAL FOOTER STRIP (yTop = 918 .. 978, optical center yTop = 948) ---
@@ -624,7 +599,7 @@ function drawSheetChrome(
     color: C.black,
   });
 
-  // Center 4-Icon Brand Strip (LOGO_4_IMAGES.png) optically centered between 918 and 978
+  // Center 4-Icon Brand Strip optically centered between 918 and 978
   const iconsDims = logoIconsImg.scaleToFit(196, 30);
   page.drawImage(logoIconsImg, {
     x: (PAGE_W - iconsDims.width) / 2,
@@ -633,24 +608,22 @@ function drawSheetChrome(
     height: iconsDims.height,
   });
 
-  drawTrackedText(page, font, 'CASEGOODS  ·  HANDCRAFTED IN OMAHA, NEBRASKA', 44, 951, 8.8, {
+  drawTrackedText(page, fonts.mono, 'CASEGOODS · HANDCRAFTED IN OMAHA, NEBRASKA', 44, 951, 8.2, {
     color: C.black,
-    tracking: 1.25,
+    tracking: 0.5,
     align: 'left',
-    weight: 'bold',
   });
   drawTrackedText(
     page,
-    font,
-    'JOSH HEINKE  ·  MAKER OF THINGS  ·  402-830-8782  ·  CASEGOODSOMAHA.COM',
+    fonts.mono,
+    'JOSH HEINKE · MAKER OF THINGS · 402-830-8782 · CASEGOODSOMAHA.COM',
     PAGE_W - 44,
     951,
-    8.6,
+    8.0,
     {
       color: C.black,
-      tracking: 1.1,
+      tracking: 0.45,
       align: 'right',
-      weight: 'bold',
     }
   );
 }
@@ -662,7 +635,7 @@ async function buildSheets() {
   pdfDoc.setAuthor('Josh Heinke — casegoods (Omaha, NE)');
   pdfDoc.setCreator('casegoods Omaha Architectural Drawing Studio');
 
-  const nexaFont = await pdfDoc.embedFont(fs.readFileSync(FONT_NEXA));
+  const { sans: nexaFont, mono: monoFont, monoBold: monoBoldFont } = await embedCadFonts(pdfDoc);
   const logoFullImg = await pdfDoc.embedPng(fs.readFileSync(LOGO_FULL));
   const logoIconsImg = await pdfDoc.embedPng(fs.readFileSync(LOGO_ICONS));
 
@@ -844,15 +817,13 @@ async function buildSheets() {
         color: C.gray,
       });
     }
-    drawTrackedText(page1, nexaFont, label, specX + 20, ry + 24, 9.2, {
+    drawTrackedText(page1, nexaFont, toTitleCaseCad(label), specX + 20, ry + 24, 9.2, {
       color: C.black,
-      tracking: 1.2,
-      weight: 'bold',
+      tracking: 0.25,
     });
-    drawTrackedText(page1, nexaFont, value, specX + 204, ry + 24, 9.6, {
+    drawTrackedText(page1, monoFont, value, specX + 204, ry + 24, 8.4, {
       color: C.black,
-      tracking: 0.85,
-      weight: 'medium',
+      tracking: 0.3,
     });
   });
 
@@ -865,16 +836,15 @@ async function buildSheets() {
   });
   drawTrackedText(
     page1,
-    nexaFont,
+    monoBoldFont,
     'VERIFY ALL FIELD DIMENSIONS & ROUGH-INS PRIOR TO FABRICATION',
     specX + specW / 2,
     noteY + 17.8,
-    8.2,
+    7.8,
     {
       color: C.black,
-      tracking: 1.0,
+      tracking: 0.4,
       align: 'center',
-      weight: 'bold',
     }
   );
 
@@ -1081,26 +1051,7 @@ async function buildSheets() {
     { page: 3, name: 'casegoods-A103-island-details.png' },
   ];
 
-  for (const s of pngSpecs) {
-    const outPng = path.join(OUT_DIR, s.name);
-    execFileSync('gs', [
-      '-dSAFER',
-      '-dBATCH',
-      '-dNOPAUSE',
-      '-sDEVICE=png16m',
-      '-r216',
-      '-dTextAlphaBits=4',
-      '-dGraphicsAlphaBits=4',
-      `-dFirstPage=${s.page}`,
-      `-dLastPage=${s.page}`,
-      `-sOutputFile=${outPng}`,
-      pdfOutPath,
-    ]);
-    const buf = fs.readFileSync(outPng);
-    const w = buf.readUInt32BE(16);
-    const h = buf.readUInt32BE(20);
-    console.log(`Generated ${s.name}: ${w}x${h} (${(buf.length / 1024).toFixed(1)} KB)`);
-  }
+  rasterizeSubmittalPdf(pdfOutPath, pngSpecs);
 
   // Clean up temporary crops
   fs.rmSync(TMP_DIR, { recursive: true, force: true });

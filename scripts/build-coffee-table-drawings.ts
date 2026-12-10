@@ -10,6 +10,7 @@ import {
   LOGO_FULL,
   LOGO_ICONS,
   FONT_NEXA,
+  embedCadFonts,
   py,
   drawRoundedRect,
   drawTrackedText,
@@ -1329,7 +1330,7 @@ async function buildCoffeeTableSheets() {
   pdfDoc.setAuthor('Josh Heinke — casegoods (Omaha, NE)');
   pdfDoc.setCreator('casegoods Omaha Architectural Drawing Studio');
 
-  const nexaFont = await pdfDoc.embedFont(fs.readFileSync(FONT_NEXA));
+  const { sans: nexaFont } = await embedCadFonts(pdfDoc);
   const logoFullImg = await pdfDoc.embedPng(fs.readFileSync(LOGO_FULL));
   const logoIconsImg = await pdfDoc.embedPng(fs.readFileSync(LOGO_ICONS));
 
