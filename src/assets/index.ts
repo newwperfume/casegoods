@@ -1,7 +1,7 @@
 // Centralized High-Resolution Brand & Project Assets
-const logoFull = '/assets/casegoods_logo_1560.png?v=2';
+const logoFull = '/assets/casegoods_logo_1560.png?v=3';
 const logoFullSrcSet =
-  '/assets/casegoods_logo_800.png?v=2 800w, /assets/casegoods_logo_1560.png?v=2 1560w, /assets/casegoods_logo_2340.png?v=2 2340w';
+  '/assets/casegoods_logo_800.png?v=3 800w, /assets/casegoods_logo_1560.png?v=3 1560w, /assets/casegoods_logo_2340.png?v=3 2340w';
 const logoMark = '/assets/logo_mark.png';
 const brandIconsBc = '/assets/aistudio/LOGO_4_IMAGES.png';
 const brandIconsPdf = '/assets/aistudio/LOGO_4_IMAGES.png';
