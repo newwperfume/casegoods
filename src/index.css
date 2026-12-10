@@ -213,7 +213,7 @@ body.wall-dragging * {
   border-radius: 6px;
   background-color: var(--cg-white);
   color: var(--cg-black);
-  font-size: 0.64rem;
+  font-size: 0.76rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: capitalize;
@@ -272,7 +272,7 @@ body.wall-dragging * {
   border-radius: 6px;
   background: transparent;
   color: var(--cg-black);
-  font-size: 0.66rem;
+  font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: capitalize;
@@ -414,7 +414,7 @@ body.wall-dragging * {
   background-position: center;
   background-repeat: no-repeat;
   color: var(--cg-black);
-  font-size: 0.67rem;
+  font-size: 0.78rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: capitalize;
@@ -473,7 +473,7 @@ body.wall-dragging * {
 .wall-micro-hint {
   flex: 1 1 0;
   min-width: 0;
-  font-size: 0.63rem;
+  font-size: 0.74rem;
   letter-spacing: 0.04em;
   text-transform: capitalize;
   color: rgba(0, 0, 0, 0.48);
@@ -494,7 +494,7 @@ body.wall-dragging * {
   border-radius: 6px;
   background-color: var(--cg-yellow);
   color: var(--cg-black);
-  font-size: 0.64rem;
+  font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: capitalize;
@@ -536,7 +536,7 @@ body.wall-dragging * {
   border-right: 1px solid rgba(0, 0, 0, 0.22);
   background-color: var(--cg-white);
   color: var(--cg-black);
-  font-size: 0.62rem;
+  font-size: 0.74rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: capitalize;
@@ -665,7 +665,7 @@ body.wall-dragging * {
   padding: 0 7px;
   background-color: var(--cg-black);
   color: var(--cg-white);
-  font-size: 0.62rem;
+  font-size: 0.74rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: capitalize;
@@ -721,7 +721,7 @@ body.wall-dragging * {
 }
 
 .text-action-link {
-  font-size: 0.7rem;
+  font-size: 0.80rem;
   font-weight: 500;
   letter-spacing: 0.04em;
   text-transform: capitalize;

@@ -82,10 +82,10 @@ export const FrontCoverOptions: React.FC<FrontCoverOptionsProps> = ({
             className="ui-surface bg-[#EF6922] text-black border border-black rounded-[8px] md:rounded-[9px] px-2.5 py-2.5 md:p-4 flex items-center justify-between gap-1 text-left hover:bg-black hover:text-white transition-colors cursor-pointer group"
           >
             <div className="min-w-0">
-              <div className="hidden md:block text-[0.62rem] tracking-cad capitalize font-medium opacity-80 leading-tight truncate">
+              <div className="hidden md:block text-[0.74rem] tracking-cad capitalize font-medium opacity-85 leading-tight truncate">
                 Design &amp; Methodology
               </div>
-              <div className="text-[0.66rem] md:text-[0.80rem] tracking-cad capitalize font-medium md:mt-0.5 leading-tight truncate">
+              <div className="text-[0.78rem] md:text-[0.96rem] tracking-cad capitalize font-medium md:mt-0.5 leading-tight truncate">
                 <span className="md:hidden">Studio</span>
                 <span className="hidden md:inline">Enter Studio</span>
               </div>
@@ -101,10 +101,10 @@ export const FrontCoverOptions: React.FC<FrontCoverOptionsProps> = ({
             className="ui-surface bg-[#27AAE0] text-black border border-black rounded-[8px] md:rounded-[9px] px-2.5 py-2.5 md:p-4 flex items-center justify-between gap-1 text-left hover:bg-black hover:text-white transition-colors cursor-pointer group"
           >
             <div className="min-w-0">
-              <div className="hidden md:block text-[0.62rem] tracking-cad capitalize font-medium opacity-80 leading-tight truncate">
+              <div className="hidden md:block text-[0.74rem] tracking-cad capitalize font-medium opacity-85 leading-tight truncate">
                 Selected Work
               </div>
-              <div className="text-[0.66rem] md:text-[0.80rem] tracking-cad capitalize font-medium md:mt-0.5 leading-tight truncate">
+              <div className="text-[0.78rem] md:text-[0.96rem] tracking-cad capitalize font-medium md:mt-0.5 leading-tight truncate">
                 <span className="md:hidden">Work</span>
                 <span className="hidden md:inline">3D Renders &amp; 2D CAD</span>
               </div>
@@ -120,10 +120,10 @@ export const FrontCoverOptions: React.FC<FrontCoverOptionsProps> = ({
             className="ui-surface bg-[#FDCB33] text-black border border-black rounded-[8px] md:rounded-[9px] px-2.5 py-2.5 md:p-4 flex items-center justify-between gap-1 text-left hover:bg-black hover:text-white transition-colors cursor-pointer group"
           >
             <div className="min-w-0">
-              <div className="hidden md:block text-[0.62rem] tracking-cad capitalize font-medium opacity-80 leading-tight truncate">
+              <div className="hidden md:block text-[0.74rem] tracking-cad capitalize font-medium opacity-85 leading-tight truncate">
                 Concept Visualizer
               </div>
-              <div className="text-[0.66rem] md:text-[0.80rem] tracking-cad capitalize font-medium md:mt-0.5 leading-tight truncate">
+              <div className="text-[0.78rem] md:text-[0.96rem] tracking-cad capitalize font-medium md:mt-0.5 leading-tight truncate">
                 <span className="md:hidden">Visualize</span>
                 <span className="hidden md:inline">Build Your Idea</span>
               </div>

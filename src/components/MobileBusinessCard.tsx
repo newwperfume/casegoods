@@ -163,7 +163,7 @@ export const MobileBusinessCard: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setTab('card')}
-                  className={`px-3.5 py-1.5 text-[0.64rem] tracking-cad capitalize inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
+                  className={`px-3.5 py-1.5 text-[0.76rem] tracking-cad capitalize inline-flex items-center gap-1.5 transition-colors cursor-pointer ${
                     tab === 'card'
                       ? 'bg-black text-white'
                       : 'bg-white text-black hover:bg-[#CBCBCB]'
@@ -175,7 +175,7 @@ export const MobileBusinessCard: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setTab('qr')}
-                  className={`px-3.5 py-1.5 text-[0.64rem] tracking-cad capitalize inline-flex items-center gap-1.5 border-l border-black transition-colors cursor-pointer ${
+                  className={`px-3.5 py-1.5 text-[0.76rem] tracking-cad capitalize inline-flex items-center gap-1.5 border-l border-black transition-colors cursor-pointer ${
                     tab === 'qr'
                       ? 'bg-[#EF6922] text-black'
                       : 'bg-white text-black hover:bg-[#CBCBCB]'
@@ -242,7 +242,7 @@ export const MobileBusinessCard: React.FC = () => {
                   onClick={handleSaveVCard}
                   onMouseEnter={(e) => triggerWallAccent('01', e.currentTarget)}
                   onFocus={(e) => triggerWallAccent('01', e.currentTarget)}
-                  className="ui-surface w-full bg-[#EF6922] hover:bg-black text-black hover:text-white border-[1.5px] border-black rounded-[9px] py-3.5 px-4 text-[0.76rem] tracking-cad capitalize inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                  className="ui-surface w-full bg-[#EF6922] hover:bg-black text-black hover:text-white border-[1.5px] border-black rounded-[9px] py-3.5 px-4 text-[0.88rem] tracking-cad capitalize inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                 >
                   <UserPlus className="w-4 h-4 shrink-0" />
                   <span>Save To Contacts (.Vcf)</span>
@@ -254,7 +254,7 @@ export const MobileBusinessCard: React.FC = () => {
                     href={`tel:${contact.phoneE164}`}
                     onMouseEnter={(e) => triggerWallAccent('02', e.currentTarget)}
                     onFocus={(e) => triggerWallAccent('02', e.currentTarget)}
-                    className="bg-[#27AAE0] hover:bg-black text-black hover:text-white border-[1.5px] border-black rounded-[9px] py-3 px-3 text-[0.72rem] tracking-cad capitalize inline-flex items-center justify-center gap-1.5 transition-colors"
+                    className="bg-[#27AAE0] hover:bg-black text-black hover:text-white border-[1.5px] border-black rounded-[9px] py-3 px-3 text-[0.85rem] tracking-cad capitalize inline-flex items-center justify-center gap-1.5 transition-colors"
                   >
                     <Phone className="w-3.5 h-3.5" />
                     <span>Call</span>
@@ -264,7 +264,7 @@ export const MobileBusinessCard: React.FC = () => {
                     href={`sms:${contact.phoneE164}`}
                     onMouseEnter={(e) => triggerWallAccent('06', e.currentTarget)}
                     onFocus={(e) => triggerWallAccent('06', e.currentTarget)}
-                    className="bg-[#FDCB33] hover:bg-black text-black hover:text-white border-[1.5px] border-black rounded-[9px] py-3 px-3 text-[0.72rem] tracking-cad capitalize inline-flex items-center justify-center gap-1.5 transition-colors"
+                    className="bg-[#FDCB33] hover:bg-black text-black hover:text-white border-[1.5px] border-black rounded-[9px] py-3 px-3 text-[0.85rem] tracking-cad capitalize inline-flex items-center justify-center gap-1.5 transition-colors"
                   >
                     <MessageSquare className="w-3.5 h-3.5" />
                     <span>Text</span>
@@ -272,7 +272,7 @@ export const MobileBusinessCard: React.FC = () => {
 
                   <a
                     href={`mailto:${contact.email}`}
-                    className="bg-[#CBCBCB] hover:bg-black text-black hover:text-white border-[1.5px] border-black rounded-[9px] py-3 px-3 text-[0.72rem] tracking-cad capitalize inline-flex items-center justify-center gap-1.5 transition-colors"
+                    className="bg-[#CBCBCB] hover:bg-black text-black hover:text-white border-[1.5px] border-black rounded-[9px] py-3 px-3 text-[0.85rem] tracking-cad capitalize inline-flex items-center justify-center gap-1.5 transition-colors"
                   >
                     <Mail className="w-3.5 h-3.5" />
                     <span>Email</span>
@@ -280,7 +280,7 @@ export const MobileBusinessCard: React.FC = () => {
 
                   <a
                     href="/"
-                    className="bg-white hover:bg-[#EF6922] text-black border-[1.5px] border-black rounded-[9px] py-3 px-3 text-[0.72rem] tracking-cad capitalize inline-flex items-center justify-center gap-1.5 transition-colors"
+                    className="bg-white hover:bg-[#EF6922] text-black border-[1.5px] border-black rounded-[9px] py-3 px-3 text-[0.85rem] tracking-cad capitalize inline-flex items-center justify-center gap-1.5 transition-colors"
                   >
                     <Globe className="w-3.5 h-3.5" />
                     <span>Website</span>
@@ -291,7 +291,7 @@ export const MobileBusinessCard: React.FC = () => {
             ) : (
             /* SCAN QR VIEW — Full-Contrast Casegoods CG Rounded-Square QR */
             <div className="ui-surface bg-white border-[1.5px] border-black rounded-[9px] p-5 space-y-4">
-              <div className="bg-black text-white rounded-[9px] px-3 py-2 text-center text-[0.68rem] tracking-cad capitalize">
+              <div className="bg-black text-white rounded-[9px] px-3 py-2 text-center text-[0.80rem] tracking-cad capitalize">
                 Scan With Phone Camera · casegoods Omaha
               </div>
 
@@ -300,7 +300,7 @@ export const MobileBusinessCard: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setQrMode('card-url')}
-                  className={`py-2 px-2 rounded-[9px] border border-black text-[0.60rem] tracking-cad capitalize transition-colors cursor-pointer ${
+                  className={`py-2 px-2 rounded-[9px] border border-black text-[0.72rem] tracking-cad capitalize transition-colors cursor-pointer ${
                     qrMode === 'card-url'
                       ? 'bg-[#27AAE0] text-black'
                       : 'bg-white text-black hover:bg-[#CBCBCB]'
@@ -311,7 +311,7 @@ export const MobileBusinessCard: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setQrMode('vcard')}
-                  className={`py-2 px-2 rounded-[9px] border border-black text-[0.60rem] tracking-cad capitalize transition-colors cursor-pointer ${
+                  className={`py-2 px-2 rounded-[9px] border border-black text-[0.72rem] tracking-cad capitalize transition-colors cursor-pointer ${
                     qrMode === 'vcard'
                       ? 'bg-[#FDCB33] text-black'
                       : 'bg-white text-black hover:bg-[#CBCBCB]'
@@ -322,7 +322,7 @@ export const MobileBusinessCard: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setQrMode('website')}
-                  className={`py-2 px-2 rounded-[9px] border border-black text-[0.60rem] tracking-cad capitalize transition-colors cursor-pointer ${
+                  className={`py-2 px-2 rounded-[9px] border border-black text-[0.72rem] tracking-cad capitalize transition-colors cursor-pointer ${
                     qrMode === 'website'
                       ? 'bg-[#EF6922] text-black'
                       : 'bg-white text-black hover:bg-[#CBCBCB]'
@@ -342,7 +342,7 @@ export const MobileBusinessCard: React.FC = () => {
               </div>
 
               <div className="border-t border-black pt-3 text-center space-y-1">
-                <div className="text-[0.72rem] tracking-cad capitalize">
+                <div className="text-[0.85rem] tracking-cad capitalize">
                   {qrMode === 'vcard'
                     ? 'INSTANT ADD-TO-CONTACTS (NO BROWSER NEEDED)'
                     : qrMode === 'website'
@@ -362,7 +362,7 @@ export const MobileBusinessCard: React.FC = () => {
                   type="button"
                   disabled={downloading === 'svg'}
                   onClick={handleDownloadQrSvg}
-                  className="bg-white hover:bg-[#CBCBCB] text-black border border-black rounded-[9px] py-2.5 px-3 text-[0.66rem] tracking-cad capitalize inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="bg-white hover:bg-[#CBCBCB] text-black border border-black rounded-[9px] py-2.5 px-3 text-[0.78rem] tracking-cad capitalize inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Save .SVG</span>
@@ -371,7 +371,7 @@ export const MobileBusinessCard: React.FC = () => {
                   type="button"
                   disabled={downloading === 'png'}
                   onClick={handleDownloadQrPng}
-                  className="bg-black hover:bg-[#EF6922] text-white hover:text-black border border-black rounded-[9px] py-2.5 px-3 text-[0.66rem] tracking-cad capitalize inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                  className="bg-black hover:bg-[#EF6922] text-white hover:text-black border border-black rounded-[9px] py-2.5 px-3 text-[0.78rem] tracking-cad capitalize inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   <span>Save .PNG</span>
@@ -388,7 +388,7 @@ export const MobileBusinessCard: React.FC = () => {
         {/* Minimal Footer Note */}
         <footer
           id="card-footer"
-          className="ui-surface w-full max-w-md mx-auto pt-3 text-center text-[0.62rem] tracking-cad capitalize text-black/65"
+          className="ui-surface w-full max-w-md mx-auto pt-3 text-center text-[0.74rem] tracking-cad capitalize text-black/65"
         >
           casegoods — handcrafted in omaha · architectural built-ins &amp; furniture
         </footer>
