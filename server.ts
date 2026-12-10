@@ -588,7 +588,15 @@ async function generateWithGeminiImage(params: {
             'Your Gemini API prepayment credits are depleted. Please select a billing-enabled API key or add credits in AI Studio (Settings > Secrets / https://ai.studio/projects).',
         };
       }
-      console.warn(`Gemini model ${model} error:`, err instanceof Error ? err.message : err);
+      const errMsg = err instanceof Error ? err.message : String(err || '');
+      if (errMsg.includes('429') || /RESOURCE_EXHAUSTED|quota/i.test(errMsg)) {
+        console.warn(`Gemini model ${model} quota/rate limited; stopping fallback loop.`);
+        return {
+          result: null,
+          billingError: 'Gemini API rate limit or daily quota reached. Please wait a moment and try again.',
+        };
+      }
+      console.warn(`Gemini model ${model} error:`, errMsg);
     }
   }
 
@@ -1776,9 +1784,75 @@ async function startServer() {
     res.json({ concepts: records });
   });
 
+  // Rate-limiting & daily spend-protection guard for POST /api/visualize-concept
+  const VISUALIZER_MAX_PER_IP_PER_HOUR = Math.max(
+    1,
+    Number(process.env.VISUALIZER_MAX_PER_IP_PER_HOUR || 5)
+  );
+  const VISUALIZER_MAX_PER_DAY = Math.max(
+    1,
+    Number(process.env.VISUALIZER_MAX_PER_DAY || 25)
+  );
+  const visualizerIpHits = new Map<string, number[]>();
+  let visualizerDailyBucket = { dayKey: '', count: 0 };
+
+  function checkVisualizerRateLimit(req: AuthRequest): { allowed: boolean; status?: number; error?: string } {
+    const isOwnerCaller = Boolean(
+      req.user?.email && req.user.email.toLowerCase() === OWNER_EMAIL
+    );
+    if (process.env.VISUALIZER_REQUIRE_AUTH === 'true' && !req.user) {
+      return {
+        allowed: false,
+        status: 401,
+        error: 'Please sign in with Google to use the Concept Visualizer.',
+      };
+    }
+
+    const now = Date.now();
+    const todayKey = new Date(now).toISOString().slice(0, 10);
+    if (visualizerDailyBucket.dayKey !== todayKey) {
+      visualizerDailyBucket = { dayKey: todayKey, count: 0 };
+    }
+    if (visualizerDailyBucket.count >= VISUALIZER_MAX_PER_DAY) {
+      return {
+        allowed: false,
+        status: 429,
+        error: 'Daily studio visualization quota reached. Please try again tomorrow or contact Josh directly.',
+      };
+    }
+
+    if (!isOwnerCaller) {
+      const forwarded = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+      const ip = forwarded || req.ip || req.socket?.remoteAddress || 'unknown';
+      const oneHourAgo = now - 60 * 60 * 1000;
+      const recent = (visualizerIpHits.get(ip) || []).filter((ts) => ts > oneHourAgo);
+      if (recent.length >= VISUALIZER_MAX_PER_IP_PER_HOUR) {
+        visualizerIpHits.set(ip, recent);
+        return {
+          allowed: false,
+          status: 429,
+          error: `Hourly visualization limit (${VISUALIZER_MAX_PER_IP_PER_HOUR}/hour) reached. Please try again in a bit.`,
+        };
+      }
+      recent.push(now);
+      visualizerIpHits.set(ip, recent);
+    }
+
+    visualizerDailyBucket.count += 1;
+    console.log(
+      `[Visualizer Quota] day=${todayKey} count=${visualizerDailyBucket.count}/${VISUALIZER_MAX_PER_DAY} owner=${isOwnerCaller}`
+    );
+    return { allowed: true };
+  }
+
   // POST /api/visualize-concept — True Multimodal Gemini Image-to-Image + Text-to-Image (with FLUX fallback)
   app.post('/api/visualize-concept', optionalAuth, async (req: AuthRequest, res) => {
     try {
+      const limitCheck = checkVisualizerRateLimit(req);
+      if (!limitCheck.allowed) {
+        res.status(limitCheck.status || 429).json({ error: limitCheck.error });
+        return;
+      }
       const {
         ideaPrompt = '',
         visualStyle = 'render-3d',
