@@ -49,10 +49,10 @@ Reject or immediately revise any AI concept that introduces these:
 ---
 
 ## 4. Visual Presentation & CAD Standards (Quick Reference)
-*(Full spec lives in `public/casegoods-brand-guide-rev04.pdf`)*
+*(Full spec lives in `public/casegoods-brand-guide-rev05.pdf`)*
 - **3D Concept Renders**: Natural architectural daylight, honest matte oil sheen, realistic wood grain scale, clean minimalist interior or neutral studio backdrop—never over-saturated CGI gloss.
 - **2D CAD Drawings**: Pure flat `#000000` linework on pure `#FFFFFF` paper, zero 3D perspective, zero shading, dashed hidden tenons/dowels, decimal inches (`56.00"`, `32.00"`) for 2D CAD elevations and fractional (`R 1/4"`, `± 1/32"`) for shop notes.
-- **Brand UI / Graphics**: `Nexa Light` + `Space Mono`, `9px` rounded corners, `1.5px` crisp `#000000` borders, `#000000` ink on all chromatic fills, zero soft blurred UI drop shadows.
+- **Brand UI / Graphics**: `Casegoods Sans` (Regular, Title Case for UI/titles; lowercase logo lockup only) + `Casegoods CAD Mono` (`400 / 500 / 700`, ALL UPPERCASE for CAD dimensions/codes), `9px` rounded corners, `1.5px` crisp `#000000` borders, `#000000` ink on all chromatic fills, zero soft blurred UI drop shadows.
 
 ---
 
