@@ -750,18 +750,18 @@ Concept Image Link: ${imageLink}`;
         <div
           className={`w-full ${headerBarBg} border-b-[1.5px] border-black px-5 py-3 flex flex-wrap items-center justify-between gap-2 select-none`}
         >
-          <span className="text-[0.94rem] sm:text-[1.00rem] tracking-cad capitalize font-medium">
+          <span className="text-[1.10rem] sm:text-[1.16rem] tracking-cad capitalize font-medium">
             06 / Custom Concept Visualizer — Test Your Custom Build Idea In 3D Render Or 2D CAD
           </span>
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <span className="hidden sm:inline text-[0.84rem] tracking-cad capitalize font-medium text-[#FDCB33]">
+            <span className="hidden sm:inline text-[1.00rem] tracking-cad capitalize font-medium text-[#FDCB33]">
               DWG-CG-006
             </span>
             {user ? (
               <button
                 type="button"
                 onClick={() => signOutUser()}
-                className="bg-white text-black hover:bg-[#FDCB33] hover:text-black border border-black rounded-[9px] px-3 py-1 text-[0.78rem] tracking-cad capitalize font-medium transition-colors cursor-pointer"
+                className="bg-white text-black hover:bg-[#FDCB33] hover:text-black border border-black rounded-[9px] px-3 py-1 text-[0.94rem] tracking-cad capitalize font-medium transition-colors cursor-pointer"
                 title="Sign out of your account"
               >
                 {user.displayName || user.email || 'Signed In'} · Sign Out
@@ -770,7 +770,7 @@ Concept Image Link: ${imageLink}`;
               <button
                 type="button"
                 onClick={() => signInWithGoogle()}
-                className="bg-[#FDCB33] hover:bg-white text-black border border-black rounded-[9px] px-3 py-1 text-[0.78rem] tracking-cad capitalize font-medium transition-colors cursor-pointer"
+                className="bg-[#FDCB33] hover:bg-white text-black border border-black rounded-[9px] px-3 py-1 text-[0.94rem] tracking-cad capitalize font-medium transition-colors cursor-pointer"
                 title="Sign in with Google to link your saved concepts to your account"
               >
                 Google Sign In
@@ -780,7 +780,7 @@ Concept Image Link: ${imageLink}`;
               <button
                 type="button"
                 onClick={() => setShowArchiveModal(true)}
-                className="bg-white hover:bg-[#FDCB33] text-black border border-black rounded-[9px] px-3 py-1 text-[0.78rem] tracking-cad capitalize font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                className="bg-white hover:bg-[#FDCB33] text-black border border-black rounded-[9px] px-3 py-1 text-[0.94rem] tracking-cad capitalize font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5"
                 title="View all customer concepts generated through this visualizer"
               >
                 <FolderOpen className="w-3.5 h-3.5" />
@@ -795,7 +795,7 @@ Concept Image Link: ${imageLink}`;
           {/* Top Row: Lead Instructions + Output Style Switcher (3D Realistic Rendering vs 2D Elevation Sketch) */}
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-black/20 pb-5">
             <div className="text-left space-y-1">
-              <p className="text-[0.85rem] tracking-cad capitalize font-medium text-black">
+              <p className="text-[1.02rem] tracking-cad capitalize font-medium text-black">
                 Describe A Piece Or Upload A Room Photo / Hand Sketch
               </p>
               <p className="text-[0.90rem] font-light text-black max-w-[68ch]">
@@ -816,7 +816,7 @@ Concept Image Link: ${imageLink}`;
                 onClick={() =>
                   onChangeState((prev) => ({ ...prev, visualStyle: 'render-3d' }))
                 }
-                className={`py-2.5 px-4 rounded-[9px] border border-black text-[0.85rem] tracking-cad capitalize transition-colors cursor-pointer flex items-center justify-center gap-2.5 whitespace-nowrap ${
+                className={`py-2.5 px-4 rounded-[9px] border border-black text-[1.02rem] tracking-cad capitalize transition-colors cursor-pointer flex items-center justify-center gap-2.5 whitespace-nowrap ${
                   state.visualStyle === 'render-3d'
                     ? 'bg-[#EF6922] text-black font-medium'
                     : 'bg-white text-black hover:bg-[#CBCBCB] font-normal'
@@ -834,7 +834,7 @@ Concept Image Link: ${imageLink}`;
                 onClick={() =>
                   onChangeState((prev) => ({ ...prev, visualStyle: 'cad-2d' }))
                 }
-                className={`py-2.5 px-4 rounded-[9px] border border-black text-[0.85rem] tracking-cad capitalize transition-colors cursor-pointer flex items-center justify-center gap-2.5 whitespace-nowrap ${
+                className={`py-2.5 px-4 rounded-[9px] border border-black text-[1.02rem] tracking-cad capitalize transition-colors cursor-pointer flex items-center justify-center gap-2.5 whitespace-nowrap ${
                   state.visualStyle === 'cad-2d'
                     ? 'bg-[#FDCB33] text-black font-medium'
                     : 'bg-white text-black hover:bg-[#CBCBCB] font-normal'
@@ -854,7 +854,7 @@ Concept Image Link: ${imageLink}`;
           <div className="w-full space-y-5 text-left">
             {/* Row 1: 4 Signature Quick Concept Templates (Full-Width 4-Column Strip) */}
             <div className="space-y-2">
-              <span className="block text-[0.80rem] tracking-cad capitalize font-medium text-black">
+              <span className="block text-[0.96rem] tracking-cad capitalize font-medium text-black">
                 QUICK CONCEPT TEMPLATES (4 SIGNATURE STARTING IDEAS):
               </span>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -871,7 +871,7 @@ Concept Image Link: ${imageLink}`;
                         addedDetails: preset.details,
                       }))
                     }
-                    className="py-2.5 px-3.5 rounded-[9px] border border-black bg-white hover:bg-[#EF6922] text-black text-[0.84rem] tracking-cad capitalize font-medium text-left transition-colors cursor-pointer truncate"
+                    className="py-2.5 px-3.5 rounded-[9px] border border-black bg-white hover:bg-[#EF6922] text-black text-[1.00rem] tracking-cad capitalize font-medium text-left transition-colors cursor-pointer truncate"
                   >
                     {preset.label}
                   </button>
@@ -883,7 +883,7 @@ Concept Image Link: ${imageLink}`;
             <div className="border border-black rounded-[9px] bg-white overflow-hidden flex flex-col">
               <label
                 htmlFor={`visualizer-prompt-${placement}`}
-                className="block bg-[#CBCBCB] text-black border-b border-black py-2 px-3.5 text-[0.84rem] tracking-cad capitalize font-medium cursor-pointer"
+                className="block bg-[#CBCBCB] text-black border-b border-black py-2 px-3.5 text-[1.00rem] tracking-cad capitalize font-medium cursor-pointer"
               >
                 01 / Describe Your Custom Piece, Built-In Or Dimensions *
               </label>
@@ -905,7 +905,7 @@ Concept Image Link: ${imageLink}`;
               <div className="border border-black rounded-[9px] bg-white overflow-hidden flex flex-col">
                 <label
                   htmlFor={`visualizer-wood-${placement}`}
-                  className="flex items-center justify-between gap-2 bg-[#27AAE0] text-black border-b border-black py-2 px-3.5 text-[0.84rem] tracking-cad capitalize font-medium cursor-pointer"
+                  className="flex items-center justify-between gap-2 bg-[#27AAE0] text-black border-b border-black py-2 px-3.5 text-[1.00rem] tracking-cad capitalize font-medium cursor-pointer"
                 >
                   <span>02 / Primary Material</span>
                   {WOOD_SWATCH_META[state.woodSpecies] && (
@@ -977,7 +977,7 @@ Concept Image Link: ${imageLink}`;
               <div className="border border-black rounded-[9px] bg-white overflow-hidden flex flex-col">
                 <label
                   htmlFor={`visualizer-style-${placement}`}
-                  className="block bg-[#FDCB33] text-black border-b border-black py-2 px-3.5 text-[0.84rem] tracking-cad capitalize font-medium cursor-pointer"
+                  className="block bg-[#FDCB33] text-black border-b border-black py-2 px-3.5 text-[1.00rem] tracking-cad capitalize font-medium cursor-pointer"
                 >
                   03 / Architectural Direction
                 </label>
@@ -1014,9 +1014,9 @@ Concept Image Link: ${imageLink}`;
 
             {/* Row 3B: Full-Width Grouped Multi-Select 04 / SIGNATURE MILLWORK & JOINERY */}
             <div className="border border-black rounded-[9px] bg-white overflow-hidden">
-              <div className="flex flex-wrap items-center justify-between gap-2 bg-[#EF6922] text-black border-b border-black py-2 px-3.5 text-[0.84rem] tracking-cad capitalize font-medium select-none">
+              <div className="flex flex-wrap items-center justify-between gap-2 bg-[#EF6922] text-black border-b border-black py-2 px-3.5 text-[1.00rem] tracking-cad capitalize font-medium select-none">
                 <span>04 / Signature Millwork &amp; Joinery — Pick Up To {MAX_SELECTED_DETAILS}</span>
-                <span className="bg-white text-black border border-black rounded-[5px] px-2 py-0.5 text-[0.74rem]">
+                <span className="bg-white text-black border border-black rounded-[5px] px-2 py-0.5 text-[0.88rem]">
                   {selectedDetailsList.length} / {MAX_SELECTED_DETAILS} SELECTED
                 </span>
               </div>
@@ -1031,7 +1031,7 @@ Concept Image Link: ${imageLink}`;
                     key={section.group}
                     className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3"
                   >
-                    <span className="text-[0.74rem] tracking-cad capitalize font-medium text-black/70 sm:w-[148px] shrink-0">
+                    <span className="text-[0.88rem] tracking-cad capitalize font-medium text-black/70 sm:w-[148px] shrink-0">
                       {section.group}
                     </span>
                     <div className="flex flex-wrap gap-2">
@@ -1076,7 +1076,7 @@ Concept Image Link: ${imageLink}`;
             <div className="border border-black rounded-[9px] bg-white overflow-hidden">
               <label
                 htmlFor={`visualizer-photo-${placement}`}
-                className="block bg-[#CBCBCB] text-black border-b border-black py-2 px-3.5 text-[0.84rem] tracking-cad capitalize font-medium cursor-pointer"
+                className="block bg-[#CBCBCB] text-black border-b border-black py-2 px-3.5 text-[1.00rem] tracking-cad capitalize font-medium cursor-pointer"
               >
                 05 / UPLOAD ROOM PHOTO OR HAND SKETCH (OPTIONAL)
               </label>
@@ -1093,7 +1093,7 @@ Concept Image Link: ${imageLink}`;
                 <button
                   type="button"
                   onClick={() => photoInputRef.current?.click()}
-                  className="w-full py-3 px-4 bg-white hover:bg-[#CBCBCB] text-[0.96rem] text-black flex items-center justify-center gap-2 transition-colors cursor-pointer font-normal"
+                  className="w-full py-3 px-4 bg-white hover:bg-[#CBCBCB] text-[1.12rem] text-black flex items-center justify-center gap-2 transition-colors cursor-pointer font-normal"
                 >
                   <Upload className="w-4 h-4 text-black shrink-0" />
                   <span>Upload a photo of your wall/alcove or a rough sketch</span>
@@ -1107,7 +1107,7 @@ Concept Image Link: ${imageLink}`;
                       className="w-12 h-12 rounded-[6px] border-[0.75px] border-black object-cover shrink-0 bg-white"
                     />
                     <div className="min-w-0">
-                      <p className="text-[0.85rem] tracking-cad capitalize font-medium text-black truncate">
+                      <p className="text-[1.02rem] tracking-cad capitalize font-medium text-black truncate">
                         {state.uploadedPhoto.name}
                       </p>
                       <p className="text-[0.76rem] font-light text-black">
@@ -1128,7 +1128,7 @@ Concept Image Link: ${imageLink}`;
             </div>
 
             {errorMsg && (
-              <div className="p-3.5 rounded-[9px] border border-black bg-[#EF6922] text-black text-[0.96rem] font-medium">
+              <div className="p-3.5 rounded-[9px] border border-black bg-[#EF6922] text-black text-[1.12rem] font-medium">
                 {errorMsg}
               </div>
             )}
@@ -1138,7 +1138,7 @@ Concept Image Link: ${imageLink}`;
               type="button"
               disabled={isGenerating}
               onClick={() => runGeneration('new')}
-              className={`w-full py-4 px-6 rounded-[9px] border border-black text-[0.94rem] tracking-cad capitalize font-medium transition-colors cursor-pointer flex items-center justify-center gap-2 ${
+              className={`w-full py-4 px-6 rounded-[9px] border border-black text-[1.10rem] tracking-cad capitalize font-medium transition-colors cursor-pointer flex items-center justify-center gap-2 ${
                 isGenerating
                   ? 'bg-[#CBCBCB] text-black cursor-wait'
                   : 'bg-[#EF6922] text-black hover:bg-black hover:text-white'
@@ -1162,7 +1162,7 @@ Concept Image Link: ${imageLink}`;
                   activeConcept?.visualStyle === 'cad-2d'
                     ? 'bg-[#FDCB33] text-black'
                     : 'bg-[#27AAE0] text-black'
-                } border-b border-black px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[0.84rem] tracking-cad capitalize font-medium select-none`}
+                } border-b border-black px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[1.00rem] tracking-cad capitalize font-medium select-none`}
               >
                 <span>
                   {activeConcept
@@ -1185,7 +1185,7 @@ Concept Image Link: ${imageLink}`;
                     <div className="w-12 h-12 mx-auto rounded-[9px] border-[0.75px] border-black bg-[#EF6922] flex items-center justify-center animate-pulse">
                       <RefreshCw className="w-5 h-5 text-black animate-spin" />
                     </div>
-                    <p className="text-[0.88rem] tracking-cad capitalize font-medium text-black">
+                    <p className="text-[1.04rem] tracking-cad capitalize font-medium text-black">
                       Engineering Custom Concept Sheet...
                     </p>
                     <p className="text-[0.84rem] font-light text-black max-w-md mx-auto">
@@ -1209,7 +1209,7 @@ Concept Image Link: ${imageLink}`;
                       <button
                         type="button"
                         onClick={() => handleDownloadConcept(activeConcept)}
-                        className="bg-white hover:bg-[#FDCB33] text-black border-[0.75px] border-black rounded-[9px] py-1.5 px-3.5 text-[0.80rem] tracking-cad capitalize font-medium flex items-center gap-1.5 cursor-pointer shadow-sm"
+                        className="bg-white hover:bg-[#FDCB33] text-black border-[0.75px] border-black rounded-[9px] py-1.5 px-3.5 text-[0.96rem] tracking-cad capitalize font-medium flex items-center gap-1.5 cursor-pointer shadow-sm"
                         title="Download Concept PNG"
                       >
                         <Download className="w-3.5 h-3.5" />
@@ -1218,7 +1218,7 @@ Concept Image Link: ${imageLink}`;
                       <button
                         type="button"
                         onClick={() => setFullscreenConcept(activeConcept)}
-                        className="bg-black hover:bg-[#EF6922] text-white hover:text-black border-[0.75px] border-black rounded-[9px] py-1.5 px-3.5 text-[0.80rem] tracking-cad capitalize font-medium flex items-center gap-1.5 cursor-pointer shadow-sm"
+                        className="bg-black hover:bg-[#EF6922] text-white hover:text-black border-[0.75px] border-black rounded-[9px] py-1.5 px-3.5 text-[0.96rem] tracking-cad capitalize font-medium flex items-center gap-1.5 cursor-pointer shadow-sm"
                         title="Zoom Fullscreen"
                       >
                         <Maximize2 className="w-3.5 h-3.5" />
@@ -1231,7 +1231,7 @@ Concept Image Link: ${imageLink}`;
                     <div className="w-11 h-11 mx-auto rounded-[9px] border-[0.75px] border-black bg-white flex items-center justify-center">
                       <ImageIcon className="w-5 h-5 text-black" />
                     </div>
-                    <p className="text-[0.88rem] tracking-cad capitalize font-medium text-black">
+                    <p className="text-[1.04rem] tracking-cad capitalize font-medium text-black">
                       Your Generated 3D Realistic Rendering Or 2D Elevation Sketch Will Appear Here
                     </p>
                     <p className="text-[0.84rem] font-light text-black max-w-md mx-auto">
@@ -1246,7 +1246,7 @@ Concept Image Link: ${imageLink}`;
               {activeConcept && (
                 <div className="border-t border-black p-4 sm:p-5 bg-white space-y-3.5 text-left">
                   <div className="border-b border-black/15 pb-3 space-y-1">
-                    <div className="flex flex-wrap items-center justify-between gap-2 text-[0.80rem] tracking-cad capitalize font-medium text-black">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[0.96rem] tracking-cad capitalize font-medium text-black">
                       <span>✓ LOGGED &amp; DISPATCHED TO JOSH ({OWNER_EMAIL})</span>
                       {activeConcept.publicPath && (
                         <a
@@ -1263,7 +1263,7 @@ Concept Image Link: ${imageLink}`;
                       {activeConcept.summarySpec}
                     </p>
                     {activeConcept.modelEngine && (
-                      <p className="text-[0.77rem] tracking-cad capitalize text-black/65 font-medium pt-0.5">
+                      <p className="text-[0.92rem] tracking-cad capitalize text-black/65 font-medium pt-0.5">
                         ENGINE: {activeConcept.modelEngine}
                       </p>
                     )}
@@ -1273,7 +1273,7 @@ Concept Image Link: ${imageLink}`;
                   {hasSettingsChanged && (
                     <div className="bg-[#FDCB33]/35 border border-black rounded-[9px] px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div className="space-y-0.5">
-                        <span className="block text-[0.80rem] tracking-cad capitalize font-medium text-black">
+                        <span className="block text-[0.96rem] tracking-cad capitalize font-medium text-black">
                           Settings Updated — Ready To Apply To This Design
                         </span>
                         <span className="block text-[0.80rem] font-light text-black">
@@ -1284,7 +1284,7 @@ Concept Image Link: ${imageLink}`;
                         type="button"
                         disabled={isGenerating}
                         onClick={() => runGeneration('refine')}
-                        className="shrink-0 bg-[#FDCB33] hover:bg-black text-black hover:text-white border border-black rounded-[9px] px-4 py-2 text-[0.84rem] tracking-cad capitalize font-medium transition-colors cursor-pointer whitespace-nowrap"
+                        className="shrink-0 bg-[#FDCB33] hover:bg-black text-black hover:text-white border border-black rounded-[9px] px-4 py-2 text-[1.00rem] tracking-cad capitalize font-medium transition-colors cursor-pointer whitespace-nowrap"
                       >
                         Apply To This Image →
                       </button>
@@ -1296,7 +1296,7 @@ Concept Image Link: ${imageLink}`;
                     <button
                       type="button"
                       onClick={() => handleDirectSendToJosh(activeConcept, 'sms')}
-                      className="bg-[#FDCB33] hover:bg-black text-black hover:text-white text-[0.80rem] tracking-cad capitalize py-2.5 px-3 rounded-[9px] border-[0.75px] border-black font-medium transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                      className="bg-[#FDCB33] hover:bg-black text-black hover:text-white text-[0.96rem] tracking-cad capitalize py-2.5 px-3 rounded-[9px] border-[0.75px] border-black font-medium transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                     >
                       <MessageSquare className="w-3.5 h-3.5 shrink-0" />
                       <span>TEXT IMAGE LINK TO JOSH ({OWNER_PHONE_DISPLAY})</span>
@@ -1304,7 +1304,7 @@ Concept Image Link: ${imageLink}`;
                     <button
                       type="button"
                       onClick={() => handleDirectSendToJosh(activeConcept, 'email')}
-                      className="bg-black hover:bg-[#EF6922] text-white hover:text-black text-[0.80rem] tracking-cad capitalize py-2.5 px-3 rounded-[9px] border-[0.75px] border-black font-medium transition-colors cursor-pointer flex items-center justify-center gap-1.5"
+                      className="bg-black hover:bg-[#EF6922] text-white hover:text-black text-[0.96rem] tracking-cad capitalize py-2.5 px-3 rounded-[9px] border-[0.75px] border-black font-medium transition-colors cursor-pointer flex items-center justify-center gap-1.5"
                     >
                       <Mail className="w-3.5 h-3.5 shrink-0" />
                       <span>Email Image Link To Josh</span>
@@ -1330,7 +1330,7 @@ Concept Image Link: ${imageLink}`;
                       type="button"
                       disabled={isGenerating || (!refinementText.trim() && !hasSettingsChanged)}
                       onClick={() => runGeneration('refine')}
-                      className="shrink-0 bg-[#27AAE0] text-black disabled:opacity-50 hover:bg-black hover:text-white text-[0.84rem] tracking-cad capitalize px-5 py-2.5 rounded-[9px] border-[0.75px] border-black font-medium transition-colors cursor-pointer whitespace-nowrap"
+                      className="shrink-0 bg-[#27AAE0] text-black disabled:opacity-50 hover:bg-black hover:text-white text-[1.00rem] tracking-cad capitalize px-5 py-2.5 rounded-[9px] border-[0.75px] border-black font-medium transition-colors cursor-pointer whitespace-nowrap"
                     >
                       {hasSettingsChanged && !refinementText.trim()
                         ? 'Apply Updated Settings'
@@ -1349,7 +1349,7 @@ Concept Image Link: ${imageLink}`;
                           activeConcept.visualStyle === 'cad-2d' ? 'render-3d' : 'cad-2d'
                         )
                       }
-                      className="bg-white hover:bg-[#CBCBCB] text-black text-[0.80rem] tracking-cad capitalize py-2 px-3.5 rounded-[9px] border-[0.75px] border-black font-medium transition-colors cursor-pointer"
+                      className="bg-white hover:bg-[#CBCBCB] text-black text-[0.96rem] tracking-cad capitalize py-2 px-3.5 rounded-[9px] border-[0.75px] border-black font-medium transition-colors cursor-pointer"
                     >
                       {activeConcept.visualStyle === 'cad-2d'
                         ? 'CONVERT THIS TO 3D REALISTIC RENDERING →'
@@ -1361,7 +1361,7 @@ Concept Image Link: ${imageLink}`;
                         <button
                           type="button"
                           onClick={() => onSendToInquiry(activeConcept)}
-                          className="bg-[#EF6922] hover:bg-black text-black hover:text-white text-[0.84rem] tracking-cad capitalize py-2.5 px-4 rounded-[9px] border-[0.75px] border-black font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                          className="bg-[#EF6922] hover:bg-black text-black hover:text-white text-[1.00rem] tracking-cad capitalize py-2.5 px-4 rounded-[9px] border-[0.75px] border-black font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5"
                         >
                           <span>Open In Page 05 Commission Inquiry</span>
                           <ArrowRight className="w-3.5 h-3.5" />
@@ -1376,7 +1376,7 @@ Concept Image Link: ${imageLink}`;
                           setSyncedNotice(true);
                           setTimeout(() => setSyncedNotice(false), 2500);
                         }}
-                        className="bg-[#FDCB33] hover:bg-black text-black hover:text-white text-[0.84rem] tracking-cad capitalize py-2 px-3.5 rounded-[9px] border-[0.75px] border-black font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5"
+                        className="bg-[#FDCB33] hover:bg-black text-black hover:text-white text-[1.00rem] tracking-cad capitalize py-2 px-3.5 rounded-[9px] border-[0.75px] border-black font-medium transition-colors cursor-pointer inline-flex items-center gap-1.5"
                       >
                         <Check className="w-3.5 h-3.5" />
                         <span>
@@ -1391,7 +1391,7 @@ Concept Image Link: ${imageLink}`;
                   {/* Concept History Strip if multiple variations generated */}
                   {state.history.length > 1 && (
                     <div className="pt-2 border-t border-black/20 flex items-center gap-2.5 overflow-x-auto">
-                      <span className="text-[0.78rem] tracking-cad capitalize font-medium text-black shrink-0">
+                      <span className="text-[0.94rem] tracking-cad capitalize font-medium text-black shrink-0">
                         VARIATIONS ({state.history.length}):
                       </span>
                       {state.history.map((item) => {
@@ -1437,13 +1437,13 @@ Concept Image Link: ${imageLink}`;
             onClick={(e) => e.stopPropagation()}
           >
             <div className="bg-black text-white border-b-[1.5px] border-black px-5 py-3 flex items-center justify-between gap-2 shrink-0">
-              <span className="text-[0.88rem] tracking-cad capitalize font-medium">
+              <span className="text-[1.04rem] tracking-cad capitalize font-medium">
                 Studio Concept Log — All Generated Customer Visualizations
               </span>
               <button
                 type="button"
                 onClick={() => setShowArchiveModal(false)}
-                className="bg-white text-black border-[0.75px] border-black rounded-[6px] px-3 py-1 text-[0.80rem] tracking-cad capitalize font-medium cursor-pointer"
+                className="bg-white text-black border-[0.75px] border-black rounded-[6px] px-3 py-1 text-[0.96rem] tracking-cad capitalize font-medium cursor-pointer"
               >
                 CLOSE [X]
               </button>
@@ -1457,7 +1457,7 @@ Concept Image Link: ${imageLink}`;
 
               <div className="flex-1 overflow-y-auto space-y-3 pr-1">
               {loadingArchive ? (
-                <div className="p-8 text-center text-[0.90rem] tracking-cad capitalize font-medium">
+                <div className="p-8 text-center text-[1.06rem] tracking-cad capitalize font-medium">
                   Loading Saved Customer Concepts...
                 </div>
               ) : archiveList.length === 0 ? (
@@ -1483,7 +1483,7 @@ Concept Image Link: ${imageLink}`;
                       />
                     </a>
                     <div className="sm:col-span-8 space-y-1.5">
-                      <div className="flex flex-wrap items-center justify-between gap-2 text-[0.80rem] tracking-cad capitalize font-medium text-black">
+                      <div className="flex flex-wrap items-center justify-between gap-2 text-[0.96rem] tracking-cad capitalize font-medium text-black">
                         <span>
                           {entry.woodSpecies} · {entry.designStyle}
                           {entry.addedDetails ? ` · ${entry.addedDetails}` : ''}
@@ -1497,7 +1497,7 @@ Concept Image Link: ${imageLink}`;
                         <a
                           href={`/api/download-concept/${encodeURIComponent(entry.filename)}`}
                           download={`casegoods-${entry.filename}`}
-                          className="bg-[#FDCB33] text-black border-[0.75px] border-black rounded-[6px] px-3 py-1 text-[0.78rem] tracking-cad capitalize font-medium"
+                          className="bg-[#FDCB33] text-black border-[0.75px] border-black rounded-[6px] px-3 py-1 text-[0.94rem] tracking-cad capitalize font-medium"
                         >
                           Download Image
                         </a>
@@ -1505,7 +1505,7 @@ Concept Image Link: ${imageLink}`;
                           href={entry.publicPath}
                           target="_blank"
                           rel="noreferrer"
-                          className="bg-white text-black border-[0.75px] border-black rounded-[6px] px-3 py-1 text-[0.78rem] tracking-cad capitalize font-medium"
+                          className="bg-white text-black border-[0.75px] border-black rounded-[6px] px-3 py-1 text-[0.94rem] tracking-cad capitalize font-medium"
                         >
                           Open Full Image ↗
                         </a>
@@ -1537,7 +1537,7 @@ Concept Image Link: ${imageLink}`;
             <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] items-center gap-3 select-none">
               {/* Left Box: Project Name or Number */}
               <div className="bg-[#EF6922] text-black border border-black rounded-[9px] px-4 py-2.5 flex items-center justify-start text-left overflow-hidden">
-                <span className="text-[0.86rem] tracking-cad capitalize font-medium truncate">
+                <span className="text-[1.02rem] tracking-cad capitalize font-medium truncate">
                   {fullscreenConcept.id.toUpperCase()} — {fullscreenConcept.woodSpecies}
                 </span>
               </div>
@@ -1561,7 +1561,7 @@ Concept Image Link: ${imageLink}`;
                       : 'bg-[#27AAE0] text-black'
                   } border border-black rounded-[9px] px-4 py-2.5 flex items-center justify-center text-center overflow-hidden`}
                 >
-                  <span className="text-[0.85rem] tracking-cad capitalize font-medium truncate">
+                  <span className="text-[1.02rem] tracking-cad capitalize font-medium truncate">
                     {fullscreenConcept.visualStyle === 'cad-2d'
                       ? '2D CAD ELEVATION SKETCH'
                       : '3D HARDWOOD RENDERING'}
@@ -1570,14 +1570,14 @@ Concept Image Link: ${imageLink}`;
                 <button
                   type="button"
                   onClick={() => handleDownloadConcept(fullscreenConcept)}
-                  className="bg-[#FDCB33] hover:bg-black text-black hover:text-white border-[0.75px] border-black py-2.5 px-3 rounded-[9px] text-[0.80rem] tracking-cad capitalize font-medium cursor-pointer shrink-0"
+                  className="bg-[#FDCB33] hover:bg-black text-black hover:text-white border-[0.75px] border-black py-2.5 px-3 rounded-[9px] text-[0.96rem] tracking-cad capitalize font-medium cursor-pointer shrink-0"
                 >
                   Save PNG
                 </button>
                 <button
                   type="button"
                   onClick={() => setFullscreenConcept(null)}
-                  className="bg-white hover:bg-black text-black hover:text-white border-[0.75px] border-black py-2.5 px-3 rounded-[9px] text-[0.80rem] tracking-cad capitalize font-medium cursor-pointer shrink-0"
+                  className="bg-white hover:bg-black text-black hover:text-white border-[0.75px] border-black py-2.5 px-3 rounded-[9px] text-[0.96rem] tracking-cad capitalize font-medium cursor-pointer shrink-0"
                 >
                   Close
                 </button>

@@ -51,7 +51,7 @@ export const Footer: React.FC<FooterProps> = ({
       <div>
         <a
           href="/card"
-          className="inline-block px-3.5 py-1.5 rounded-[9px] bg-white/92 backdrop-blur-[4px] border border-black/40 hover:border-black hover:bg-[#FDCB33] text-black text-[0.76rem] tracking-cad capitalize font-light transition-colors"
+          className="inline-block px-4 py-1.5 rounded-[9px] bg-white/92 backdrop-blur-[4px] border border-black/40 hover:border-black hover:bg-[#FDCB33] text-black text-[0.90rem] tracking-cad capitalize font-light transition-colors"
         >
           Mobile Business Card &amp; QR →
         </a>
