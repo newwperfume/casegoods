@@ -2,8 +2,8 @@
 
 @font-face {
   font-family: 'Casegoods Sans';
-  src: url('/fonts/CasegoodsSans-Regular.woff2') format('woff2'),
-       url('/fonts/CasegoodsSans-Regular.otf') format('opentype');
+  src: url('/fonts/CasegoodsSans-Medium.woff2') format('woff2'),
+       url('/fonts/CasegoodsSans-Medium.otf') format('opentype');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
