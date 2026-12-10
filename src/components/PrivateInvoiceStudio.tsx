@@ -196,7 +196,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
     (async () => {
       try {
         const [mainRes, iconsRes, fontRes] = await Promise.all([
-          fetch('/assets/aistudio/CASEGOODS_LOGO_FINAL6.png'),
+          fetch('/assets/casegoods_logo_2340.png'),
           fetch('/assets/aistudio/LOGO_4_IMAGES.png'),
           fetch('/fonts/CasegoodsSans-Regular.otf'),
         ]);

@@ -194,7 +194,7 @@ export const MobileBusinessCard: React.FC = () => {
                   {/* Top Row: 4 Signature Studio Icons */}
                   <div className="w-full pt-0.5">
                     <img
-                      src="/assets/brand_icons_bc.png"
+                      src="/assets/brand_icons_bc.png?v=2"
                       alt="casegoods studio icons — furniture, cabinetry, solid timber, and studio craft"
                       className="w-[84%] mx-auto h-auto block select-none"
                     />
