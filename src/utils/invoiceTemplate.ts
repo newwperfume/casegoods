@@ -206,7 +206,7 @@ export async function generateInkscapeInvoiceSvg(
   const logoIconsB64 = uint8ToBase64(assets.logoIconsBytes);
   const { subtotal, tax, total, deposit, balanceDue } = calculateInvoiceTotals(data);
 
-  const fontStack = "'Casegoods Studio Sans', 'Montserrat', 'Helvetica Neue', Arial, sans-serif";
+  const fontStack = "'Casegoods Sans', 'Montserrat', 'Helvetica Neue', Arial, sans-serif";
   const maxRows = 8;
   const rowsToRender = data.items.slice(0, maxRows);
 

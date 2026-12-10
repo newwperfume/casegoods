@@ -6,36 +6,29 @@
   <title>casegoods · Brand &amp; Web Standards · REV 05</title>
   <style>
     @font-face {
-      font-family: "Casegoods Studio Sans";
-      src: url("/fonts/CasegoodsStudioSans-Light.woff2?v=1.000") format("woff2");
-      font-weight: 300;
+      font-family: "Casegoods Sans";
+      src: url("/fonts/CasegoodsSans-Regular.woff2?v=1.000") format("woff2");
+      font-weight: 100 900;
       font-style: normal;
       font-display: block;
     }
     @font-face {
-      font-family: "Casegoods Studio Sans";
-      src: url("/fonts/CasegoodsStudioSans-Regular.woff2?v=1.000") format("woff2");
+      font-family: "Casegoods CAD Mono";
+      src: url("/fonts/CasegoodsCADMono-Regular.woff2?v=1.000") format("woff2");
       font-weight: 400;
       font-style: normal;
       font-display: block;
     }
     @font-face {
-      font-family: "Casegoods Studio Sans";
-      src: url("/fonts/CasegoodsStudioSans-SemiBold.woff2?v=1.000") format("woff2");
-      font-weight: 600;
+      font-family: "Casegoods CAD Mono";
+      src: url("/fonts/CasegoodsCADMono-Medium.woff2?v=1.000") format("woff2");
+      font-weight: 500;
       font-style: normal;
       font-display: block;
     }
     @font-face {
-      font-family: "Casegoods Studio Mono";
-      src: url("/fonts/CasegoodsStudioMono-Regular.woff2?v=1.000") format("woff2");
-      font-weight: 400;
-      font-style: normal;
-      font-display: block;
-    }
-    @font-face {
-      font-family: "Casegoods Studio Mono";
-      src: url("/fonts/CasegoodsStudioMono-Bold.woff2?v=1.000") format("woff2");
+      font-family: "Casegoods CAD Mono";
+      src: url("/fonts/CasegoodsCADMono-Bold.woff2?v=1.000") format("woff2");
       font-weight: 700;
       font-style: normal;
       font-display: block;
@@ -50,8 +43,8 @@
       --cg-white: #FFFFFF;
       --cg-paper: #F7F5F0;
       --cg-dark: #0D1117;
-      --sans: "Casegoods Studio Sans", sans-serif;
-      --mono: "Casegoods Studio Mono", monospace;
+      --sans: "Casegoods Sans", sans-serif;
+      --mono: "Casegoods CAD Mono", monospace;
     }
 
     * { box-sizing: border-box; }
@@ -741,7 +734,7 @@
 <body>
 
   <div class="toolbar">
-    <span>CASEGOODS BRAND &amp; WEB STANDARDS · REV 05 LIVE PREVIEW (CASEGOODS STUDIO SANS + CASEGOODS STUDIO MONO)</span>
+    <span>CASEGOODS BRAND &amp; WEB STANDARDS · REV 05 LIVE PREVIEW (CASEGOODS SANS + CASEGOODS CAD MONO)</span>
     <button onclick="window.print()">PRINT / SAVE PDF (REV 05)</button>
   </div>
 
@@ -950,27 +943,27 @@
       <div class="sec">
         <div class="sec-head bg-yellow">
           <span>03 / Typography, Fluid Hero &amp; CAD Tracking Classes</span>
-          <span class="sec-head-r">CASEGOODS STUDIO SANS · CASEGOODS STUDIO MONO</span>
+          <span class="sec-head-r">CASEGOODS SANS · CASEGOODS CAD MONO</span>
         </div>
         <div class="sec-body">
           <div class="type-two">
             <div>
               <div class="type-hero">Aa Bb <span style="color:var(--cg-orange);">casegoods</span></div>
               <div style="font-family:var(--mono);font-size:7.6px;color:#555;margin-bottom:4px;">
-                PRIMARY TYPEFACE — CASEGOODS STUDIO SANS (.OTF / .WOFF2 · WEIGHTS 300 / 400 / 600)
+                PRIMARY TYPEFACE — CASEGOODS SANS REGULAR (.OTF / .WOFF2 · 272 GLYPHS)
               </div>
               <div class="type-charset">
                 ABCDEFGHIJKLMNOPQRSTUVWXYZ / abcdefghijklmnopqrstuvwxyz / 0123456789
               </div>
               <div class="spec-row">
                 <span class="spec-pill bg-black" style="color:#fff;">PRIMARY</span>
-                <span style="font-weight:600;">Casegoods Studio Sans</span>
-                <span style="color:#555;">Hero (300), body (400), headers (600)</span>
+                <span style="font-weight:400;">Casegoods Sans</span>
+                <span style="color:#555;">Regular (400) across hero, headers &amp; body</span>
               </div>
               <div class="spec-row">
                 <span class="spec-pill">CAD MONO</span>
-                <span style="font-family:var(--mono);font-weight:700;font-size:8.2px;">Casegoods Studio Mono</span>
-                <span style="color:#555;">400/700 · Mortise, DWG, ⅛–⅞ fractions</span>
+                <span style="font-family:var(--mono);font-weight:700;font-size:8.2px;">Casegoods CAD Mono</span>
+                <span style="color:#555;">400/500/700 · Mortise, DWG &amp; dimensions</span>
               </div>
               <div class="spec-row">
                 <span class="spec-pill">FALLBACK</span>
@@ -979,14 +972,14 @@
               </div>
               <div class="spec-row">
                 <span class="spec-pill">HERO H1</span>
-                <span>Fluid 3.45cqw (300)</span>
+                <span>Fluid 3.45cqw (400)</span>
                 <span style="color:#555;">Single-Line Title Case, 0.02em tracking</span>
               </div>
             </div>
 
             <div>
               <div style="font-family:var(--mono);font-size:7.8px;color:#555;letter-spacing:0.08em;margin-bottom:6px;">
-                LIVE CAD LETTER-SPACING CLASSES &amp; STUDIO MONO SPECIMEN
+                LIVE CAD LETTER-SPACING CLASSES &amp; CAD MONO SPECIMEN
               </div>
               <div class="track-pill">
                 <span style="font-weight:600;letter-spacing:0.03em;">Handcrafted In Omaha</span>
@@ -1002,8 +995,8 @@
               </div>
               <div class="voice-list">
                 <div><span class="dot-sq" style="background:var(--cg-orange);"></span><strong>Logo Lockup Only · all lowercase:</strong> Brand wordmark (<em>casegoods</em>, <em>maker of things</em>) strictly lowercase inside the logo only.</div>
-                <div><span class="dot-sq" style="background:var(--cg-black);"></span><strong>Studio Sans · Title Case (Every Word Capitalized):</strong> Hero statement, Studio Index, card &amp; section headers, CAD titles, buttons &amp; UI labels.</div>
-                <div><span class="dot-sq" style="background:var(--cg-blue);"></span><strong>Studio Mono · ALL UPPERCASE:</strong> DWG codes, hex values, sheet numbers, pills &amp; dimensions (<em>⅛–⅞</em>) — literal case for filenames, CSS &amp; emails.</div>
+                <div><span class="dot-sq" style="background:var(--cg-black);"></span><strong>Casegoods Sans · Title Case (Every Word Capitalized):</strong> Hero statement, Studio Index, card &amp; section headers, CAD titles, buttons &amp; UI labels.</div>
+                <div><span class="dot-sq" style="background:var(--cg-blue);"></span><strong>Casegoods CAD Mono · ALL UPPERCASE:</strong> DWG codes, hex values, sheet numbers, pills &amp; dimensions — literal case for filenames, CSS &amp; emails.</div>
               </div>
             </div>
           </div>
@@ -1209,8 +1202,8 @@
               <div class="kv-row"><span class="kv-k">Profile Cutline</span><span class="kv-v">1.25–1.5PX SOLID #000 (SILHOUETTE)</span></div>
               <div class="kv-row"><span class="kv-k">Interior Joinery</span><span class="kv-v">0.85–1.0PX SOLID #000 (RAILS, SLATS)</span></div>
               <div class="kv-row"><span class="kv-k">Hidden Tenons</span><span class="kv-v">0.75PX DASHED #555 (MORTISE/DOWELS)</span></div>
-              <div class="kv-row"><span class="kv-k">CAD Typography</span><span class="kv-v">TITLES: STUDIO SANS (TC) · DIMS: MONO (UC)</span></div>
-              <div class="kv-row"><span class="kv-k">Dimension Leaders</span><span class="kv-v">0.5PX #444 · ARROWS + STUDIO MONO</span></div>
+              <div class="kv-row"><span class="kv-k">CAD Typography</span><span class="kv-v">TITLES: CASEGOODS SANS (TC) · DIMS: CAD MONO (UC)</span></div>
+              <div class="kv-row"><span class="kv-k">Dimension Leaders</span><span class="kv-v">0.5PX #444 · ARROWS + CASEGOODS CAD MONO</span></div>
               <div class="kv-row"><span class="kv-k">Dual Units</span><span class="kv-v">0.00" 2D CAD · ± 1/32" / R ¼" SHOP</span></div>
               <div class="kv-row"><span class="kv-k">Shop Note Pill</span><span class="kv-v">#FDCB33 FILL · 1PX #000 · SPEC KEY</span></div>
             </div>
@@ -1257,8 +1250,8 @@
               <div class="asset-row"><strong style="font-family:var(--mono);">casegoods_logo_1560.png</strong><span style="font-family:var(--mono);color:var(--cg-orange);">1560×368</span><span>Unified primary lockup — Cover, Studio Header &amp; A-series CAD</span></div>
               <div class="asset-row"><strong style="font-family:var(--mono);">logo_mark.png</strong><span style="font-family:var(--mono);color:var(--cg-orange);">512×512</span><span>Concentric CG monogram — favicon, /card &amp; branding stamp</span></div>
               <div class="asset-row"><strong style="font-family:var(--mono);">brand_icons_bc.png</strong><span style="font-family:var(--mono);color:var(--cg-orange);">777×140</span><span>4-icon studio strip (chair, cabinetry, timber end-grain, orange bolt)</span></div>
-              <div class="asset-row"><strong style="font-family:var(--mono);">CasegoodsStudioSans</strong><span style="font-family:var(--mono);color:var(--cg-orange);">300/400/600</span><span>Bespoke primary studio sans (.otf / .woff2 · 89 glyphs · GPOS kern)</span></div>
-              <div class="asset-row"><strong style="font-family:var(--mono);">CasegoodsStudioMono</strong><span style="font-family:var(--mono);color:var(--cg-orange);">400 / 700</span><span>Bespoke architectural CAD mono (.otf / .woff2 · 121 glyphs · ⅛–⅞)</span></div>
+              <div class="asset-row"><strong style="font-family:var(--mono);">CasegoodsSans-Regular</strong><span style="font-family:var(--mono);color:var(--cg-orange);">400 REG</span><span>Bespoke primary brand sans (.otf / .woff2 · 272 glyphs · Regular)</span></div>
+              <div class="asset-row"><strong style="font-family:var(--mono);">CasegoodsCADMono</strong><span style="font-family:var(--mono);color:var(--cg-orange);">400/500/700</span><span>Bespoke architectural CAD mono (.otf / .woff2 · 261 glyphs)</span></div>
             </div>
             <div class="contact-card">
               <div style="font-family:var(--sans);font-weight:600;font-size:10.5px;letter-spacing:0.03em;margin-bottom:4px;">Josh Heinke / Maker Of Things</div>

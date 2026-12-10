@@ -1,53 +1,44 @@
 @import "tailwindcss";
 
 @font-face {
-  font-family: 'Casegoods Studio Sans';
-  src: url('/fonts/CasegoodsStudioSans-Light.woff2') format('woff2'),
-       url('/fonts/CasegoodsStudioSans-Light.otf') format('opentype');
-  font-weight: 100 300;
+  font-family: 'Casegoods Sans';
+  src: url('/fonts/CasegoodsSans-Regular.woff2') format('woff2'),
+       url('/fonts/CasegoodsSans-Regular.otf') format('opentype');
+  font-weight: 100 900;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Casegoods Studio Sans';
-  src: url('/fonts/CasegoodsStudioSans-Regular.woff2') format('woff2'),
-       url('/fonts/CasegoodsStudioSans-Regular.otf') format('opentype');
-  font-weight: 400;
+  font-family: 'Casegoods CAD Mono';
+  src: url('/fonts/CasegoodsCADMono-Regular.woff2') format('woff2'),
+       url('/fonts/CasegoodsCADMono-Regular.otf') format('opentype');
+  font-weight: 100 400;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Casegoods Studio Sans';
-  src: url('/fonts/CasegoodsStudioSans-SemiBold.woff2') format('woff2'),
-       url('/fonts/CasegoodsStudioSans-SemiBold.otf') format('opentype');
-  font-weight: 500 900;
+  font-family: 'Casegoods CAD Mono';
+  src: url('/fonts/CasegoodsCADMono-Medium.woff2') format('woff2'),
+       url('/fonts/CasegoodsCADMono-Medium.otf') format('opentype');
+  font-weight: 500;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: 'Casegoods Studio Mono';
-  src: url('/fonts/CasegoodsStudioMono-Regular.woff2') format('woff2'),
-       url('/fonts/CasegoodsStudioMono-Regular.otf') format('opentype');
-  font-weight: 100 500;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Casegoods Studio Mono';
-  src: url('/fonts/CasegoodsStudioMono-Bold.woff2') format('woff2'),
-       url('/fonts/CasegoodsStudioMono-Bold.otf') format('opentype');
+  font-family: 'Casegoods CAD Mono';
+  src: url('/fonts/CasegoodsCADMono-Bold.woff2') format('woff2'),
+       url('/fonts/CasegoodsCADMono-Bold.otf') format('opentype');
   font-weight: 600 900;
   font-style: normal;
   font-display: swap;
 }
 
 @theme {
-  --font-sans: 'Casegoods Studio Sans', 'Montserrat', 'Questrial', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'Casegoods Studio Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: 'Casegoods Sans', 'Montserrat', 'Questrial', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Casegoods CAD Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @layer base {
@@ -59,8 +50,8 @@
     --blue-fabrication: #27AAE0;
     --yellow-flex: #FDCB33;
     --radius-cad: 9px;
-    --font-studio-sans: 'Casegoods Studio Sans', 'Montserrat', 'Questrial', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-studio-mono: 'Casegoods Studio Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-studio-sans: 'Casegoods Sans', 'Montserrat', 'Questrial', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-studio-mono: 'Casegoods CAD Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
     --font-nexa: var(--font-studio-sans);
   }
 
