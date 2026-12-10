@@ -380,7 +380,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
 
             <div className="space-y-1.5">
               <h1 className="text-[1.05rem] font-medium tracking-cad capitalize">
-                OWNER-ONLY INVOICE &amp; QR STUDIO
+                Owner-Only Invoice &amp; QR Studio
               </h1>
               <p className="text-[0.84rem] font-light text-black/80 leading-relaxed">
                 This workspace is separated from the public website and restricted exclusively to{' '}
@@ -433,7 +433,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
                   onClick={() => signOutUser()}
                   className="w-full bg-[#FDCB33] hover:bg-black text-black hover:text-white border border-black rounded-[9px] py-3 px-4 text-[0.74rem] tracking-cad capitalize font-medium transition-colors cursor-pointer"
                 >
-                  SIGN OUT &amp; SWITCH ACCOUNT
+                  Sign Out &amp; Switch Account
                 </button>
               )}
 
@@ -856,7 +856,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
                       : 'bg-white text-black hover:bg-[#CBCBCB]'
                   }`}
                 >
-                  CARD &amp; QR
+                  Card &amp; QR
                 </button>
               </div>
             </div>
@@ -895,7 +895,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
                       : 'bg-white text-black hover:bg-[#CBCBCB]'
                   }`}
                 >
-                  CARD &amp; QR
+                  Card &amp; QR
                 </button>
               </div>
 
@@ -936,7 +936,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
             {/* Incorporated Section Title Block Bar */}
             <div className="w-full bg-[#27AAE0] text-black border-b-[1.5px] border-black px-5 py-3 flex flex-wrap items-center justify-between gap-2 select-none">
               <span className="text-[0.80rem] sm:text-[0.86rem] tracking-cad capitalize font-medium">
-                STUDIO TOOLS / INVOICE GENERATOR — US LETTER 8.5&quot; × 11&quot;
+                Studio Tools / Invoice Generator — US Letter 8.5&quot; × 11&quot;
               </span>
               <span className="text-[0.72rem] tracking-cad capitalize font-medium">
                 INVOICE {data.invoiceNumber} · NEXA LIGHT
@@ -997,8 +997,8 @@ export const PrivateInvoiceStudio: React.FC = () => {
               {/* 01 / Recipient, Invoice & Project Overview — Unified Framed Card */}
               <div className="border border-black rounded-[9px] overflow-hidden bg-white">
                 <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[0.70rem] tracking-cad capitalize font-medium select-none">
-                  <span>01 / RECIPIENT, INVOICE &amp; PROJECT OVERVIEW</span>
-                  <span>HEADER &amp; SCOPE</span>
+                  <span>01 / Recipient, Invoice &amp; Project Overview</span>
+                  <span>Header &amp; Scope</span>
                 </div>
 
                 <div className="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-12 gap-3.5">
@@ -1147,7 +1147,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
                           className="w-24 h-24 mx-auto block"
                         />
                         <div className="text-[0.55rem] tracking-cad capitalize text-black/75 leading-tight">
-                          EMBEDDED IN PDF &amp; SVG
+                          Embedded In PDF &amp; SVG
                         </div>
                       </div>
                     )}
@@ -1233,7 +1233,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
               <div className="border border-black rounded-[9px] overflow-hidden bg-white">
                 <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[0.70rem] tracking-cad capitalize font-medium select-none">
                   <span>03 / Budget Distribution (Auto-Calculates Pie Chart)</span>
-                  <span className="tabular-nums">TOTAL: {formatCurrency(summary.totalAmount)}</span>
+                  <span className="tabular-nums">Total: {formatCurrency(summary.totalAmount)}</span>
                 </div>
 
                 <div className="p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-3.5">
@@ -1282,7 +1282,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
               {/* 04 / Deposit & Final Payment — Unified Framed Card */}
               <div className="border border-black rounded-[9px] overflow-hidden bg-white">
                 <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[0.70rem] tracking-cad capitalize font-medium select-none">
-                  <span>04 / DEPOSIT &amp; FINAL PAYMENT</span>
+                  <span>04 / Deposit &amp; Final Payment</span>
                   <span className="tabular-nums">
                     FINAL PAYMENT: {formatCurrency(summary.finalPayment)}
                   </span>
@@ -1348,7 +1348,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
               <section className="pt-1">
                 <div className="max-w-[760px] mx-auto bg-white border border-black rounded-[9px] overflow-hidden">
                   <div className="bg-[#CBCBCB] text-black border-b border-black px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[0.70rem] tracking-cad capitalize font-medium select-none">
-                    <span>LIVE US LETTER INVOICE PREVIEW · 8.5&quot; × 11&quot;</span>
+                    <span>Live US Letter Invoice Preview · 8.5&quot; × 11&quot;</span>
                     <span>{data.invoiceNumber}</span>
                   </div>
                   <div className="bg-white">
@@ -1433,7 +1433,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
 
           <div className="border border-black rounded-[9px] p-4 sm:p-5 space-y-3.5 bg-white">
             <span className="block text-[0.72rem] tracking-cad capitalize font-medium">
-              02 / CONTACT &amp; DOMAIN DETAILS
+              02 / Contact &amp; Domain Details
             </span>
 
             <div className="grid grid-cols-1 sm:grid-cols-12 gap-3.5">
@@ -1511,7 +1511,7 @@ export const PrivateInvoiceStudio: React.FC = () => {
 
           <div className="border border-black rounded-[9px] p-4 sm:p-5 space-y-3 bg-white">
             <span className="block text-[0.72rem] tracking-cad capitalize font-medium">
-              03 / EXPORT CG QR MARK &amp; PRINTABLE BUSINESS CARD
+              03 / Export CG QR Mark &amp; Printable Business Card
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
               <button

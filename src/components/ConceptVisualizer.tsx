@@ -1015,7 +1015,7 @@ Concept Image Link: ${imageLink}`;
             {/* Row 3B: Full-Width Grouped Multi-Select 04 / SIGNATURE MILLWORK & JOINERY */}
             <div className="border border-black rounded-[9px] bg-white overflow-hidden">
               <div className="flex flex-wrap items-center justify-between gap-2 bg-[#EF6922] text-black border-b border-black py-2 px-3.5 text-[0.70rem] tracking-cad capitalize font-medium select-none">
-                <span>04 / SIGNATURE MILLWORK &amp; JOINERY — PICK UP TO {MAX_SELECTED_DETAILS}</span>
+                <span>04 / Signature Millwork &amp; Joinery — Pick Up To {MAX_SELECTED_DETAILS}</span>
                 <span className="bg-white text-black border border-black rounded-[5px] px-2 py-0.5 text-[0.62rem]">
                   {selectedDetailsList.length} / {MAX_SELECTED_DETAILS} SELECTED
                 </span>

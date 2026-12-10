@@ -484,10 +484,10 @@ export const SconceConceptsModal: React.FC<SconceConceptsModalProps> = ({
       <div className="flex flex-wrap items-start justify-between gap-4 pb-5 border-b border-black">
         <div>
           <div className="text-[0.65rem] tracking-cad capitalize font-medium text-black/60">
-            CASEGOODS CAD PACK · 3/4&quot; BALTIC BIRCH · INTEGRAL-HOOK CHEEKS
+            casegoods CAD Pack · 3/4&quot; Baltic Birch · Integral-Hook Cheeks
           </div>
           <h2 className="text-xl sm:text-2xl font-light tracking-[0.04em] capitalize text-black mt-1">
-            WALL SCONCE .STL STUDIO — UPLOAD &amp; DOWNLOADS
+            Wall Sconce .STL Studio — Upload &amp; Downloads
           </h2>
           <p className="text-xs sm:text-sm text-black/75 mt-1 max-w-[700px]">
             Upload your own custom sconce .STL from Rhino or CAD for live 3D inspection and studio storage, or download any of the five integral-hook 3/4&quot; Baltic Birch sconce designs below.

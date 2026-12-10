@@ -247,7 +247,7 @@ export const CadModal: React.FC<CadModalProps> = ({
                   <div
                     className={`${activeTheme.barBg} ${activeTheme.barText} px-5 py-3 text-[0.76rem] tracking-cad capitalize font-light flex flex-wrap items-center justify-between gap-2`}
                   >
-                    <span>ARCHITECTURAL MATERIAL &amp; JOINERY SCHEDULE — {project.code}</span>
+                    <span>Architectural Material &amp; Joinery Schedule — {project.code}</span>
                     <span>{project.dimensions}</span>
                   </div>
                   <div className="divide-y divide-black/15 bg-white">

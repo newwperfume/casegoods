@@ -1196,13 +1196,13 @@ export const ProjectsManagerPanel: React.FC = () => {
           {/* SECTION 02: PROJECT IDENTITY & PILLAR */}
           <div className="border border-black rounded-[9px] p-4 sm:p-6 bg-white space-y-4">
             <span className="block text-[0.74rem] tracking-cad capitalize font-medium">
-              02 / PROJECT IDENTITY &amp; COLOR PILLAR
+              02 / Project Identity &amp; Color Pillar
             </span>
 
             {/* Pillar Color Selector */}
             <div>
               <label className="block text-[0.64rem] tracking-cad capitalize text-black/75 mb-1.5">
-                PORTFOLIO PILLAR COLOR &amp; SECTION
+                Portfolio Pillar Color &amp; Section
               </label>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 {PILLAR_PRESETS.map((preset) => {
@@ -1289,8 +1289,8 @@ export const ProjectsManagerPanel: React.FC = () => {
                   className="w-full px-3 py-2 border border-black rounded-[9px] text-[0.82rem] bg-white capitalize"
                 >
                   <option value="architectural">02 / Architectural</option>
-                  <option value="commercial">03 / WET BARS &amp; ISLANDS</option>
-                  <option value="furniture">04 / HEIRLOOM &amp; CAD</option>
+                  <option value="commercial">03 / Wet Bars &amp; Islands</option>
+                  <option value="furniture">04 / Heirloom &amp; CAD</option>
                 </select>
               </div>
 

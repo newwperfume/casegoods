@@ -230,7 +230,7 @@ export const KitchenDrawingsViewer: React.FC = () => {
               className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[9px] border border-black bg-[#EF6922] text-black text-[0.70rem] tracking-cad capitalize font-medium hover:bg-black hover:text-white transition-colors whitespace-nowrap"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>SAVE {activeSheet.code} PNG</span>
+              <span>Save {activeSheet.code} PNG</span>
             </a>
           </div>
         </div>

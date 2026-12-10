@@ -161,7 +161,7 @@ interface LensItem {
 const INSPECTION_LENSES: LensItem[] = [
   {
     id: 'joint',
-    code: '01 / THE JOINT',
+    code: '01 / The Joint',
     title: 'Exposed Finger-Jointed White Oak',
     dwgRef: 'DWG-1064HEM-R04',
     image: ASSETS.familyRoom.sheet4JoineryDetail,
@@ -173,7 +173,7 @@ const INSPECTION_LENSES: LensItem[] = [
   },
   {
     id: 'grain',
-    code: '02 / THE TEXTURE',
+    code: '02 / The Texture',
     title: 'Deep-Fluted Black Walnut & Turned Pulls',
     dwgRef: 'DWG-1064HEM-R03',
     image: ASSETS.familyRoom.sheet3FlutedDetail,
@@ -185,7 +185,7 @@ const INSPECTION_LENSES: LensItem[] = [
   },
   {
     id: 'line',
-    code: '03 / THE DRAWING',
+    code: '03 / The Drawing',
     title: 'Dimensioned 2D Rhino Shop Drawings',
     dwgRef: 'DWG-1070MCG-A101',
     image: '/downloads/drawings/casegoods-1070MCG-A101-elevations-sections.png',
@@ -198,7 +198,7 @@ const INSPECTION_LENSES: LensItem[] = [
   },
   {
     id: 'color',
-    code: '04 / THE UNEXPECTED',
+    code: '04 / The Unexpected',
     title: 'Bauhaus Color-Blocking & Fluted Islands',
     dwgRef: 'DWG-1064HEM-WB-R02',
     image: ASSETS.wetBar.sheet7ColorBlockedDrawers,
@@ -595,7 +595,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                   onClick={() => setMenuOpen((prev) => !prev)}
                   className={`w-full ${activePageMeta.bgClass} ${activePageMeta.textClass} hover:opacity-90 text-[0.75rem] tracking-cad capitalize py-2.5 px-4 rounded-[9px] border-[1.5px] border-black transition-colors cursor-pointer font-medium whitespace-nowrap flex items-center justify-between gap-2`}
                 >
-                  <span>STUDIO INDEX {activePageMeta.code}</span>
+                  <span>Studio Index {activePageMeta.code}</span>
                   <ChevronDown
                     className={`w-4 h-4 shrink-0 transition-transform duration-150 ${
                       menuOpen ? 'rotate-180' : ''
@@ -670,7 +670,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                   onClick={() => setMenuOpen((prev) => !prev)}
                   className={`flex-1 ${activePageMeta.bgClass} ${activePageMeta.textClass} text-[0.70rem] tracking-cad capitalize py-2.5 px-3 rounded-[9px] border-[1.5px] border-black font-medium whitespace-nowrap flex items-center justify-between gap-1.5 cursor-pointer`}
                 >
-                  <span>STUDIO INDEX {activePageMeta.code}</span>
+                  <span>Studio Index {activePageMeta.code}</span>
                   <ChevronDown
                     className={`w-3.5 h-3.5 shrink-0 transition-transform ${
                       menuOpen ? 'rotate-180' : ''
@@ -746,10 +746,10 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                 {/* Incorporated Section Title Block Bar — Bauhaus Orange (#EF6922) + Black Ink */}
                 <div className="w-full bg-[#EF6922] text-black border-b-[1.5px] border-black px-5 py-3 flex flex-wrap items-center justify-between gap-2 select-none">
                   <span className="text-[0.80rem] sm:text-[0.86rem] tracking-cad capitalize font-medium">
-                    01 / DESIGN &amp; METHODOLOGY — FROM 2D RHINO CAD TO HANDCRAFTED REALITY
+                    01 / Design &amp; Methodology — From 2D Rhino CAD To Handcrafted Reality
                   </span>
                   <span className="text-[0.72rem] tracking-cad capitalize font-medium">
-                    DWG-CG-001 · TOLERANCE: ± 1/32&quot;
+                    DWG-CG-001 · Tolerance: ± 1/32&quot;
                   </span>
                 </div>
 
@@ -759,10 +759,10 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
                     <div className="lg:col-span-8 py-2 pr-2 sm:pr-4 flex flex-col justify-center text-left">
                       <p className="text-[0.72rem] tracking-cad capitalize text-black font-medium mb-2">
-                        OMAHA, NEBRASKA · CUSTOM FURNITURE &amp; ARCHITECTURAL MILLWORK
+                        Omaha, Nebraska · Custom Furniture &amp; Architectural Millwork
                       </p>
                       <h1 className="text-[1.35rem] sm:text-[1.65rem] font-normal text-black leading-snug mb-3">
-                        we make the things that have never been made before
+                        We Make The Things That Have Never Been Made Before
                       </h1>
                       <p className="text-[0.94rem] sm:text-[1.0rem] font-light leading-relaxed text-black max-w-[62ch]">
                         Every commission in our Omaha studio starts in 3D Rhino CAD—resolving
@@ -791,7 +791,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                         className="flex-1 bg-[#FDCB33] text-black border border-black rounded-[9px] px-4 py-3 flex flex-col justify-center text-left hover:opacity-90 transition-opacity cursor-pointer"
                       >
                         <span className="text-[0.68rem] tracking-cad capitalize font-medium">
-                          03 / CAPABILITIES &amp; SPECS →
+                          03 / Capabilities &amp; Specs →
                         </span>
                         <span className="text-[0.88rem] font-normal mt-0.5">
                           Hardwoods, Millwork &amp; Joinery
@@ -803,7 +803,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                         className="flex-1 bg-[#CBCBCB] text-black border border-black rounded-[9px] px-4 py-3 flex flex-col justify-center text-left hover:opacity-90 transition-opacity cursor-pointer"
                       >
                         <span className="text-[0.68rem] tracking-cad capitalize font-medium">
-                          04 / PROCESS &amp; TRADE →
+                          04 / Process &amp; Trade →
                         </span>
                         <span className="text-[0.88rem] font-normal mt-0.5">
                           4-Step Workflow &amp; Trade Program
@@ -815,7 +815,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                   {/* Section Subheading Above Sheet A-101 & Render 04 */}
                   <div className="pt-1 text-left">
                     <span className="text-[0.74rem] tracking-cad capitalize font-medium text-black">
-                      TECHNICAL CAD DRAWINGS &amp; PHOTOREALISTIC PROPOSALS:
+                      Technical CAD Drawings &amp; Photorealistic Proposals:
                     </span>
                   </div>
 
@@ -875,7 +875,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                     <div className="space-y-3">
                       <div className="bg-black text-white border border-black rounded-[9px] px-5 py-2.5 flex items-center justify-between gap-2">
                         <span className="text-[0.74rem] tracking-cad capitalize font-normal">
-                          CLOSER INSPECTION — SELECT A DETAIL LENS TO EXAMINE JOINERY &amp; FINISHES
+                          Closer Inspection — Select A Detail Lens To Examine Joinery &amp; Finishes
                         </span>
                       </div>
 
@@ -984,7 +984,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                 {/* Incorporated Section Title Block Bar — Fabrication Blue (#27AAE0) + Black Ink */}
                 <div className="w-full bg-[#27AAE0] text-black border-b-[1.5px] border-black px-5 py-3 flex flex-wrap items-center justify-between gap-2 select-none">
                   <span className="text-[0.82rem] sm:text-[0.88rem] tracking-cad capitalize font-medium">
-                    02 / SELECTED WORK — 3D DESIGN PROPOSALS &amp; 2D RHINO SHOP DRAWINGS
+                    02 / Selected Work — 3D Design Proposals &amp; 2D Rhino Shop Drawings
                   </span>
                   <span className="text-[0.72rem] tracking-cad capitalize font-medium">
                     Click Any Sheet To Zoom Fullscreen
@@ -1310,7 +1310,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                 {/* Incorporated Section Title Block Bar — Flex Yellow (#FDCB33) + Black Ink */}
                 <div className="w-full bg-[#FDCB33] text-black border-b-[1.5px] border-black px-5 py-3 flex flex-wrap items-center justify-between gap-2 select-none">
                   <span className="text-[0.82rem] sm:text-[0.88rem] tracking-cad capitalize font-medium">
-                    03 / STUDIO CAPABILITIES, MATERIALS &amp; JOINERY
+                    03 / Studio Capabilities, Materials &amp; Joinery
                   </span>
                   <span className="text-[0.72rem] tracking-cad capitalize font-medium">
                     SPEC-CG-003 · Omaha Studio
@@ -1323,7 +1323,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                   <div className="border-b border-black/20 pb-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5 text-left">
                     <div className="space-y-2">
                       <div className="inline-block bg-[#FDCB33] text-black border-[0.75px] border-black rounded-[9px] px-3.5 py-1 text-[0.68rem] tracking-cad capitalize font-medium">
-                        MATERIAL &amp; FABRICATION STANDARDS
+                        Material &amp; Fabrication Standards
                       </div>
                       <p className="text-[0.94rem] sm:text-[1.0rem] font-light text-black leading-relaxed max-w-[66ch]">
                         From single heirloom furniture commissions to full-room architectural
@@ -1427,7 +1427,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                 {/* Incorporated Section Title Block Bar — CAD Grey (#CBCBCB) + Black Ink */}
                 <div className="w-full bg-[#CBCBCB] text-black border-b-[1.5px] border-black px-5 py-3 flex flex-wrap items-center justify-between gap-2 select-none">
                   <span className="text-[0.82rem] sm:text-[0.88rem] tracking-cad capitalize font-medium">
-                    04 / CUSTOM DESIGN PROCESS &amp; ARCHITECTURAL TRADE SUBMITTALS
+                    04 / Custom Design Process &amp; Architectural Trade Submittals
                   </span>
                   <span className="text-[0.72rem] tracking-cad capitalize font-medium">
                     Homeowners · Architects · Builders
@@ -1489,7 +1489,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                   >
                     <div className="lg:col-span-7 space-y-4 text-left">
                       <div className="inline-block bg-[#CBCBCB] text-black border-[0.75px] border-black rounded-[9px] px-4 py-1.5 text-[0.72rem] tracking-cad capitalize font-medium">
-                        FOR ARCHITECTS, INTERIOR DESIGNERS &amp; CUSTOM BUILDERS
+                        For Architects, Interior Designers &amp; Custom Builders
                       </div>
                       <h2 className="text-[1.15rem] sm:text-[1.3rem] font-normal text-black leading-snug">
                         Partner with an Omaha fabricator who speaks architectural CAD.
@@ -1929,7 +1929,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
               )}
 
               <span className="sm:absolute sm:left-1/2 sm:-translate-x-1/2 text-center whitespace-nowrap text-[0.70rem] tracking-cad capitalize font-medium text-black select-none">
-                STUDIO PAGE {activePageMeta.code} OF 06
+                Studio Page {activePageMeta.code} Of 06
               </span>
 
               {nextPageMeta ? (
@@ -1947,7 +1947,7 @@ Details: ${formData.details || 'Custom woodworking commission'}`;
                   onClick={() => navigateToPage('methodology')}
                   className="w-full sm:w-auto bg-[#EF6922] text-black text-[0.72rem] tracking-cad capitalize py-2.5 px-5 rounded-[9px] border border-black hover:opacity-90 transition-opacity cursor-pointer font-medium inline-flex items-center justify-center gap-2"
                 >
-                  <span>RETURN TO 01 / DESIGN &amp; METHODOLOGY</span>
+                  <span>Return To 01 / Design &amp; Methodology</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               )}
