@@ -762,7 +762,180 @@ function buildVisualizationPrompt(opts: {
 }
 
 /**
- * Primary Open-Source Image Generator: Black Forest Labs FLUX.1-schnell (Cloud Gradio Space API)
+ * Free Production Open-Source Engine #1: Cloudflare Workers AI (FLUX.1-schnell)
+ * Free daily tier (10,000 neurons/day) — fast, reliable, no credit card required.
+ * Requires CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN env vars.
+ */
+async function generateWithCloudflareFlux(prompt: string): Promise<{
+  base64: string;
+  mimeType: string;
+  engine: string;
+} | null> {
+  const accountId = (process.env.CLOUDFLARE_ACCOUNT_ID || '').trim();
+  const apiToken = (process.env.CLOUDFLARE_API_TOKEN || '').trim();
+  if (!accountId || !apiToken) return null;
+
+  try {
+    const url = `https://api.cloudflare.com/client/v4/accounts/${encodeURIComponent(accountId)}/ai/run/@cf/black-forest-labs/flux-1-schnell`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiToken}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        prompt: prompt.slice(0, 2000),
+        steps: 8,
+      }),
+    });
+
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      console.warn(`Cloudflare Workers AI FLUX notice (${res.status}):`, errText.slice(0, 240));
+      return null;
+    }
+
+    const contentType = res.headers.get('content-type') || '';
+    if (contentType.startsWith('image/')) {
+      const buf = Buffer.from(await res.arrayBuffer());
+      if (buf.length < 2000) return null;
+      return {
+        base64: buf.toString('base64'),
+        mimeType: contentType.split(';')[0],
+        engine: 'Cloudflare Workers AI · FLUX.1-schnell (Free Tier)',
+      };
+    }
+
+    const json = (await res.json()) as { result?: { image?: string }; success?: boolean };
+    const imageBase64 = json?.result?.image;
+    if (!imageBase64 || imageBase64.length < 2000) return null;
+
+    return {
+      base64: imageBase64,
+      mimeType: 'image/jpeg',
+      engine: 'Cloudflare Workers AI · FLUX.1-schnell (Free Tier)',
+    };
+  } catch (err) {
+    console.warn('Cloudflare Workers AI FLUX notice:', err);
+    return null;
+  }
+}
+
+/**
+ * Free Open-Source Engine #2: Hugging Face Inference API (FLUX.1-schnell)
+ * Uses optional HF_TOKEN env var for reliable authenticated free-tier inference.
+ */
+async function generateWithHuggingFaceFlux(prompt: string): Promise<{
+  base64: string;
+  mimeType: string;
+  engine: string;
+} | null> {
+  const hfToken = (process.env.HF_TOKEN || '').trim();
+  if (!hfToken) return null;
+
+  try {
+    const res = await fetch(
+      'https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${hfToken}`,
+          'Content-Type': 'application/json',
+          Accept: 'image/png',
+        },
+        body: JSON.stringify({
+          inputs: prompt.slice(0, 1800),
+          parameters: {
+            width: 1344,
+            height: 768,
+            num_inference_steps: 4,
+          },
+        }),
+      }
+    );
+
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      console.warn(`Hugging Face FLUX.1-schnell notice (${res.status}):`, errText.slice(0, 240));
+      return null;
+    }
+
+    const contentType = res.headers.get('content-type') || 'image/png';
+    if (!contentType.startsWith('image/')) return null;
+
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.length < 2000) return null;
+
+    return {
+      base64: buf.toString('base64'),
+      mimeType: contentType.split(';')[0],
+      engine: 'Hugging Face · FLUX.1-schnell (Open-Source)',
+    };
+  } catch (err) {
+    console.warn('Hugging Face FLUX.1-schnell notice:', err);
+    return null;
+  }
+}
+
+/**
+ * Free Open-Source Image-to-Image / Room Photo Editor: Hugging Face FLUX.1-Kontext-dev
+ * Requires HF_TOKEN env var.
+ */
+async function generateWithHuggingFaceKontext(
+  prompt: string,
+  sourceImage: SourceImagePayload
+): Promise<{
+  base64: string;
+  mimeType: string;
+  engine: string;
+} | null> {
+  const hfToken = (process.env.HF_TOKEN || '').trim();
+  if (!hfToken) return null;
+
+  try {
+    const res = await fetch(
+      'https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-Kontext-dev',
+      {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${hfToken}`,
+          'Content-Type': 'application/json',
+          Accept: 'image/png',
+        },
+        body: JSON.stringify({
+          inputs: sourceImage.data,
+          parameters: {
+            prompt: prompt.slice(0, 1800),
+          },
+        }),
+      }
+    );
+
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '');
+      console.warn(`Hugging Face FLUX.1-Kontext notice (${res.status}):`, errText.slice(0, 240));
+      return null;
+    }
+
+    const contentType = res.headers.get('content-type') || 'image/png';
+    if (!contentType.startsWith('image/')) return null;
+
+    const buf = Buffer.from(await res.arrayBuffer());
+    if (buf.length < 2000) return null;
+
+    return {
+      base64: buf.toString('base64'),
+      mimeType: contentType.split(';')[0],
+      engine: 'Hugging Face · FLUX.1-Kontext (Open-Source Room Edit)',
+    };
+  } catch (err) {
+    console.warn('Hugging Face FLUX.1-Kontext notice:', err);
+    return null;
+  }
+}
+
+/**
+ * Fallback Open-Source Image Generator: Black Forest Labs FLUX.1-schnell (Cloud Gradio Space API)
  * Configured at 1344x768 resolution and 8 inference steps for sharper joinery, grain, and straight lines.
  */
 async function generateWithOpenSourceFluxSpace(prompt: string): Promise<{
@@ -773,11 +946,15 @@ async function generateWithOpenSourceFluxSpace(prompt: string): Promise<{
   const spaceBase = 'https://black-forest-labs-flux-1-schnell.hf.space';
   const callUrl = `${spaceBase}/gradio_api/call/infer`;
   const seed = Math.floor(Math.random() * 1000000);
+  const hfToken = (process.env.HF_TOKEN || '').trim();
+  const authHeaders: Record<string, string> = hfToken
+    ? { Authorization: `Bearer ${hfToken}` }
+    : {};
 
   try {
     const initRes = await fetch(callUrl, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', ...authHeaders },
       body: JSON.stringify({
         // [prompt, seed, randomize_seed=false, width=1344, height=768, num_inference_steps=8]
         data: [prompt, seed, false, 1344, 768, 8],
@@ -788,7 +965,7 @@ async function generateWithOpenSourceFluxSpace(prompt: string): Promise<{
     const initJson = (await initRes.json()) as { event_id?: string };
     if (!initJson.event_id) return null;
 
-    const streamRes = await fetch(`${callUrl}/${initJson.event_id}`);
+    const streamRes = await fetch(`${callUrl}/${initJson.event_id}`, { headers: authHeaders });
     if (!streamRes.ok) return null;
 
     const streamText = await streamRes.text();
@@ -1795,6 +1972,7 @@ async function startServer() {
   );
   const visualizerIpHits = new Map<string, number[]>();
   let visualizerDailyBucket = { dayKey: '', count: 0 };
+  let geminiBillingCooldownUntil = 0;
 
   function checkVisualizerRateLimit(req: AuthRequest): { allowed: boolean; status?: number; error?: string } {
     const isOwnerCaller = Boolean(
@@ -1948,49 +2126,79 @@ async function startServer() {
       let generatedResult: { base64: string; mimeType: string; engine: string } | null = null;
       let geminiBillingError: string | undefined;
 
-      if (validatedSourceImage) {
-        // True image-to-image requires Gemini multimodal API
-        if (!getGeminiApiKey()) {
-          res.status(503).json({
-            error:
-              'Room photo visualization and image refinement require GEMINI_API_KEY to be configured on the server.',
-          });
-          return;
-        }
-        const geminiAttempt = await generateWithGeminiImage({
+      const providerPref = (process.env.VISUALIZER_PROVIDER || 'auto').trim().toLowerCase();
+      const allowGemini =
+        providerPref !== 'opensource' &&
+        providerPref !== 'free' &&
+        Boolean(getGeminiApiKey()) &&
+        Date.now() >= geminiBillingCooldownUntil;
+
+      const tryGemini = async (src: SourceImagePayload | null) => {
+        if (!allowGemini) return null;
+        const attempt = await generateWithGeminiImage({
           prompt,
-          sourceImage: validatedSourceImage,
-          sourceImageMode: safeSourceMode,
+          sourceImage: src,
+          sourceImageMode: src ? safeSourceMode : 'room-photo',
           textureRef,
         });
-        generatedResult = geminiAttempt.result;
-        geminiBillingError = geminiAttempt.billingError;
+        if (attempt.billingError) {
+          geminiBillingError = attempt.billingError;
+          // Pause Gemini retries for 10 minutes so renders immediately route to free open-source models
+          geminiBillingCooldownUntil = Date.now() + 10 * 60 * 1000;
+        }
+        return attempt.result;
+      };
+
+      if (validatedSourceImage) {
+        // Image-to-Image (Room photo placement or concept refinement)
+        if (providerPref === 'gemini') {
+          generatedResult = await tryGemini(validatedSourceImage);
+          if (!generatedResult) {
+            generatedResult = await generateWithHuggingFaceKontext(prompt, validatedSourceImage);
+          }
+        } else {
+          // Prefer free open-source FLUX.1-Kontext when HF_TOKEN is configured; fallback to Gemini if available
+          generatedResult = await generateWithHuggingFaceKontext(prompt, validatedSourceImage);
+          if (!generatedResult) {
+            generatedResult = await tryGemini(validatedSourceImage);
+          }
+        }
 
         if (!generatedResult) {
           res.status(geminiBillingError ? 402 : 503).json({
             error:
               geminiBillingError ||
-              'Gemini image editing is momentarily busy or could not process this photo. Please try again in a few seconds.',
+              'Room photo editing requires either a free Hugging Face token (HF_TOKEN for FLUX.1-Kontext) or an active Gemini credit balance. Text-only concepts work free without uploading a room photo.',
           });
           return;
         }
       } else {
-        // 1. Primary: Gemini Image Generation (if GEMINI_API_KEY is configured)
-        const geminiAttempt = await generateWithGeminiImage({
-          prompt,
-          sourceImage: null,
-          sourceImageMode: 'room-photo',
-          textureRef,
-        });
-        generatedResult = geminiAttempt.result;
-        geminiBillingError = geminiAttempt.billingError;
+        // Text-to-Image pipeline
+        if (providerPref === 'gemini') {
+          generatedResult = await tryGemini(null);
+        }
 
-        // 2. Fallback to Cloud Open-Source Engine: Black Forest Labs FLUX.1-schnell (8-Step HD)
+        // 1. Free Production Open-Source Engine: Cloudflare Workers AI (FLUX.1-schnell, 10k neurons/day free)
+        if (!generatedResult) {
+          generatedResult = await generateWithCloudflareFlux(prompt);
+        }
+
+        // 2. Free Open-Source Engine: Hugging Face Inference (FLUX.1-schnell, authenticated with HF_TOKEN)
+        if (!generatedResult) {
+          generatedResult = await generateWithHuggingFaceFlux(prompt);
+        }
+
+        // 3. Gemini (only in 'auto' mode if no Cloudflare/HF keys produced an image and Gemini is not in cooldown)
+        if (!generatedResult && providerPref !== 'gemini') {
+          generatedResult = await tryGemini(null);
+        }
+
+        // 4. Fallback Open-Source Engine: Black Forest Labs FLUX.1-schnell Space (8-Step HD)
         if (!generatedResult) {
           generatedResult = await generateWithOpenSourceFluxSpace(prompt);
         }
 
-        // 3. Fallback to Secondary Cloud Open-Source Engine: Pollinations FLUX (enhance=false)
+        // 5. Zero-Key Open-Source Fallback: Pollinations FLUX (enhance=false)
         if (!generatedResult) {
           generatedResult = await generateWithPollinationsFlux(prompt);
         }
