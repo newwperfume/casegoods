@@ -527,6 +527,51 @@ function buildStyleConstraint(designStyle: string): string {
   return `ARCHITECTURAL DIRECTION — ${designStyle.toUpperCase()}: Faithfully express unmistakable ${designStyle} proportions, silhouette, edge profiles, and structural detailing throughout the entire piece.`;
 }
 
+/**
+ * Rubio Monocoat Oil Plus 2C & Studio Stain/Finish Specifications
+ */
+function buildFinishConstraint(stainFinish: string): string {
+  const raw = stainFinish.trim();
+  const key = raw.toLowerCase();
+  if (!key || key.includes('pure')) {
+    return 'STAIN & FINISH — RUBIO MONOCOAT OIL PLUS 2C (PURE / CLEAR): Unpigmented dead-flat matte hardwax oil that enhances the natural richness and authentic grain depth of the selected wood species with zero artificial gloss or stain color shift.';
+  }
+  if (key.includes('unfinished') || key.includes('raw')) {
+    return 'STAIN & FINISH — RAW UNFINISHED SANDED WOOD: Completely bare, freshly planed and fine-sanded natural raw wood with zero sheen, zero oil darkening, and chalky matte organic texture.';
+  }
+  if (key.includes('waterborne')) {
+    return 'STAIN & FINISH — CLEAR WATERBORNE MATTE POLY (DEAD-FLAT): Crystal-clear non-yellowing dead-flat matte waterborne architectural finish preserving the exact pale natural wood color without ambering.';
+  }
+  if (key.includes('natural')) {
+    return 'STAIN & FINISH — RUBIO MONOCOAT OIL PLUS 2C (NATURAL): Lightly white-pigmented dead-flat hardwax oil formulated to keep wood looking freshly sanded and raw without yellowing or amber darkening.';
+  }
+  if (key.includes('black')) {
+    return 'STAIN & FINISH — RUBIO MONOCOAT OIL PLUS 2C (BLACK): Deep matte jet-black ebonized Rubio Monocoat hardwax oil tinting the entire wood surface rich charcoal-black while keeping the natural open-pore wood grain texture clearly visible under raking light (NOT opaque plastic paint).';
+  }
+  if (key.includes('charcoal')) {
+    return 'STAIN & FINISH — RUBIO MONOCOAT OIL PLUS 2C (CHARCOAL): Deep smoky architectural charcoal-black matte hardwax oil preserving unmistakable tactile wood grain beneath a soft dark graphite-charcoal tone.';
+  }
+  if (key.includes('super white') || key.includes('cotton white') || key.includes('white 5%') || key.includes('— white')) {
+    return `STAIN & FINISH — ${raw.toUpperCase()}: Scandinavian matte white-pigmented Rubio Monocoat Oil Plus 2C hardwax oil softly brightening and neutralizing the wood tone into a pale Nordic matte finish while keeping natural wood grain clearly visible.`;
+  }
+  if (key.includes('smoke') || key.includes('grey') || key.includes('mist') || key.includes('oyster')) {
+    return `STAIN & FINISH — ${raw.toUpperCase()}: Cool weathered architectural grey-taupe Rubio Monocoat Oil Plus 2C hardwax oil giving the wood a refined muted grey/fumed matte patina with natural grain fully visible.`;
+  }
+  if (key.includes('dark oak') || key.includes('castle brown') || key.includes('walnut') || key.includes('chocolate') || key.includes('mocha') || key.includes('cocoa') || key.includes('arabica') || key.includes('dark roast')) {
+    return `STAIN & FINISH — ${raw.toUpperCase()}: Rich deep dark-brown / espresso-toned Rubio Monocoat Oil Plus 2C dead-flat matte hardwax oil coloring the timber a deep architectural dark brown while preserving crisp natural grain clarity.`;
+  }
+  if (key.includes('fern')) {
+    return 'STAIN & FINISH — RUBIO MONOCOAT OIL PLUS 2C (FERN): Muted architectural forest-sage green Rubio Monocoat hardwax oil staining the timber a refined matte earthy green while keeping full natural wood grain visible.';
+  }
+  if (key.includes('midnight sky')) {
+    return 'STAIN & FINISH — RUBIO MONOCOAT OIL PLUS 2C (MIDNIGHT SKY): Deep architectural slate-indigo blue Rubio Monocoat hardwax oil tinting the wood a rich matte midnight blue with natural grain fully visible.';
+  }
+  if (key.includes('red velvet')) {
+    return 'STAIN & FINISH — RUBIO MONOCOAT OIL PLUS 2C (RED VELVET): Deep rich oxblood-burgundy Rubio Monocoat hardwax oil tinting the timber a warm matte wine-red while preserving natural wood grain.';
+  }
+  return `STAIN & FINISH — ${raw.toUpperCase()}: Authentic dead-flat matte Rubio Monocoat Oil Plus 2C hardwax oil in "${raw}" tinting the selected natural wood species uniformly with zero plastic gloss while keeping crisp natural wood grain fully visible.`;
+}
+
 interface SourceImagePayload {
   data: string;
   mimeType: string;
@@ -535,6 +580,7 @@ interface SourceImagePayload {
 interface PreviousSpecsPayload {
   visualStyle?: 'render-3d' | 'cad-2d';
   woodSpecies?: string;
+  stainFinish?: string;
   designStyle?: string;
   addedDetails?: string;
 }
@@ -740,6 +786,7 @@ function buildRefinementDiffs(
   current: {
     visualStyle: 'render-3d' | 'cad-2d';
     woodSpecies: string;
+    stainFinish: string;
     designStyle: string;
     addedDetails: string;
   }
@@ -751,7 +798,15 @@ function buildRefinementDiffs(
     previousSpecs.woodSpecies.trim().toLowerCase() !== current.woodSpecies.trim().toLowerCase()
   ) {
     diffs.push(
-      `MANDATORY MATERIAL SWAP: Replace ALL wood/finish from "${previousSpecs.woodSpecies}" to "${current.woodSpecies}".`
+      `MANDATORY MATERIAL SWAP: Replace ALL wood/material from "${previousSpecs.woodSpecies}" to "${current.woodSpecies}".`
+    );
+  }
+  if (
+    previousSpecs.stainFinish &&
+    previousSpecs.stainFinish.trim().toLowerCase() !== current.stainFinish.trim().toLowerCase()
+  ) {
+    diffs.push(
+      `MANDATORY STAIN / FINISH SWAP: Re-finish the wood from "${previousSpecs.stainFinish}" to "${current.stainFinish}".`
     );
   }
   if (
@@ -784,9 +839,11 @@ function buildVisualizationPrompt(opts: {
   visualStyle: 'render-3d' | 'cad-2d';
   ideaPrompt: string;
   woodSpecies: string;
+  stainFinish: string;
   designStyle: string;
   addedDetails: string;
   timberSpec: string;
+  finishSpec: string;
   joinerySpec: string;
   styleSpec: string;
   refinementClause: string;
@@ -798,9 +855,11 @@ function buildVisualizationPrompt(opts: {
     visualStyle,
     ideaPrompt,
     woodSpecies,
+    stainFinish,
     designStyle,
     addedDetails,
     timberSpec,
+    finishSpec,
     joinerySpec,
     styleSpec,
     refinementClause,
@@ -824,7 +883,7 @@ function buildVisualizationPrompt(opts: {
     '=== FINAL STRICT COMPLIANCE CHECKLIST (VERIFY EVERY ITEM BEFORE RENDERING) ===',
     `- Subject matches user description: "${ideaPrompt}"`,
     visualStyle === 'render-3d'
-      ? `- Wood/Material visibly matches "${woodSpecies}" (exact color tone & grain, never substituted)`
+      ? `- Wood/Material visibly matches "${woodSpecies}" finished with "${stainFinish}" (exact color tone & grain, never substituted)`
       : '- Pure flat 2D black vector linework (#000000) on stark white paper (#FFFFFF), NO 3D perspective, NO color shading',
     `- Overall silhouette & details unmistakably reflect "${designStyle}"`,
     `- Every selected detail is clearly and prominently visible: ${addedDetails}`,
@@ -880,6 +939,9 @@ function buildVisualizationPrompt(opts: {
     '',
     '=== MANDATORY TIMBER / MATERIAL (DO NOT SUBSTITUTE) ===',
     timberSpec,
+    '',
+    '=== MANDATORY STAIN & FINISH ===',
+    finishSpec,
     '',
     '=== MANDATORY ARCHITECTURAL STYLE ===',
     styleSpec,
@@ -2167,8 +2229,9 @@ async function startServer() {
         ideaPrompt = '',
         visualStyle = 'render-3d',
         woodSpecies = 'American Black Walnut',
-        designStyle = 'Mid-Century Modern',
-        addedDetails = 'Full Overlay Doors',
+        stainFinish = 'Rubio Monocoat — Pure',
+        designStyle = 'Architectural Minimalist',
+        addedDetails = 'Full-Overlay Slab Doors',
         refinementPrompt = '',
         sourceImage = null,
         sourceImageMode = 'room-photo',
@@ -2213,10 +2276,12 @@ async function startServer() {
       }
 
       const cleanWood = String(woodSpecies).trim() || 'American Black Walnut';
-      const cleanStyle = String(designStyle).trim() || 'Mid-Century Modern';
-      const cleanDetails = String(addedDetails).trim() || 'Full Overlay Doors';
+      const cleanFinish = String(stainFinish).trim() || 'Rubio Monocoat — Pure';
+      const cleanStyle = String(designStyle).trim() || 'Architectural Minimalist';
+      const cleanDetails = String(addedDetails).trim() || 'Full-Overlay Slab Doors';
 
       const timberSpec = buildTimberConstraint(cleanWood);
+      const finishSpec = buildFinishConstraint(cleanFinish);
       const joinerySpec = buildJoineryDetailConstraint(cleanDetails);
       const styleSpec = buildStyleConstraint(cleanStyle);
       const refinementClause = cleanRefinement
@@ -2232,6 +2297,7 @@ async function startServer() {
               {
                 visualStyle: safeVisualStyle,
                 woodSpecies: cleanWood,
+                stainFinish: cleanFinish,
                 designStyle: cleanStyle,
                 addedDetails: cleanDetails,
               }
@@ -2242,9 +2308,11 @@ async function startServer() {
         visualStyle: safeVisualStyle,
         ideaPrompt: cleanIdeaPrompt || 'Custom handcrafted hardwood furniture commission',
         woodSpecies: cleanWood,
+        stainFinish: cleanFinish,
         designStyle: cleanStyle,
         addedDetails: cleanDetails,
         timberSpec,
+        finishSpec,
         joinerySpec,
         styleSpec,
         refinementClause,
@@ -2349,7 +2417,7 @@ async function startServer() {
         generatedResult;
 
       const generatedImageUrl = `data:${generatedMime};base64,${generatedBase64}`;
-      const summarySpec = `${visualStyle === 'cad-2d' ? '2D CAD Elevation Sketch' : '3D Hardwood Proposal'} · ${woodSpecies} · ${designStyle} · ${addedDetails} — "${ideaPrompt.trim()}"${
+      const summarySpec = `${visualStyle === 'cad-2d' ? '2D CAD Elevation Sketch' : '3D Hardwood Proposal'} · ${cleanWood} (${cleanFinish}) · ${cleanStyle} · ${cleanDetails} — "${ideaPrompt.trim()}"${
         refinementPrompt.trim() ? ` (Refined: ${refinementPrompt.trim()})` : ''
       }`;
 

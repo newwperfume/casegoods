@@ -119,6 +119,7 @@ export interface GeneratedConceptItem {
   visualStyle: VisualStyleMode;
   ideaPrompt: string;
   woodSpecies: string;
+  stainFinish?: string;
   designStyle: string;
   addedDetails: string;
   summarySpec: string;
@@ -138,6 +139,8 @@ export interface ConceptVisualizerState {
   visualStyle: VisualStyleMode;
   woodSpecies: string;
   customWoodText: string;
+  stainFinish: string;
+  customFinishText: string;
   designStyle: string;
   customStyleText: string;
   addedDetails: string;
@@ -159,11 +162,9 @@ const WOOD_OPTIONS = [
   'American Black Walnut',
   'Rift White Oak',
   'Quarter-Sawn White Oak',
-  'Smoked / Fumed White Oak',
   'Hard White Maple',
   'American Cherry',
   'Natural White Ash',
-  'Ebonized / Blackened Ash',
   'Vertical-Grain Douglas Fir',
   'Natural Baltic Birch Plywood',
   'Matte HPL + Exposed Baltic Birch Ply',
@@ -178,52 +179,42 @@ const WOOD_SWATCH_META: Record<
 > = {
   'American Black Walnut': {
     color: '#4A3222',
-    hint: 'Dark chocolate heartwood',
+    hint: 'Natural dark chocolate heartwood',
     textureUrl: '/assets/textures/american-black-walnut.jpg',
   },
   'Rift White Oak': {
     color: '#CBB89D',
-    hint: 'Pale raw wheat-straw',
+    hint: 'Natural raw wheat-straw grain',
     textureUrl: '/assets/textures/rift-white-oak.jpg',
   },
   'Quarter-Sawn White Oak': {
     color: '#BFA582',
-    hint: 'Medullary ray fleck & straight grain',
+    hint: 'Natural medullary ray fleck',
     textureUrl: '/assets/textures/quarter-sawn-white-oak.jpg',
-  },
-  'Smoked / Fumed White Oak': {
-    color: '#5E4E42',
-    hint: 'Deep warm taupe-brown fumed oak',
-    textureUrl: '/assets/textures/smoked-fumed-white-oak.jpg',
   },
   'Hard White Maple': {
     color: '#E8D8BE',
-    hint: 'Bright creamy blonde',
+    hint: 'Natural creamy pale blonde',
     textureUrl: '/assets/textures/hard-white-maple.jpg',
   },
   'American Cherry': {
     color: '#A65E3E',
-    hint: 'Warm reddish-amber satin patina',
+    hint: 'Natural warm amber heartwood',
     textureUrl: '/assets/textures/american-cherry.jpg',
   },
   'Natural White Ash': {
     color: '#DECBA8',
-    hint: 'Crisp blond open cathedral grain',
+    hint: 'Natural blond cathedral grain',
     textureUrl: '/assets/textures/natural-white-ash.jpg',
-  },
-  'Ebonized / Blackened Ash': {
-    color: '#1E1E1E',
-    hint: 'Matte jet-black open grain',
-    textureUrl: '/assets/textures/ebonized-blackened-ash.jpg',
   },
   'Vertical-Grain Douglas Fir': {
     color: '#C98C5B',
-    hint: 'Tight straight warm amber grain',
+    hint: 'Natural straight amber grain',
     textureUrl: '/assets/textures/vertical-grain-douglas-fir.jpg',
   },
   'Natural Baltic Birch Plywood': {
     color: '#E2CFAF',
-    hint: 'Pale satin birch + exposed ply edges',
+    hint: 'Natural birch + 13-ply edges',
     textureUrl: '/assets/textures/natural-baltic-birch-plywood.jpg',
   },
   'Matte HPL + Exposed Baltic Birch Ply': {
@@ -233,18 +224,143 @@ const WOOD_SWATCH_META: Record<
   },
   'Brushed Steel / Aluminum + Hardwood': {
     color: '#7A7F85',
-    hint: 'Architectural metal + solid timber',
+    hint: 'Architectural metal + natural timber',
     textureUrl: '/assets/textures/brushed-steel-aluminum-hardwood.jpg',
   },
   'Honed Stone / Travertine + Hardwood': {
     color: '#D8D0C3',
-    hint: 'Natural honed stone + solid timber',
+    hint: 'Natural honed stone + timber',
     textureUrl: '/assets/textures/honed-stone-travertine-hardwood.jpg',
   },
   'Custom / Exotic Material': {
     color: '#EF6922',
     hint: 'Custom timber, metal or stone',
   },
+};
+
+/**
+ * Complete Official Rubio Monocoat Oil Plus 2C 40-Color Palette + Studio Clear / Custom Finishes
+ */
+const RUBIO_FINISH_GROUPS: { group: string; options: string[] }[] = [
+  {
+    group: 'Rubio Monocoat Oil Plus 2C — Clear & Raw-Look',
+    options: [
+      'Rubio Monocoat — Pure',
+      'Rubio Monocoat — Natural',
+      'Rubio Monocoat — White 5%',
+      'Rubio Monocoat — Mist 5%',
+      'Rubio Monocoat — Smoke 5%',
+    ],
+  },
+  {
+    group: 'Rubio Monocoat Oil Plus 2C — Whites & Greys',
+    options: [
+      'Rubio Monocoat — Super White',
+      'Rubio Monocoat — Cotton White',
+      'Rubio Monocoat — White',
+      'Rubio Monocoat — Vanilla',
+      'Rubio Monocoat — Linen',
+      'Rubio Monocoat — Almond',
+      'Rubio Monocoat — Dunes',
+      'Rubio Monocoat — Mist',
+      'Rubio Monocoat — Oyster',
+      'Rubio Monocoat — Shell Grey',
+      'Rubio Monocoat — Ash Grey',
+      'Rubio Monocoat — Smoke',
+    ],
+  },
+  {
+    group: 'Rubio Monocoat Oil Plus 2C — Warm & Medium Browns',
+    options: [
+      'Rubio Monocoat — Golden Hour',
+      'Rubio Monocoat — Honey',
+      'Rubio Monocoat — Dulce',
+      'Rubio Monocoat — Light Roast',
+      'Rubio Monocoat — Affogato',
+      'Rubio Monocoat — Cortado',
+      'Rubio Monocoat — Macchiato',
+      'Rubio Monocoat — Hazelnut',
+      'Rubio Monocoat — Bourbon',
+      'Rubio Monocoat — Vienna',
+    ],
+  },
+  {
+    group: 'Rubio Monocoat Oil Plus 2C — Dark Browns & Blacks',
+    options: [
+      'Rubio Monocoat — Castle Brown',
+      'Rubio Monocoat — Walnut',
+      'Rubio Monocoat — Dark Oak',
+      'Rubio Monocoat — Cocoa',
+      'Rubio Monocoat — Mocha',
+      'Rubio Monocoat — Chocolate',
+      'Rubio Monocoat — Arabica',
+      'Rubio Monocoat — Dark Roast',
+      'Rubio Monocoat — Charcoal',
+      'Rubio Monocoat — Black',
+    ],
+  },
+  {
+    group: 'Rubio Monocoat Oil Plus 2C — Architectural Accents',
+    options: [
+      'Rubio Monocoat — Fern',
+      'Rubio Monocoat — Midnight Sky',
+      'Rubio Monocoat — Red Velvet',
+    ],
+  },
+  {
+    group: 'Other Studio Finishes',
+    options: [
+      'Raw Unfinished (Sanded Natural)',
+      'Clear Waterborne Matte Poly (Dead-Flat)',
+      'Custom Rubio Mix / Stain Finish',
+    ],
+  },
+];
+
+const RUBIO_FINISH_META: Record<string, { color: string; hint: string }> = {
+  'Rubio Monocoat — Pure': { color: '#D2B589', hint: 'Clear unpigmented matte oil' },
+  'Rubio Monocoat — Natural': { color: '#DFC9A6', hint: 'Raw unfinished-wood look' },
+  'Rubio Monocoat — White 5%': { color: '#E3D3B8', hint: 'Subtle Nordic wash' },
+  'Rubio Monocoat — Mist 5%': { color: '#DDD3C3', hint: 'Soft pale misty tint' },
+  'Rubio Monocoat — Smoke 5%': { color: '#CFC4B4', hint: 'Hint of cool smoked taupe' },
+  'Rubio Monocoat — Super White': { color: '#F3EFE8', hint: 'Bright opaque Scandinavian white' },
+  'Rubio Monocoat — Cotton White': { color: '#ECE5D8', hint: 'Soft warm matte white' },
+  'Rubio Monocoat — White': { color: '#EAE1D2', hint: 'Classic whitewashed grain' },
+  'Rubio Monocoat — Vanilla': { color: '#E8D8BC', hint: 'Warm creamy ivory wash' },
+  'Rubio Monocoat — Linen': { color: '#DCCDB4', hint: 'Light woven flax neutral' },
+  'Rubio Monocoat — Almond': { color: '#D4BE9B', hint: 'Warm pale almond tone' },
+  'Rubio Monocoat — Dunes': { color: '#CBB89D', hint: 'Warm coastal sand beige' },
+  'Rubio Monocoat — Mist': { color: '#C7BFB2', hint: 'Soft pale architectural grey' },
+  'Rubio Monocoat — Oyster': { color: '#BDB3A3', hint: 'Muted warm greige' },
+  'Rubio Monocoat — Shell Grey': { color: '#A9A297', hint: 'Clean neutral silver-grey' },
+  'Rubio Monocoat — Ash Grey': { color: '#8F8A82', hint: 'Cool architectural ash grey' },
+  'Rubio Monocoat — Smoke': { color: '#7D7468', hint: 'Weathered fumed taupe-grey' },
+  'Rubio Monocoat — Golden Hour': { color: '#C99B57', hint: 'Warm sunlit golden amber' },
+  'Rubio Monocoat — Honey': { color: '#BC8A47', hint: 'Classic warm honey gold' },
+  'Rubio Monocoat — Dulce': { color: '#B58453', hint: 'Warm caramel-tan' },
+  'Rubio Monocoat — Light Roast': { color: '#A67C52', hint: 'Toasted light coffee brown' },
+  'Rubio Monocoat — Affogato': { color: '#9D7755', hint: 'Creamy warm medium brown' },
+  'Rubio Monocoat — Cortado': { color: '#916B4B', hint: 'Balanced neutral café brown' },
+  'Rubio Monocoat — Macchiato': { color: '#876447', hint: 'Rich medium roasted brown' },
+  'Rubio Monocoat — Hazelnut': { color: '#825B3B', hint: 'Warm nutty chestnut brown' },
+  'Rubio Monocoat — Bourbon': { color: '#7A4E2D', hint: 'Deep toasted amber-brown' },
+  'Rubio Monocoat — Vienna': { color: '#74513A', hint: 'Classic European warm brown' },
+  'Rubio Monocoat — Castle Brown': { color: '#63442E', hint: 'Timeless dark heritage brown' },
+  'Rubio Monocoat — Walnut': { color: '#5A3D2B', hint: 'Rich dark walnut tone' },
+  'Rubio Monocoat — Dark Oak': { color: '#4E392B', hint: 'Deep smoked-oak umber' },
+  'Rubio Monocoat — Cocoa': { color: '#543A2C', hint: 'Warm dark cocoa brown' },
+  'Rubio Monocoat — Mocha': { color: '#4A3429', hint: 'Deep roasted mocha brown' },
+  'Rubio Monocoat — Chocolate': { color: '#412C22', hint: 'Rich dark chocolate brown' },
+  'Rubio Monocoat — Arabica': { color: '#3A2820', hint: 'Deep espresso coffee bean' },
+  'Rubio Monocoat — Dark Roast': { color: '#31231D', hint: 'Near-black dark espresso' },
+  'Rubio Monocoat — Charcoal': { color: '#2B2B2B', hint: 'Deep architectural charcoal' },
+  'Rubio Monocoat — Black': { color: '#171717', hint: 'Jet-black ebonized open grain' },
+  'Rubio Monocoat — Fern': { color: '#4F5D4E', hint: 'Muted architectural forest green' },
+  'Rubio Monocoat — Midnight Sky': { color: '#2D3A4B', hint: 'Deep slate-indigo blue' },
+  'Rubio Monocoat — Red Velvet': { color: '#6B2D2C', hint: 'Deep oxblood-burgundy oil' },
+  'Raw Unfinished (Sanded Natural)': { color: '#E2D2B8', hint: 'Unsealed freshly sanded wood' },
+  'Clear Waterborne Matte Poly (Dead-Flat)': { color: '#D9C6A5', hint: 'Zero-sheen protective clear' },
+  'Custom Rubio Mix / Stain Finish': { color: '#EF6922', hint: 'Custom blend or studio finish' },
 };
 
 const DESIGN_STYLE_OPTIONS = [
@@ -321,6 +437,7 @@ const QUICK_IDEA_PRESETS = [
     prompt:
       'A curved, freestanding wet bar island with wraparound fluted tambour paneling, a cantilevered solid-wood bartop, hidden bottle storage, and an unlacquered brass bar rail.',
     wood: 'Rift White Oak',
+    finish: 'Rubio Monocoat — Pure',
     style: 'Sculptural & Radiused',
     details: 'Curved Sliding Tambour + Unlacquered Brass Hardware + Recessed 2700K LED Strip Lighting',
   },
@@ -329,6 +446,7 @@ const QUICK_IDEA_PRESETS = [
     prompt:
       'A floor-to-ceiling architectural peg-and-mortise hardwood wall system with reconfigurable cantilevered shelves, a drop-down writing desk, hidden cable channels, and suspended credenza modules.',
     wood: 'Hard White Maple',
+    finish: 'Rubio Monocoat — Natural',
     style: 'Modular & Structural',
     details: 'Open Architectural Shelving + Exposed Box Finger-Joints + Shadow-Line Negative Reveals',
   },
@@ -337,6 +455,7 @@ const QUICK_IDEA_PRESETS = [
     prompt:
       'A statement audiophile credenza engineered for a turntable, tube amp, and vinyl archive—featuring deep-fluted solid walnut doors, acoustic slatted speaker bays, exposed box-jointed corners, and lathe-turned hardwood pulls.',
     wood: 'American Black Walnut',
+    finish: 'Rubio Monocoat — Pure',
     style: 'Mid-Century Modern',
     details:
       'Deep Fluted / Reeded Faces + Slatted / Louvered Wood Panels + Turned Hardwood Pulls',
@@ -345,7 +464,8 @@ const QUICK_IDEA_PRESETS = [
     label: '04 / HIDDEN-FUNCTION BUILT-IN',
     prompt:
       'A full-wall architectural built-in wrapping an awkward alcove—combining a deep window bench, retracting pocket doors that conceal a full home bar or workspace, and asymmetrical display cubbies.',
-    wood: 'Ebonized / Blackened Ash',
+    wood: 'Natural White Ash',
+    finish: 'Rubio Monocoat — Black',
     style: 'Architectural Minimalist',
     details:
       'Retracting Pocket Doors + Recessed 2700K LED Strip Lighting + Handleless Push-to-Open',
@@ -353,8 +473,9 @@ const QUICK_IDEA_PRESETS = [
   {
     label: '05 / HEIRLOOM DINING TABLE',
     prompt:
-      'An architectural 10-foot dining table crafted from thick bookmatched planks with exposed wedged through-tenon trestle legs, soft bullnose edge profiling, and a hand-rubbed satin oil finish.',
+      'An architectural 10-foot dining table crafted from thick bookmatched planks with exposed wedged through-tenon trestle legs, soft bullnose edge profiling, and a hand-rubbed matte oil finish.',
     wood: 'Quarter-Sawn White Oak',
+    finish: 'Rubio Monocoat — White 5%',
     style: 'Japandi / Wabi-Sabi',
     details:
       'Continuous Bookmatched Grain + Through-Tenon / Wedged Joinery + Soft Radiused / Bullnose Edges',
@@ -362,8 +483,9 @@ const QUICK_IDEA_PRESETS = [
   {
     label: '06 / ARCHITECTURAL KITCHEN ISLAND',
     prompt:
-      'A monolithic chef kitchen island pairing a honed travertine waterfall counter over warm smoked oak cabinetry, flush inset drawers with exposed dovetails, and unlacquered brass pulls.',
-    wood: 'Smoked / Fumed White Oak',
+      'A monolithic chef kitchen island pairing a honed travertine waterfall counter over warm dark-oiled white oak cabinetry, flush inset drawers with exposed dovetails, and unlacquered brass pulls.',
+    wood: 'Rift White Oak',
+    finish: 'Rubio Monocoat — Dark Oak',
     style: 'Contemporary Luxury',
     details:
       'Flush Inset Frame + Exposed Dovetail Drawers + Unlacquered Brass Hardware',
@@ -417,6 +539,11 @@ export const ConceptVisualizer: React.FC<ConceptVisualizerProps> = ({
       ? state.customWoodText.trim() || 'Exotic Hardwood'
       : state.woodSpecies;
 
+  const resolvedStainFinish =
+    state.stainFinish === 'Custom Rubio Mix / Stain Finish'
+      ? state.customFinishText.trim() || 'Custom Rubio Monocoat Oil Finish'
+      : state.stainFinish || 'Rubio Monocoat — Pure';
+
   const selectedDetailsList = state.addedDetails
     .split(/\s*\+\s*/)
     .map((d) => d.trim())
@@ -464,6 +591,7 @@ export const ConceptVisualizer: React.FC<ConceptVisualizerProps> = ({
   const hasSettingsChanged = Boolean(
     activeConcept &&
       (activeConcept.woodSpecies !== resolvedWoodSpecies ||
+        (activeConcept.stainFinish || 'Rubio Monocoat — Pure') !== resolvedStainFinish ||
         activeConcept.designStyle !== resolvedDesignStyle ||
         activeConcept.addedDetails !== resolvedAddedDetails ||
         activeConcept.visualStyle !== state.visualStyle)
@@ -633,6 +761,7 @@ export const ConceptVisualizer: React.FC<ConceptVisualizerProps> = ({
           ? {
               visualStyle: activeConcept.visualStyle,
               woodSpecies: activeConcept.woodSpecies,
+              stainFinish: activeConcept.stainFinish || 'Rubio Monocoat — Pure',
               designStyle: activeConcept.designStyle,
               addedDetails: activeConcept.addedDetails,
             }
@@ -655,6 +784,7 @@ export const ConceptVisualizer: React.FC<ConceptVisualizerProps> = ({
           ideaPrompt: promptToUse || activeConcept?.ideaPrompt || 'Custom wood project',
           visualStyle: targetStyle,
           woodSpecies: resolvedWoodSpecies,
+          stainFinish: resolvedStainFinish,
           designStyle: resolvedDesignStyle,
           addedDetails: resolvedAddedDetails,
           refinementPrompt: effectiveRefinementPrompt,
@@ -682,6 +812,7 @@ export const ConceptVisualizer: React.FC<ConceptVisualizerProps> = ({
         visualStyle: targetStyle,
         ideaPrompt: promptToUse || activeConcept?.ideaPrompt || '',
         woodSpecies: resolvedWoodSpecies,
+        stainFinish: resolvedStainFinish,
         designStyle: resolvedDesignStyle,
         addedDetails: resolvedAddedDetails,
         summarySpec: data.summarySpec,
@@ -932,6 +1063,7 @@ Concept Image Link: ${imageLink}`;
                         ...prev,
                         ideaPrompt: preset.prompt,
                         woodSpecies: preset.wood,
+                        stainFinish: preset.finish,
                         designStyle: preset.style,
                         addedDetails: preset.details,
                       }))
@@ -964,17 +1096,17 @@ Concept Image Link: ${imageLink}`;
               />
             </div>
 
-            {/* Row 3: 2-Column Bauhaus Selectors (02 Primary Material with Real Swatch · 03 Architectural Direction) */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
-              {/* 02 / PRIMARY MATERIAL */}
+            {/* Row 3: 3-Column Studio Selectors (02 Primary Material · 03 Rubio Monocoat Stain & Finish · 04 Architectural Direction) */}
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+              {/* 02 / PRIMARY MATERIAL (NATURAL) */}
               <div className="border border-black rounded-[9px] bg-white overflow-hidden flex flex-col">
                 <label
                   htmlFor={`visualizer-wood-${placement}`}
                   className="flex items-center justify-between gap-2 bg-[#27AAE0] text-black border-b border-black py-2 px-3.5 text-[0.70rem] tracking-cad capitalize font-bold cursor-pointer"
                 >
-                  <span>02 / Primary Material</span>
+                  <span>02 / Primary Material (Natural)</span>
                   {WOOD_SWATCH_META[state.woodSpecies] && (
-                    <span className="inline-flex items-center gap-1.5 text-[0.62rem] tracking-normal normal-case font-medium bg-white/95 px-2 py-0.5 rounded-[5px] border border-black">
+                    <span className="inline-flex items-center gap-1.5 text-[0.60rem] tracking-normal normal-case font-medium bg-white/95 px-2 py-0.5 rounded-[5px] border border-black truncate max-w-[170px]">
                       {WOOD_SWATCH_META[state.woodSpecies].textureUrl ? (
                         <img
                           src={WOOD_SWATCH_META[state.woodSpecies].textureUrl}
@@ -988,7 +1120,7 @@ Concept Image Link: ${imageLink}`;
                           style={{ backgroundColor: WOOD_SWATCH_META[state.woodSpecies].color }}
                         />
                       )}
-                      <span>{WOOD_SWATCH_META[state.woodSpecies].hint}</span>
+                      <span className="truncate">{WOOD_SWATCH_META[state.woodSpecies].hint}</span>
                     </span>
                   )}
                 </label>
@@ -997,11 +1129,11 @@ Concept Image Link: ${imageLink}`;
                   {WOOD_SWATCH_META[state.woodSpecies]?.textureUrl && (
                     <div
                       className="w-[46px] h-[44px] border-r border-black shrink-0 overflow-hidden bg-white"
-                      title={`Linked studio texture swatch: ${state.woodSpecies}`}
+                      title={`Natural studio material swatch: ${state.woodSpecies}`}
                     >
                       <img
                         src={WOOD_SWATCH_META[state.woodSpecies].textureUrl}
-                        alt={`${state.woodSpecies} studio texture swatch`}
+                        alt={`${state.woodSpecies} natural studio texture swatch`}
                         className="w-full h-full object-cover select-none"
                         referrerPolicy="no-referrer"
                       />
@@ -1038,13 +1170,78 @@ Concept Image Link: ${imageLink}`;
                 )}
               </div>
 
-              {/* 03 / ARCHITECTURAL DIRECTION */}
+              {/* 03 / RUBIO MONOCOAT STAIN & FINISH */}
+              <div className="border border-black rounded-[9px] bg-white overflow-hidden flex flex-col">
+                <label
+                  htmlFor={`visualizer-finish-${placement}`}
+                  className="flex items-center justify-between gap-2 bg-[#CBCBCB] text-black border-b border-black py-2 px-3.5 text-[0.70rem] tracking-cad capitalize font-bold cursor-pointer"
+                >
+                  <span>03 / Stain &amp; Finish (Rubio)</span>
+                  {RUBIO_FINISH_META[state.stainFinish] && (
+                    <span className="inline-flex items-center gap-1.5 text-[0.60rem] tracking-normal normal-case font-medium bg-white/95 px-2 py-0.5 rounded-[5px] border border-black truncate max-w-[165px]">
+                      <span
+                        className="w-3 h-3 rounded-[3px] border border-black shrink-0"
+                        style={{ backgroundColor: RUBIO_FINISH_META[state.stainFinish].color }}
+                      />
+                      <span className="truncate">{RUBIO_FINISH_META[state.stainFinish].hint}</span>
+                    </span>
+                  )}
+                </label>
+
+                <div className="flex items-stretch">
+                  <div
+                    className="w-[46px] h-[44px] border-r border-black shrink-0 flex items-center justify-center bg-white"
+                    title={`Rubio Monocoat Oil Plus 2C color chip: ${state.stainFinish}`}
+                  >
+                    <span
+                      className="w-7 h-7 rounded-[5px] border border-black block"
+                      style={{
+                        backgroundColor: RUBIO_FINISH_META[state.stainFinish]?.color || '#D2B589',
+                      }}
+                    />
+                  </div>
+                  <select
+                    id={`visualizer-finish-${placement}`}
+                    value={state.stainFinish}
+                    onChange={(e) =>
+                      onChangeState((prev) => ({ ...prev, stainFinish: e.target.value }))
+                    }
+                    className="w-full h-[44px] bg-white text-black text-[0.86rem] px-3 font-normal focus:outline-none cursor-pointer"
+                  >
+                    {RUBIO_FINISH_GROUPS.map((grp) => (
+                      <optgroup key={grp.group} label={grp.group}>
+                        {grp.options.map((finishOpt) => (
+                          <option key={finishOpt} value={finishOpt}>
+                            {finishOpt === 'Custom Rubio Mix / Stain Finish'
+                              ? 'Custom Rubio Mix / Stain (Enter Own Text)'
+                              : finishOpt}
+                          </option>
+                        ))}
+                      </optgroup>
+                    ))}
+                  </select>
+                </div>
+
+                {state.stainFinish === 'Custom Rubio Mix / Stain Finish' && (
+                  <input
+                    type="text"
+                    value={state.customFinishText}
+                    onChange={(e) =>
+                      onChangeState((prev) => ({ ...prev, customFinishText: e.target.value }))
+                    }
+                    placeholder="Enter custom Rubio Monocoat mix, stain, or sheen..."
+                    className="w-full h-[42px] bg-white text-black text-[0.86rem] px-3.5 border-t border-black/20 font-light focus:outline-none focus:bg-[#CBCBCB]/20 placeholder:text-black/45"
+                  />
+                )}
+              </div>
+
+              {/* 04 / ARCHITECTURAL DIRECTION */}
               <div className="border border-black rounded-[9px] bg-white overflow-hidden flex flex-col">
                 <label
                   htmlFor={`visualizer-style-${placement}`}
                   className="block bg-[#FDCB33] text-black border-b border-black py-2 px-3.5 text-[0.70rem] tracking-cad capitalize font-bold cursor-pointer"
                 >
-                  03 / Architectural Direction
+                  04 / Architectural Direction
                 </label>
                 <select
                   id={`visualizer-style-${placement}`}
@@ -1077,10 +1274,10 @@ Concept Image Link: ${imageLink}`;
               </div>
             </div>
 
-            {/* Row 3B: Full-Width Grouped Multi-Select 04 / SIGNATURE MILLWORK & JOINERY */}
+            {/* Row 3B: Full-Width Grouped Multi-Select 05 / SIGNATURE MILLWORK & JOINERY */}
             <div className="border border-black rounded-[9px] bg-white overflow-hidden">
               <div className="flex flex-wrap items-center justify-between gap-2 bg-[#EF6922] text-black border-b border-black py-2 px-3.5 text-[0.70rem] tracking-cad capitalize font-bold select-none">
-                <span>04 / Signature Millwork &amp; Joinery — Select Any Combination</span>
+                <span>05 / Signature Millwork &amp; Joinery — Select Any Combination</span>
                 <div className="flex items-center gap-2">
                   <span className="bg-white text-black border border-black rounded-[5px] px-2 py-0.5 text-[0.62rem]">
                     {selectedDetailsList.length} SELECTED
@@ -1158,7 +1355,7 @@ Concept Image Link: ${imageLink}`;
                 htmlFor={`visualizer-photo-${placement}`}
                 className="block bg-[#CBCBCB] text-black border-b border-black py-2 px-3.5 text-[0.70rem] tracking-cad capitalize font-bold cursor-pointer"
               >
-                05 / UPLOAD ROOM PHOTO OR HAND SKETCH (OPTIONAL)
+                06 / UPLOAD ROOM PHOTO OR HAND SKETCH (OPTIONAL)
               </label>
               <input
                 id={`visualizer-photo-${placement}`}
