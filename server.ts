@@ -292,17 +292,41 @@ function buildTimberConstraint(woodSpecies: string): string {
   if (key.includes('walnut')) {
     return 'PRIMARY MATERIAL — AMERICAN BLACK WALNUT: Rich, dark chocolate-espresso brown FAS heartwood walnut matching the attached studio material swatch with dramatic dark-chocolate cathedral/straight grain and hand-rubbed satin oil sheen. STRICT COLOR LOCK: Must be unmistakably dark chocolate brown walnut — strictly NOT pale blonde oak, NOT yellow maple, NOT reddish cherry.';
   }
+  if (key.includes('smoked') || key.includes('fumed')) {
+    return 'PRIMARY MATERIAL — SMOKED / FUMED WHITE OAK: Deep, moody warm taupe-brown ammonia-fumed white oak with subtle smoky chocolate undertones, tight straight architectural grain, and a dead-flat matte oil finish.';
+  }
+  if (key.includes('quarter-sawn') || key.includes('quartersawn')) {
+    return 'PRIMARY MATERIAL — QUARTER-SAWN WHITE OAK: Warm honey-wheat quarter-sawn white oak showcasing unmistakable medullary ray fleck ribbons and crisp straight vertical grain with a hand-rubbed satin oil finish.';
+  }
   if (key.includes('white oak') || key.includes('oak')) {
     return 'PRIMARY MATERIAL — RIFT WHITE OAK: Cool, pale raw wheat-straw / light champagne-blonde rift-sawn white oak matching the attached studio material swatch with tight, straight vertical pencil grain and a dead-flat clear matte raw-wood finish. STRICT COLOR LOCK: Must be pale neutral blonde-straw oak — strictly NOT dark brown walnut, NOT orange-red cherry, NOT yellow honey oak.';
   }
   if (key.includes('maple')) {
     return 'PRIMARY MATERIAL — HARD WHITE MAPLE: Very bright, pale creamy ivory-blonde hard sugar maple matching the attached studio material swatch with ultra-smooth, quiet fine grain and clear waterborne matte finish. STRICT COLOR LOCK: Must be light creamy pale blonde wood — strictly NOT dark brown walnut, NOT medium oak, NOT amber cherry.';
   }
+  if (key.includes('cherry')) {
+    return 'PRIMARY MATERIAL — AMERICAN CHERRY: Warm reddish-amber solid American cherry heartwood with fine satiny grain and rich hand-rubbed oil luster. STRICT COLOR LOCK: Warm terracotta-amber cherry — NOT dark espresso walnut, NOT pale blonde maple.';
+  }
   if (key.includes('ebonized') || key.includes('blackened') || key.includes('charred')) {
     return 'PRIMARY MATERIAL — EBONIZED / BLACKENED ASH: Deep matte jet-black stained open-pore solid ash hardwood matching the attached studio material swatch where subtle tactile wood grain texture remains visible under raking light, finished dead-flat matte black. STRICT COLOR LOCK: True matte charcoal-black wood — strictly NOT natural brown or blonde wood.';
   }
-  if (key.includes('hpl') || key.includes('laminate') || key.includes('baltic birch')) {
+  if (key.includes('white ash') || key.includes('ash')) {
+    return 'PRIMARY MATERIAL — NATURAL WHITE ASH: Crisp pale blond solid white ash with bold, sculptural open cathedral wood grain and clear dead-flat matte finish.';
+  }
+  if (key.includes('douglas fir') || key.includes('fir')) {
+    return 'PRIMARY MATERIAL — VERTICAL-GRAIN DOUGLAS FIR: Warm golden-amber old-growth vertical-grain Douglas fir with tight parallel pinstripe architectural grain and clear matte oil finish.';
+  }
+  if (key.includes('hpl') || key.includes('laminate')) {
     return 'PRIMARY MATERIAL — MATTE HPL + EXPOSED BALTIC BIRCH PLY: Smooth ultra-matte architectural warm off-white high-pressure laminate (HPL) cabinet faces matching the attached studio material swatch with clearly visible exposed multi-ply striped pale Baltic Birch plywood edges along every door, panel, and box reveal. STRICT MATERIAL LOCK: Must show smooth velvety matte laminate faces with crisp exposed layered Baltic Birch plywood edges — NOT solid stained timber.';
+  }
+  if (key.includes('baltic birch')) {
+    return 'PRIMARY MATERIAL — NATURAL BALTIC BIRCH PLYWOOD: Pale satin rotary-cut Finnish Baltic Birch plywood faces paired with crisp, exposed 13-ply striped laminated edges along every door, shelf, and miter reveal.';
+  }
+  if (key.includes('steel') || key.includes('aluminum')) {
+    return 'PRIMARY MATERIAL — BRUSHED STEEL / ALUMINUM + HARDWOOD: Precision-welded brushed architectural steel or anodized aluminum structural framing paired with warm solid hardwood casework and satin oil finish.';
+  }
+  if (key.includes('stone') || key.includes('travertine')) {
+    return 'PRIMARY MATERIAL — HONED STONE / TRAVERTINE + HARDWOOD: Thick architectural honed natural travertine or limestone slab top and plinth paired with warm solid hardwood millwork below.';
   }
   return `PRIMARY MATERIAL — ${woodSpecies.toUpperCase()}: Authentic architectural-grade ${woodSpecies} with unmistakable true-to-species color, continuous matched grain, and hand-rubbed satin finish.`;
 }
@@ -313,11 +337,26 @@ function buildTimberConstraint(woodSpecies: string): string {
 function buildSingleDetailConstraint(detail: string): string {
   const key = detail.trim().toLowerCase();
   if (!key || key === 'clean architectural millwork') return '';
-  if (key.includes('full overlay')) {
-    return 'DOOR CONSTRUCTION — FULL OVERLAY SLAB DOORS: Completely frameless full-overlay flat slab doors and drawer fronts covering the entire front face edge-to-edge with ZERO visible face frame and razor-sharp uniform 1/16-inch black shadow reveals between panels.';
+  if (key.includes('full-overlay') || key.includes('full overlay')) {
+    return 'DOOR CONSTRUCTION — FULL-OVERLAY SLAB DOORS: Completely frameless full-overlay flat slab doors and drawer fronts covering the entire front face edge-to-edge with ZERO visible face frame and razor-sharp uniform 1/16-inch black shadow reveals between panels.';
   }
   if (key.includes('flush inset')) {
     return 'DOOR CONSTRUCTION — FLUSH INSET FRAME: Every cabinet door and drawer front sits recessed completely flush INSIDE a clearly visible solid 3/4-inch hardwood outer face frame (stiles and rails framing every opening) with crisp uniform 1/16-inch perimeter shadow gaps.';
+  }
+  if (key.includes('shaker')) {
+    return 'DOOR CONSTRUCTION — SHAKER RAIL & STILE: Classic architectural Shaker five-piece doors and drawer fronts with crisp 2-1/4-inch flat hardwood stiles and rails framing recessed flat center panels with sharp 90-degree inner step profiles.';
+  }
+  if (key.includes('bypass') || key.includes('shoji')) {
+    return 'DOOR MECHANISM — SLIDING BYPASS / SHOJI DOORS: Precision-milled double-track sliding hardwood bypass doors gliding smoothly past one another in recessed top and bottom wooden tracks, with one door slid partly open.';
+  }
+  if (key.includes('glass')) {
+    return 'DOOR INSERTS — FLUTED / REEDED GLASS FRONTS: Slim solid hardwood door frames inlaid with translucent vertical reeded / fluted architectural glass panes softly diffusing the interior shelving behind them.';
+  }
+  if (key.includes('cane') || key.includes('perforated')) {
+    return 'DOOR INSERTS — WOVEN CANE / PERFORATED METAL INSERTS: Solid hardwood cabinet door frames inlaid with natural woven rattan cane webbing or architectural perforated blackened metal panels for breathable acoustic and visual texture.';
+  }
+  if (key.includes('drop-front') || key.includes('lift-up')) {
+    return 'DOOR MECHANISM — DROP-FRONT / LIFT-UP DOORS: Horizontal-format cabinet doors engineered with concealed brass stay hinges or overhead lift-up hardware, showing one flap door opened to reveal a fitted bar or media interior.';
   }
   if (key.includes('pocket') || key.includes('retracting')) {
     return 'DOOR MECHANISM — RETRACTING POCKET DOORS: Tall solid hardwood doors slid partway back into concealed vertical side pockets along the left and right edges of the cabinet, clearly showcasing the fitted hardwood interior inside.';
@@ -331,8 +370,35 @@ function buildSingleDetailConstraint(detail: string): string {
   if (key.includes('fluted') || key.includes('reeded')) {
     return 'SURFACE TEXTURE — DEEP FLUTED / REEDED FACES: Cabinet door and drawer faces are covered edge-to-edge in bold, deep, CNC-carved semicircular vertical wood flutes/reeds casting crisp parallel vertical shadows across the elevation — strictly NOT flat smooth slab doors.';
   }
+  if (key.includes('bookmatched')) {
+    return 'GRAIN MATCHING — CONTINUOUS BOOKMATCHED GRAIN: Continuous uninterrupted bookmatched hardwood grain flowing seamlessly across every adjacent door and drawer front in perfect mirrored symmetry.';
+  }
+  if (key.includes('slatted') || key.includes('louvered')) {
+    return 'SURFACE TEXTURE — SLATTED / LOUVERED WOOD PANELS: Precision-spaced vertical solid hardwood slats backed by dark acoustic felt, casting rhythmic parallel shadow lines across the cabinet elevation.';
+  }
+  if (key.includes('scalloped') || key.includes('carved')) {
+    return 'SURFACE TEXTURE — SCALLOPED / CARVED RELIEF: Sculptural CNC-carved concave scalloped flutes and tactile geometric relief milled directly into thick solid hardwood fronts.';
+  }
+  if (key.includes('radiused') || key.includes('bullnose')) {
+    return 'EDGE PROFILING — SOFT RADIUSED / BULLNOSE EDGES: Generously softened bullnose and quarter-round radiused solid hardwood edges and curved outer corners catching warm highlights along every perimeter.';
+  }
+  if (key.includes('shadow-line') || key.includes('negative reveal')) {
+    return 'ARCHITECTURAL REVEALS — SHADOW-LINE NEGATIVE REVEALS: Crisp recessed 1/4-inch blackened shadow-line negative reveals separating the floating top slab, cabinet casework, and recessed plinth toe-kick.';
+  }
   if (key.includes('dovetail')) {
     return 'DRAWER JOINERY — EXPOSED DOVETAIL DRAWERS: Show one solid wood drawer pulled partway open (about 6 inches) so precision interlocking angled dovetail joints along the solid hardwood drawer side are prominently visible in the photograph.';
+  }
+  if (key.includes('through-tenon') || key.includes('wedged')) {
+    return 'STRUCTURAL JOINERY — THROUGH-TENON / WEDGED JOINERY: Exposed solid hardwood mortise-and-tenon joints protruding cleanly through outer case sides or trestle legs, locked with contrasting hand-fitted hardwood wedges.';
+  }
+  if (key.includes('finger')) {
+    return 'CORNER JOINERY — EXPOSED BOX FINGER-JOINTS: Prominent, unmistakably visible interlocking 3/4-inch square box finger-joints wrapping the outer case corners with alternating contrasting end-grain blocks as the signature architectural detail.';
+  }
+  if (key.includes('waterfall')) {
+    return 'CASE CORNERS — 45° WATERFALL MITERS: Continuous unbroken wood grain flowing seamlessly across the horizontal top and wrapping directly over razor-sharp 45-degree mitered waterfall corners straight down both vertical side panels.';
+  }
+  if (key.includes('finger-pull') || key.includes('routing')) {
+    return 'HARDWARE — INTEGRATED FINGER-PULL ROUTING: Clean CNC-milled recessed bevel finger-pull grooves or integrated sculpted wood pill cutouts routed directly into the top edge of doors and drawers — zero protruding metal handles.';
   }
   if (key.includes('push-to-open') || key.includes('handleless') || key.includes('touch latch')) {
     return 'HARDWARE — HANDLELESS PUSH-TO-OPEN (ZERO HARDWARE): Completely clean, unbroken door and drawer faces with ZERO knobs, ZERO pulls, ZERO metal handles, and ZERO finger-pull cutouts anywhere on the entire piece.';
@@ -340,14 +406,23 @@ function buildSingleDetailConstraint(detail: string): string {
   if (key.includes('turned hardwood pulls') || key.includes('turned')) {
     return 'HARDWARE — TURNED HARDWOOD PULLS: Prominent, tactile solid hardwood lathe-turned cylindrical wood pulls mounted cleanly on every door and drawer front. STRICT EXCLUSION: ZERO metal, brass, or black iron hardware pulls.';
   }
+  if (key.includes('brass')) {
+    return 'HARDWARE — UNLACQUERED BRASS HARDWARE: Refined solid unlacquered brushed brass architectural edge pulls, knobs, or bar rails with warm satin patina mounted cleanly on doors and drawers.';
+  }
+  if (key.includes('matte black')) {
+    return 'HARDWARE — MATTE BLACK ARCHITECTURAL PULLS: Crisp, ultra-slim powder-coated matte black milled aluminum or blackened steel linear edge pulls aligned uniformly across every door and drawer.';
+  }
+  if (key.includes('stainless') || key.includes('nickel')) {
+    return 'HARDWARE — BRUSHED STAINLESS / NICKEL PULLS: Precision-machined brushed stainless steel or satin nickel cylindrical bar pulls and architectural hardware with cool metallic sheen.';
+  }
+  if (key.includes('puck')) {
+    return 'LIGHTING — WARM INTERIOR DISPLAY PUCK LIGHTS: Recessed warm 2700K architectural LED puck spotlights milled flush into the upper soffits of display niches, casting soft pools of gallery light downward onto shelving.';
+  }
   if (key.includes('led')) {
-    return 'LIGHTING — RECESSED 2700K LED LIGHTING: Glowing recessed warm 2700K linear LED light strips milled flush into the underside of upper shelves and cabinet bays, casting a clearly visible warm golden light graze downward across the hardwood back panel.';
+    return 'LIGHTING — RECESSED 2700K LED STRIP LIGHTING: Glowing recessed warm 2700K linear LED light strips milled flush into the underside of upper shelves and cabinet bays, casting a clearly visible warm golden light graze downward across the hardwood back panel.';
   }
-  if (key.includes('waterfall')) {
-    return 'CASE CORNERS — 45° WATERFALL MITERS: Continuous unbroken wood grain flowing seamlessly across the horizontal top and wrapping directly over razor-sharp 45-degree mitered waterfall corners straight down both vertical side panels.';
-  }
-  if (key.includes('finger') || key.includes('tenon')) {
-    return 'CORNER JOINERY — EXPOSED BOX FINGER-JOINTS: Prominent, unmistakably visible interlocking 3/4-inch square box finger-joints wrapping the outer case corners with alternating contrasting end-grain blocks as the signature architectural detail.';
+  if (key.includes('soft-close') || key.includes('undermount')) {
+    return 'HARDWARE — CONCEALED SOFT-CLOSE UNDERMOUNTS: Precision architectural European concealed undermount drawer slides and hidden soft-close cup hinges keeping all interior mechanics completely invisible.';
   }
   return `CUSTOM MILLWORK DETAIL: Prominently feature "${detail.trim()}" executed with +/- 1/32-inch cabinetmaker precision so it is immediately unmistakable in the visual.`;
 }
@@ -377,19 +452,43 @@ function buildJoineryDetailConstraint(addedDetails: string): string {
  */
 function buildStyleConstraint(designStyle: string): string {
   const key = designStyle.trim().toLowerCase();
-  if (key.includes('bauhaus')) {
-    return 'ARCHITECTURAL DIRECTION — BAUHAUS & COLOR-BLOCKED: Disciplined asymmetrical Bauhaus geometric grid divisions pairing the selected primary material with bold, unmistakable solid-color matte drawer fronts or accent bays in Bauhaus Orange (#EF6922), Fabrication Blue (#27AAE0), and Golden Yellow (#FDCB33). Must clearly display geometric Bauhaus color-blocking integrated into the woodwork.';
+  if (key.includes('japandi') || key.includes('wabi')) {
+    return 'ARCHITECTURAL DIRECTION — JAPANDI / WABI-SABI: Serene fusion of Japanese joinery restraint and Scandinavian warmth — low grounded proportions, airy slatted/open balance, exposed mortise-and-tenon honesty, tactile matte natural wood finish, and calm negative space.';
   }
-  if (key.includes('minimalist') || key.includes('contemporary')) {
+  if (key.includes('scandinavian')) {
+    return 'ARCHITECTURAL DIRECTION — SCANDINAVIAN CRAFT: Light, honest Nordic cabinetmaking with slender softly tapered legs, crisp chamfered edges, warm natural timber tones, functional clean proportions, and quiet humanist ergonomics.';
+  }
+  if (key.includes('shaker') || key.includes('neo-traditional')) {
+    return 'ARCHITECTURAL DIRECTION — SHAKER / NEO-TRADITIONAL: Timeless architectural proportion combining crisp flush-inset face frames, refined rail-and-stile doors, clean cove or square crown transitions, and disciplined functional symmetry without ornate scrollwork.';
+  }
+  if (key.includes('brutalist') || key.includes('monolithic')) {
+    return 'ARCHITECTURAL DIRECTION — WARM BRUTALIST / MONOLITHIC: Bold, weighty architectural massing with thick 2-inch solid timber slabs, deep recessed shadow reveals, dramatic cantilevered blocks, and monolithic gallery presence.';
+  }
+  if (key.includes('modernist') || key.includes('international')) {
+    return 'ARCHITECTURAL DIRECTION — MODERNIST / INTERNATIONAL: Pure rectilinear architectural grid geometry, floating cantilevered volumes, disciplined mathematical module ratios, and refined material honesty.';
+  }
+  if (key.includes('industrial')) {
+    return 'ARCHITECTURAL DIRECTION — INDUSTRIAL ARCHITECTURAL: Honest raw-refined pairing of heavy solid timber, blackened or brushed architectural steel framing, crisp exposed structural logic, and studio-loft precision.';
+  }
+  if (key.includes('craftsman') || key.includes('arts & crafts')) {
+    return 'ARCHITECTURAL DIRECTION — CRAFTSMAN / ARTS & CRAFTS: Honest American heirloom woodworking featuring visible structural corbels, proud through-tenon joinery, substantial vertical stiles, and warm quarter-sawn timber character.';
+  }
+  if (key.includes('organic modern')) {
+    return 'ARCHITECTURAL DIRECTION — ORGANIC MODERN: Softly sculpted architectural curves, tactile natural materials, warm neutral palette, gently rounded profiles, and seamless flow between geometry and natural wood grain.';
+  }
+  if (key.includes('contemporary luxury')) {
+    return 'ARCHITECTURAL DIRECTION — CONTEMPORARY LUXURY: Bespoke architectural millwork at gallery-residence level — bookmatched veneers, subtle warm metallic brass accents, integrated 2700K architectural lighting, and razor-sharp shadow reveals.';
+  }
+  if (key.includes('minimalist')) {
     return 'ARCHITECTURAL DIRECTION — ARCHITECTURAL MINIMALIST: Ultra-clean monolithic architectural geometry with razor-sharp 90-degree edges, completely flat uninterrupted planes, flush recessed shadow toe-kick, zero applied molding, zero decorative trim, and strict grid alignment.';
   }
-  if (key.includes('sculptural') || key.includes('radiused') || key.includes('art deco')) {
+  if (key.includes('sculptural') || key.includes('radiused')) {
     return 'ARCHITECTURAL DIRECTION — SCULPTURAL & RADIUSED: Bold sweeping curved ends, generous radiused outer case corners, flowing sculptural transitions, and architectural plinth balance with zero harsh boxy corners.';
   }
   if (key.includes('mid-century')) {
-    return 'ARCHITECTURAL DIRECTION — MID-CENTURY LOW-SLUNG: Authentic 1950s/60s Mid-Century horizontal proportions with clean low-slung casework, slender tapered or gently splayed solid hardwood legs (or recessed shadow plinth), crisp chamfered outer edges, and unbroken horizontal grain matching.';
+    return 'ARCHITECTURAL DIRECTION — MID-CENTURY MODERN: Authentic 1950s/60s Mid-Century horizontal proportions with clean low-slung casework, slender tapered or gently splayed solid hardwood legs (or recessed shadow plinth), crisp chamfered outer edges, and unbroken horizontal grain matching.';
   }
-  if (key.includes('modular') || key.includes('structural') || key.includes('industrial')) {
+  if (key.includes('modular') || key.includes('structural')) {
     return 'ARCHITECTURAL DIRECTION — MODULAR & STRUCTURAL: Honest architectural system design showcasing a disciplined modular grid rhythm, cantilevered shelves or suspended volumes, clear structural joinery logic, and refined workshop precision.';
   }
   return `ARCHITECTURAL DIRECTION — ${designStyle.toUpperCase()}: Faithfully express unmistakable ${designStyle} proportions, silhouette, edge profiles, and structural detailing throughout the entire piece.`;

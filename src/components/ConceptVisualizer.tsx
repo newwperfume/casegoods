@@ -158,9 +158,17 @@ interface ConceptVisualizerProps {
 const WOOD_OPTIONS = [
   'American Black Walnut',
   'Rift White Oak',
+  'Quarter-Sawn White Oak',
+  'Smoked / Fumed White Oak',
   'Hard White Maple',
+  'American Cherry',
+  'Natural White Ash',
   'Ebonized / Blackened Ash',
+  'Vertical-Grain Douglas Fir',
+  'Natural Baltic Birch Plywood',
   'Matte HPL + Exposed Baltic Birch Ply',
+  'Brushed Steel / Aluminum + Hardwood',
+  'Honed Stone / Travertine + Hardwood',
   'Custom / Exotic Material',
 ];
 
@@ -178,20 +186,52 @@ const WOOD_SWATCH_META: Record<
     hint: 'Pale raw wheat-straw',
     textureUrl: '/assets/textures/rift-white-oak.jpg',
   },
+  'Quarter-Sawn White Oak': {
+    color: '#BFA582',
+    hint: 'Medullary ray fleck & straight grain',
+  },
+  'Smoked / Fumed White Oak': {
+    color: '#5E4E42',
+    hint: 'Deep warm taupe-brown fumed oak',
+  },
   'Hard White Maple': {
     color: '#E8D8BE',
     hint: 'Bright creamy blonde',
     textureUrl: '/assets/textures/hard-white-maple.jpg',
+  },
+  'American Cherry': {
+    color: '#A65E3E',
+    hint: 'Warm reddish-amber satin patina',
+  },
+  'Natural White Ash': {
+    color: '#DECBA8',
+    hint: 'Crisp blond open cathedral grain',
   },
   'Ebonized / Blackened Ash': {
     color: '#1E1E1E',
     hint: 'Matte jet-black open grain',
     textureUrl: '/assets/textures/ebonized-blackened-ash.jpg',
   },
+  'Vertical-Grain Douglas Fir': {
+    color: '#C98C5B',
+    hint: 'Tight straight warm amber grain',
+  },
+  'Natural Baltic Birch Plywood': {
+    color: '#E2CFAF',
+    hint: 'Pale satin birch + exposed ply edges',
+  },
   'Matte HPL + Exposed Baltic Birch Ply': {
     color: '#E5E1D8',
     hint: 'Matte laminate + ply edges',
     textureUrl: '/assets/textures/matte-hpl-baltic-birch.jpg',
+  },
+  'Brushed Steel / Aluminum + Hardwood': {
+    color: '#7A7F85',
+    hint: 'Architectural metal + solid timber',
+  },
+  'Honed Stone / Travertine + Hardwood': {
+    color: '#D8D0C3',
+    hint: 'Natural honed stone + solid timber',
   },
   'Custom / Exotic Material': {
     color: '#EF6922',
@@ -200,11 +240,19 @@ const WOOD_SWATCH_META: Record<
 };
 
 const DESIGN_STYLE_OPTIONS = [
-  'Bauhaus & Color-Blocked',
   'Architectural Minimalist',
+  'Mid-Century Modern',
+  'Japandi / Wabi-Sabi',
+  'Scandinavian Craft',
   'Sculptural & Radiused',
-  'Mid-Century Low-Slung',
+  'Shaker / Neo-Traditional',
+  'Warm Brutalist / Monolithic',
   'Modular & Structural',
+  'Modernist / International',
+  'Industrial Architectural',
+  'Craftsman / Arts & Crafts',
+  'Contemporary Luxury',
+  'Organic Modern',
   'Custom Direction',
 ];
 
@@ -215,6 +263,12 @@ const ADDED_DETAILS_GROUPS: { group: string; options: string[] }[] = [
       'Curved Sliding Tambour',
       'Retracting Pocket Doors',
       'Flush Inset Frame',
+      'Full-Overlay Slab Doors',
+      'Shaker Rail & Stile',
+      'Sliding Bypass / Shoji Doors',
+      'Fluted / Reeded Glass Fronts',
+      'Woven Cane / Perforated Metal Inserts',
+      'Drop-Front / Lift-Up Doors',
       'Open Architectural Shelving',
     ],
   },
@@ -222,24 +276,36 @@ const ADDED_DETAILS_GROUPS: { group: string; options: string[] }[] = [
     group: 'Texture & Joinery',
     options: [
       'Deep Fluted / Reeded Faces',
-      'Exposed Box Finger-Joints',
-      'Exposed Dovetail Drawers',
+      'Continuous Bookmatched Grain',
       '45° Waterfall Miters',
+      'Exposed Dovetail Drawers',
+      'Exposed Box Finger-Joints',
+      'Through-Tenon / Wedged Joinery',
+      'Slatted / Louvered Wood Panels',
+      'Scalloped / Carved Relief',
+      'Soft Radiused / Bullnose Edges',
+      'Shadow-Line Negative Reveals',
     ],
   },
   {
     group: 'Hardware & Lighting',
     options: [
-      'Turned Hardwood Pulls',
+      'Integrated Finger-Pull Routing',
       'Handleless Push-to-Open',
-      'Recessed 2700K LED Lighting',
+      'Turned Hardwood Pulls',
+      'Unlacquered Brass Hardware',
+      'Matte Black Architectural Pulls',
+      'Brushed Stainless / Nickel Pulls',
+      'Recessed 2700K LED Strip Lighting',
+      'Warm Interior Display Puck Lights',
+      'Concealed Soft-Close Undermounts',
       'Custom Detail',
     ],
   },
 ];
 
 /**
- * Mutually exclusive detail groups so the user never sends contradictory instructions to Gemini.
+ * Mutually exclusive detail groups so the user never sends contradictory instructions to the renderer.
  */
 const EXCLUSIVE_DETAIL_GROUPS: string[][] = [
   [
@@ -247,23 +313,33 @@ const EXCLUSIVE_DETAIL_GROUPS: string[][] = [
     'Curved Sliding Tambour',
     'Retracting Pocket Doors',
     'Flush Inset Frame',
+    'Full-Overlay Slab Doors',
+    'Shaker Rail & Stile',
+    'Sliding Bypass / Shoji Doors',
   ],
-  ['Handleless Push-to-Open', 'Turned Hardwood Pulls'],
+  [
+    'Handleless Push-to-Open',
+    'Integrated Finger-Pull Routing',
+    'Turned Hardwood Pulls',
+    'Unlacquered Brass Hardware',
+    'Matte Black Architectural Pulls',
+    'Brushed Stainless / Nickel Pulls',
+  ],
 ];
 
-const MAX_SELECTED_DETAILS = 3;
+const MAX_SELECTED_DETAILS = 4;
 
 /**
- * 4 Signature Casegoods Project Concept Templates
+ * 6 Signature Casegoods Project Concept Templates
  */
 const QUICK_IDEA_PRESETS = [
   {
     label: '01 / SCULPTURAL WET BAR',
     prompt:
-      'A curved, freestanding wet bar island with wraparound fluted tambour paneling, a cantilevered solid-wood bartop, hidden bottle storage, and unexpected Bauhaus color-blocked interior drawers.',
+      'A curved, freestanding wet bar island with wraparound fluted tambour paneling, a cantilevered solid-wood bartop, hidden bottle storage, and an unlacquered brass bar rail.',
     wood: 'Rift White Oak',
     style: 'Sculptural & Radiused',
-    details: 'Curved Sliding Tambour + Recessed 2700K LED Lighting',
+    details: 'Curved Sliding Tambour + Unlacquered Brass Hardware + Recessed 2700K LED Strip Lighting',
   },
   {
     label: '02 / MODULAR MORTISE WALL',
@@ -271,16 +347,16 @@ const QUICK_IDEA_PRESETS = [
       'A floor-to-ceiling architectural peg-and-mortise hardwood wall system with reconfigurable cantilevered shelves, a drop-down writing desk, hidden cable channels, and suspended credenza modules.',
     wood: 'Hard White Maple',
     style: 'Modular & Structural',
-    details: 'Exposed Box Finger-Joints + Open Architectural Shelving',
+    details: 'Open Architectural Shelving + Exposed Box Finger-Joints + Shadow-Line Negative Reveals',
   },
   {
     label: '03 / HI-FI LISTENING CONSOLE',
     prompt:
       'A statement audiophile credenza engineered for a turntable, tube amp, and vinyl archive—featuring deep-fluted solid walnut doors, acoustic slatted speaker bays, exposed box-jointed corners, and lathe-turned hardwood pulls.',
     wood: 'American Black Walnut',
-    style: 'Mid-Century Low-Slung',
+    style: 'Mid-Century Modern',
     details:
-      'Deep Fluted / Reeded Faces + Exposed Box Finger-Joints + Turned Hardwood Pulls',
+      'Deep Fluted / Reeded Faces + Slatted / Louvered Wood Panels + Turned Hardwood Pulls',
   },
   {
     label: '04 / HIDDEN-FUNCTION BUILT-IN',
@@ -289,7 +365,25 @@ const QUICK_IDEA_PRESETS = [
     wood: 'Ebonized / Blackened Ash',
     style: 'Architectural Minimalist',
     details:
-      'Retracting Pocket Doors + Recessed 2700K LED Lighting + Handleless Push-to-Open',
+      'Retracting Pocket Doors + Recessed 2700K LED Strip Lighting + Handleless Push-to-Open',
+  },
+  {
+    label: '05 / HEIRLOOM DINING TABLE',
+    prompt:
+      'An architectural 10-foot dining table crafted from thick bookmatched planks with exposed wedged through-tenon trestle legs, soft bullnose edge profiling, and a hand-rubbed satin oil finish.',
+    wood: 'Quarter-Sawn White Oak',
+    style: 'Japandi / Wabi-Sabi',
+    details:
+      'Continuous Bookmatched Grain + Through-Tenon / Wedged Joinery + Soft Radiused / Bullnose Edges',
+  },
+  {
+    label: '06 / ARCHITECTURAL KITCHEN ISLAND',
+    prompt:
+      'A monolithic chef kitchen island pairing a honed travertine waterfall counter over warm smoked oak cabinetry, flush inset drawers with exposed dovetails, and unlacquered brass pulls.',
+    wood: 'Smoked / Fumed White Oak',
+    style: 'Contemporary Luxury',
+    details:
+      'Flush Inset Frame + Exposed Dovetail Drawers + Unlacquered Brass Hardware',
   },
 ];
 
@@ -852,12 +946,12 @@ Concept Image Link: ${imageLink}`;
 
           {/* Full-Width Customization Workbench + Full-Width Concept Preview Stage Below */}
           <div className="w-full space-y-5 text-left">
-            {/* Row 1: 4 Signature Quick Concept Templates (Full-Width 4-Column Strip) */}
+            {/* Row 1: 6 Signature Quick Concept Templates (Full-Width 3-Column Strip) */}
             <div className="space-y-2">
               <span className="block text-[0.68rem] tracking-cad capitalize font-medium text-black">
-                QUICK CONCEPT TEMPLATES (4 SIGNATURE STARTING IDEAS):
+                QUICK CONCEPT TEMPLATES (6 SIGNATURE STARTING IDEAS):
               </span>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                 {QUICK_IDEA_PRESETS.map((preset) => (
                   <button
                     key={preset.label}
@@ -1026,15 +1120,17 @@ Concept Image Link: ${imageLink}`;
                 role="group"
                 aria-label="Signature millwork and joinery details"
               >
-                {ADDED_DETAILS_GROUPS.map((section) => (
+                {ADDED_DETAILS_GROUPS.map((section, idx) => (
                   <div
                     key={section.group}
-                    className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3"
+                    className={`flex flex-col sm:flex-row sm:items-start gap-2 sm:gap-3 ${
+                      idx > 0 ? 'pt-3 border-t border-black/15' : ''
+                    }`}
                   >
-                    <span className="text-[0.62rem] tracking-cad capitalize font-medium text-black/70 sm:w-[148px] shrink-0">
+                    <span className="text-[0.64rem] tracking-cad capitalize font-semibold text-black/75 sm:w-[148px] sm:pt-1.5 shrink-0">
                       {section.group}
                     </span>
-                    <div className="flex flex-wrap gap-2">
+                    <div className="flex flex-wrap gap-1.5">
                       {section.options.map((detailOpt) => {
                         const isSelected = selectedDetailsList.includes(detailOpt);
                         return (
@@ -1043,7 +1139,7 @@ Concept Image Link: ${imageLink}`;
                             type="button"
                             aria-pressed={isSelected}
                             onClick={() => toggleAddedDetail(detailOpt)}
-                            className={`px-3 py-1.5 rounded-[7px] border border-black text-[0.76rem] transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
+                            className={`px-2.5 py-1.5 rounded-[7px] border border-black text-[0.74rem] transition-colors cursor-pointer inline-flex items-center gap-1.5 ${
                               isSelected
                                 ? 'bg-[#EF6922] text-black font-medium'
                                 : 'bg-white text-black hover:bg-[#CBCBCB]/60 font-light'

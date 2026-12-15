@@ -276,7 +276,7 @@ export const ProposedStudio: React.FC = () => {
     visualStyle: 'render-3d',
     woodSpecies: 'American Black Walnut',
     customWoodText: '',
-    designStyle: 'Bauhaus & Color-Blocked',
+    designStyle: 'Architectural Minimalist',
     customStyleText: '',
     addedDetails: 'Exposed Box Finger-Joints',
     customDetailsText: '',
