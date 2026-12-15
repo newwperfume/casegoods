@@ -305,31 +305,6 @@ const ADDED_DETAILS_GROUPS: { group: string; options: string[] }[] = [
 ];
 
 /**
- * Mutually exclusive detail groups so the user never sends contradictory instructions to the renderer.
- */
-const EXCLUSIVE_DETAIL_GROUPS: string[][] = [
-  [
-    'Open Architectural Shelving',
-    'Curved Sliding Tambour',
-    'Retracting Pocket Doors',
-    'Flush Inset Frame',
-    'Full-Overlay Slab Doors',
-    'Shaker Rail & Stile',
-    'Sliding Bypass / Shoji Doors',
-  ],
-  [
-    'Handleless Push-to-Open',
-    'Integrated Finger-Pull Routing',
-    'Turned Hardwood Pulls',
-    'Unlacquered Brass Hardware',
-    'Matte Black Architectural Pulls',
-    'Brushed Stainless / Nickel Pulls',
-  ],
-];
-
-const MAX_SELECTED_DETAILS = 4;
-
-/**
  * 6 Signature Casegoods Project Concept Templates
  */
 const QUICK_IDEA_PRESETS = [
@@ -456,23 +431,11 @@ export const ConceptVisualizer: React.FC<ConceptVisualizerProps> = ({
         };
       }
 
-      // Remove any mutually exclusive option from the same group
-      let filtered = [...current];
-      for (const group of EXCLUSIVE_DETAIL_GROUPS) {
-        if (group.includes(detailOpt)) {
-          filtered = filtered.filter((d) => !group.includes(d));
-        }
-      }
-
-      // Cap at MAX_SELECTED_DETAILS (dropping the oldest selected if already at max)
-      if (filtered.length >= MAX_SELECTED_DETAILS) {
-        filtered = filtered.slice(filtered.length - (MAX_SELECTED_DETAILS - 1));
-      }
-      filtered.push(detailOpt);
+      const next = [...current, detailOpt];
 
       return {
         ...prev,
-        addedDetails: filtered.join(' + '),
+        addedDetails: next.join(' + '),
       };
     });
   };
@@ -1109,10 +1072,23 @@ Concept Image Link: ${imageLink}`;
             {/* Row 3B: Full-Width Grouped Multi-Select 04 / SIGNATURE MILLWORK & JOINERY */}
             <div className="border border-black rounded-[9px] bg-white overflow-hidden">
               <div className="flex flex-wrap items-center justify-between gap-2 bg-[#EF6922] text-black border-b border-black py-2 px-3.5 text-[0.70rem] tracking-cad capitalize font-bold select-none">
-                <span>04 / Signature Millwork &amp; Joinery — Pick Up To {MAX_SELECTED_DETAILS}</span>
-                <span className="bg-white text-black border border-black rounded-[5px] px-2 py-0.5 text-[0.62rem]">
-                  {selectedDetailsList.length} / {MAX_SELECTED_DETAILS} SELECTED
-                </span>
+                <span>04 / Signature Millwork &amp; Joinery — Select Any Combination</span>
+                <div className="flex items-center gap-2">
+                  <span className="bg-white text-black border border-black rounded-[5px] px-2 py-0.5 text-[0.62rem]">
+                    {selectedDetailsList.length} SELECTED
+                  </span>
+                  {selectedDetailsList.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        onChangeState((prev) => ({ ...prev, addedDetails: '', customDetailsText: '' }))
+                      }
+                      className="bg-black text-white hover:bg-white hover:text-black border border-black rounded-[5px] px-2 py-0.5 text-[0.62rem] transition-colors cursor-pointer"
+                    >
+                      Clear All
+                    </button>
+                  )}
+                </div>
               </div>
 
               <div
