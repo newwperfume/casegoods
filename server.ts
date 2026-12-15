@@ -244,19 +244,52 @@ function resolveMaterialTextureFile(woodSpecies: string): { filename: string; la
   if (key.includes('walnut')) {
     return { filename: 'american-black-walnut.jpg', label: 'American Black Walnut' };
   }
+  if (key.includes('smoked') || key.includes('fumed')) {
+    return { filename: 'smoked-fumed-white-oak.jpg', label: 'Smoked / Fumed White Oak' };
+  }
+  if (key.includes('quarter-sawn') || key.includes('quartersawn')) {
+    return { filename: 'quarter-sawn-white-oak.jpg', label: 'Quarter-Sawn White Oak' };
+  }
   if (key.includes('white oak') || key.includes('oak')) {
     return { filename: 'rift-white-oak.jpg', label: 'Rift White Oak' };
   }
   if (key.includes('maple')) {
     return { filename: 'hard-white-maple.jpg', label: 'Hard White Maple' };
   }
-  if (key.includes('ebonized') || key.includes('blackened') || key.includes('ash')) {
+  if (key.includes('cherry')) {
+    return { filename: 'american-cherry.jpg', label: 'American Cherry' };
+  }
+  if (key.includes('ebonized') || key.includes('blackened') || key.includes('charred')) {
     return { filename: 'ebonized-blackened-ash.jpg', label: 'Ebonized / Blackened Ash' };
   }
-  if (key.includes('hpl') || key.includes('laminate') || key.includes('baltic birch')) {
+  if (key.includes('white ash') || key.includes('ash')) {
+    return { filename: 'natural-white-ash.jpg', label: 'Natural White Ash' };
+  }
+  if (key.includes('douglas fir') || key.includes('fir')) {
+    return { filename: 'vertical-grain-douglas-fir.jpg', label: 'Vertical-Grain Douglas Fir' };
+  }
+  if (key.includes('hpl') || key.includes('laminate')) {
     return {
       filename: 'matte-hpl-baltic-birch.jpg',
       label: 'Matte HPL + Exposed Baltic Birch Ply',
+    };
+  }
+  if (key.includes('baltic birch')) {
+    return {
+      filename: 'natural-baltic-birch-plywood.jpg',
+      label: 'Natural Baltic Birch Plywood',
+    };
+  }
+  if (key.includes('steel') || key.includes('aluminum')) {
+    return {
+      filename: 'brushed-steel-aluminum-hardwood.jpg',
+      label: 'Brushed Steel / Aluminum + Hardwood',
+    };
+  }
+  if (key.includes('stone') || key.includes('travertine')) {
+    return {
+      filename: 'honed-stone-travertine-hardwood.jpg',
+      label: 'Honed Stone / Travertine + Hardwood',
     };
   }
   return null;

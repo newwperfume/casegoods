@@ -189,10 +189,12 @@ const WOOD_SWATCH_META: Record<
   'Quarter-Sawn White Oak': {
     color: '#BFA582',
     hint: 'Medullary ray fleck & straight grain',
+    textureUrl: '/assets/textures/quarter-sawn-white-oak.jpg',
   },
   'Smoked / Fumed White Oak': {
     color: '#5E4E42',
     hint: 'Deep warm taupe-brown fumed oak',
+    textureUrl: '/assets/textures/smoked-fumed-white-oak.jpg',
   },
   'Hard White Maple': {
     color: '#E8D8BE',
@@ -202,10 +204,12 @@ const WOOD_SWATCH_META: Record<
   'American Cherry': {
     color: '#A65E3E',
     hint: 'Warm reddish-amber satin patina',
+    textureUrl: '/assets/textures/american-cherry.jpg',
   },
   'Natural White Ash': {
     color: '#DECBA8',
     hint: 'Crisp blond open cathedral grain',
+    textureUrl: '/assets/textures/natural-white-ash.jpg',
   },
   'Ebonized / Blackened Ash': {
     color: '#1E1E1E',
@@ -215,10 +219,12 @@ const WOOD_SWATCH_META: Record<
   'Vertical-Grain Douglas Fir': {
     color: '#C98C5B',
     hint: 'Tight straight warm amber grain',
+    textureUrl: '/assets/textures/vertical-grain-douglas-fir.jpg',
   },
   'Natural Baltic Birch Plywood': {
     color: '#E2CFAF',
     hint: 'Pale satin birch + exposed ply edges',
+    textureUrl: '/assets/textures/natural-baltic-birch-plywood.jpg',
   },
   'Matte HPL + Exposed Baltic Birch Ply': {
     color: '#E5E1D8',
@@ -228,10 +234,12 @@ const WOOD_SWATCH_META: Record<
   'Brushed Steel / Aluminum + Hardwood': {
     color: '#7A7F85',
     hint: 'Architectural metal + solid timber',
+    textureUrl: '/assets/textures/brushed-steel-aluminum-hardwood.jpg',
   },
   'Honed Stone / Travertine + Hardwood': {
     color: '#D8D0C3',
     hint: 'Natural honed stone + solid timber',
+    textureUrl: '/assets/textures/honed-stone-travertine-hardwood.jpg',
   },
   'Custom / Exotic Material': {
     color: '#EF6922',
