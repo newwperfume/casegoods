@@ -1,0 +1,1860 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>casegoods — Brand &amp; Website Guidelines (REV 06)</title>
+  <style>
+
+@font-face {
+  font-family: 'Casegoods Sans';
+  src: url('/fonts/CasegoodsSans-Light.woff2?v=2') format('woff2'),
+       url('/fonts/CasegoodsSans-Light.otf?v=2') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Casegoods Sans';
+  src: url('/fonts/CasegoodsSans-Regular.woff2?v=2') format('woff2'),
+       url('/fonts/CasegoodsSans-Regular.otf?v=2') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Casegoods Sans';
+  src: url('/fonts/CasegoodsSans-Medium.woff2?v=2') format('woff2'),
+       url('/fonts/CasegoodsSans-Medium.otf?v=2') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Casegoods Sans';
+  src: url('/fonts/CasegoodsSans-Bold.woff2?v=2') format('woff2'),
+       url('/fonts/CasegoodsSans-Bold.otf?v=2') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Casegoods CAD Mono';
+  src: url('/fonts/CasegoodsCADMono-Regular.woff2') format('woff2'),
+       url('/fonts/CasegoodsCADMono-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Casegoods CAD Mono';
+  src: url('/fonts/CasegoodsCADMono-Medium.woff2') format('woff2'),
+       url('/fonts/CasegoodsCADMono-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: 'Casegoods CAD Mono';
+  src: url('/fonts/CasegoodsCADMono-Bold.woff2') format('woff2'),
+       url('/fonts/CasegoodsCADMono-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+}
+
+:root {
+  --orange: #EF6922;
+  --blue: #27AAE0;
+  --yellow: #FDCB33;
+  --concrete: #CBCBCB;
+  --black: #000000;
+  --white: #FFFFFF;
+  --paper: #FAF9F6;
+  --ink-muted: #4A4A4A;
+  --rule: rgba(0, 0, 0, 0.16);
+  --rule-strong: #000000;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+@page {
+  size: 11in 6.75in;
+  margin: 0;
+}
+
+html, body {
+  background: #E8E6E1;
+  color: var(--black);
+  font-family: 'Casegoods Sans', sans-serif;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.spread {
+  width: 11in;
+  height: 6.75in;
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+  page-break-after: always;
+  break-after: page;
+  display: grid;
+  grid-template-columns: 1fr 0.42in;
+  margin: 0 auto 24px auto;
+}
+
+@media print {
+  html, body { background: var(--paper); }
+  .spread { margin: 0; }
+}
+
+.spread.cover {
+  display: grid;
+  grid-template-columns: 5.15in 1fr;
+  background: var(--orange);
+}
+
+/* Right vertical running rail (inspired by editorial Swiss brand books) */
+.rail {
+  border-left: 1px solid var(--rule);
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.28in 0;
+  user-select: none;
+}
+
+.rail-text {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-family: 'Casegoods CAD Mono', monospace;
+  font-size: 7.2pt;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(0,0,0,0.62);
+  white-space: nowrap;
+}
+
+.rail-page {
+  font-family: 'Casegoods CAD Mono', monospace;
+  font-size: 8.5pt;
+  font-weight: 700;
+  color: var(--black);
+  border-top: 1px solid var(--rule);
+  padding-top: 0.12in;
+  width: 100%;
+  text-align: center;
+}
+
+/* Main editorial frame inside each spread */
+.frame {
+  padding: 0.34in 0.36in 0.34in 0.42in;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.frame-grid {
+  flex: 1;
+  border: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: 3.35in 1fr;
+  min-height: 0;
+  background: var(--paper);
+}
+
+.frame-grid.wide-left {
+  grid-template-columns: 4.15in 1fr;
+}
+
+.frame-grid.equal-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.col-left {
+  padding: 0.38in 0.34in;
+  border-right: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+}
+
+.col-right {
+  padding: 0.34in;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  position: relative;
+}
+
+.col-right.flush {
+  padding: 0;
+}
+
+.kicker {
+  font-family: 'Casegoods CAD Mono', monospace;
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 0.12in;
+}
+
+.section-title {
+  font-family: 'Casegoods Sans', sans-serif;
+  font-size: 27pt;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  color: var(--black);
+  margin-bottom: 0.18in;
+}
+
+.section-title.sm {
+  font-size: 22pt;
+}
+
+.accent-bar {
+  width: 0.55in;
+  height: 3.5px;
+  background: var(--orange);
+  margin-bottom: 0.18in;
+}
+
+.accent-bar.blue { background: var(--blue); }
+.accent-bar.yellow { background: var(--yellow); }
+.accent-bar.black { background: var(--black); }
+
+.body-copy {
+  font-family: 'Casegoods Sans', sans-serif;
+  font-size: 9.2pt;
+  font-weight: 300;
+  line-height: 1.56;
+  color: #1F1F1F;
+}
+
+.body-copy strong {
+  font-weight: 500;
+  color: var(--black);
+}
+
+.body-copy + .body-copy {
+  margin-top: 0.12in;
+}
+
+.meta-foot {
+  border-top: 1px solid var(--rule);
+  padding-top: 0.14in;
+  margin-top: 0.18in;
+  display: flex;
+  flex-direction: column;
+  gap: 0.05in;
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Casegoods CAD Mono', monospace;
+  font-size: 7pt;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.meta-row strong {
+  color: var(--black);
+  font-weight: 700;
+}
+
+.mono {
+  font-family: 'Casegoods CAD Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.pill {
+  display: inline-block;
+  font-family: 'Casegoods CAD Mono', monospace;
+  font-size: 6.8pt;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid var(--black);
+  border-radius: 5px;
+  background: var(--white);
+  color: var(--black);
+}
+
+.pill.orange { background: var(--orange); }
+.pill.blue { background: var(--blue); }
+.pill.yellow { background: var(--yellow); }
+.pill.black { background: var(--black); color: var(--white); }
+
+/* Specimen cards inside right panels */
+.specimen-box {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  padding: 0.24in;
+  position: relative;
+}
+
+.specimen-box.dark {
+  background: var(--black);
+  color: var(--white);
+  border-color: var(--black);
+}
+
+.specimen-label {
+  font-family: 'Casegoods CAD Mono', monospace;
+  font-size: 6.8pt;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 0.08in;
+}
+
+/* Split vertical stacks inside right col */
+.stack-2 {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  height: 100%;
+}
+
+.stack-2 > div {
+  padding: 0.28in 0.32in;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+}
+
+.stack-2 > div:first-child {
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Cover specific */
+.cover-left {
+  background: var(--orange);
+  padding: 0.52in 0.48in;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: var(--black);
+  position: relative;
+}
+
+.cover-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--white);
+  border: 1.5px solid var(--black);
+  border-radius: 7px;
+  padding: 5px 11px;
+  font-family: 'Casegoods CAD Mono', monospace;
+  font-size: 7.5pt;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+.cover-title {
+  font-family: 'Casegoods Sans', sans-serif;
+  font-size: 44pt;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  color: var(--white);
+  margin: 0.22in 0 0.16in 0;
+}
+
+.cover-sub {
+  font-family: 'Casegoods Sans', sans-serif;
+  font-size: 11pt;
+  font-weight: 400;
+  line-height: 1.45;
+  color: rgba(0, 0, 0, 0.88);
+  max-width: 3.9in;
+}
+
+.cover-right {
+  position: relative;
+  overflow: hidden;
+  background: #141414;
+}
+
+.cover-right img.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cover-photo-caption {
+  position: absolute;
+  bottom: 0.24in;
+  right: 0.24in;
+  background: rgba(255,255,255,0.95);
+  border: 1px solid var(--black);
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-family: 'Casegoods CAD Mono', monospace;
+  font-size: 6.8pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--black);
+}
+
+/* TOC styling */
+.toc-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.10in 0.28in;
+  margin-top: 0.12in;
+}
+
+.toc-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 0.065in;
+  gap: 8px;
+}
+
+.toc-num {
+  font-family: 'Casegoods CAD Mono', monospace;
+  font-size: 7.5pt;
+  font-weight: 700;
+  color: var(--orange);
+  min-width: 22px;
+}
+
+.toc-name {
+  font-family: 'Casegoods Sans', sans-serif;
+  font-size: 8.8pt;
+  font-weight: 500;
+  color: var(--black);
+  flex: 1;
+}
+
+.toc-pg {
+  font-family: 'Casegoods CAD Mono', monospace;
+  font-size: 7.5pt;
+  color: var(--ink-muted);
+}
+
+/* Clear-space & anatomy grid */
+.drafting-bg {
+  background-color: var(--white);
+  background-image:
+    linear-gradient(to right, rgba(39, 170, 224, 0.11) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(39, 170, 224, 0.11) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+.dont-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.14in;
+  height: 100%;
+}
+
+.dont-card {
+  background: var(--white);
+  border: 1px solid var(--rule);
+  padding: 0.16in;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.dont-visual {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  min-height: 1.15in;
+}
+
+.dont-x {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #D9381E;
+  color: #FFFFFF;
+  font-family: 'Casegoods CAD Mono', monospace;
+  font-size: 9pt;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dont-caption {
+  font-family: 'Casegoods Sans', sans-serif;
+  font-size: 7.5pt;
+  font-weight: 500;
+  color: #222;
+  border-top: 1px solid var(--rule);
+  padding-top: 0.08in;
+  margin-top: 0.08in;
+}
+
+/* Color columns */
+.color-grid-6 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1fr 1fr;
+  gap: 0.14in;
+  height: 100%;
+}
+
+.swatch-card {
+  border: 1px solid var(--black);
+  border-radius: 7px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+}
+
+.swatch-fill {
+  flex: 1;
+  padding: 0.12in;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.swatch-info {
+  padding: 0.10in 0.12in;
+  border-top: 1px solid var(--black);
+  background: var(--white);
+}
+
+.swatch-name {
+  font-size: 8.6pt;
+  font-weight: 700;
+  color: var(--black);
+}
+
+.swatch-codes {
+  font-family: 'Casegoods CAD Mono', monospace;
+  font-size: 6.5pt;
+  color: var(--ink-muted);
+  margin-top: 2px;
+  line-height: 1.38;
+}
+
+/* Material grid */
+.timber-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.10in;
+}
+
+.timber-tile {
+  border: 1px solid var(--black);
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.timber-tile img {
+  width: 100%;
+  height: 0.72in;
+  object-fit: cover;
+  display: block;
+}
+
+.timber-tile .t-name {
+  padding: 4px 6px;
+  font-size: 6.6pt;
+  font-weight: 500;
+  border-top: 1px solid var(--black);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Rubio strip */
+.rubio-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+  margin-top: 0.10in;
+}
+
+.rubio-chip {
+  border: 1px solid var(--black);
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--white);
+}
+
+.rubio-chip .r-dot {
+  height: 0.24in;
+  width: 100%;
+}
+
+.rubio-chip .r-lbl {
+  font-family: 'Casegoods CAD Mono', monospace;
+  font-size: 5.8pt;
+  padding: 3px 4px;
+  border-top: 1px solid var(--black);
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Device frames */
+.browser-frame {
+  border: 1.5px solid var(--black);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+}
+
+.browser-bar {
+  background: var(--black);
+  color: var(--white);
+  padding: 5px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'Casegoods CAD Mono', monospace;
+  font-size: 6.5pt;
+  letter-spacing: 0.1em;
+}
+
+.browser-dots {
+  display: flex;
+  gap: 5px;
+}
+
+.browser-dots span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.phone-frame {
+  border: 2px solid var(--black);
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--white);
+  padding: 6px;
+  width: 1.95in;
+}
+
+.phone-screen {
+  border: 1px solid var(--rule);
+  border-radius: 14px;
+  overflow: hidden;
+  height: 3.85in;
+  background: var(--white);
+}
+
+.phone-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top;
+  display: block;
+  background: #FFFFFF;
+}
+
+/* Tables */
+table.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 7.6pt;
+}
+
+table.spec-table th {
+  text-align: left;
+  font-family: 'Casegoods CAD Mono', monospace;
+  font-size: 6.5pt;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 6px 8px;
+  background: var(--black);
+  color: var(--white);
+  border: 1px solid var(--black);
+}
+
+table.spec-table td {
+  padding: 6px 8px;
+  border: 1px solid var(--rule);
+  vertical-align: middle;
+  background: var(--white);
+}
+
+  </style>
+</head>
+<body>
+
+<section class="spread cover">
+  <div class="cover-left">
+    <div>
+      <div class="cover-badge">
+        <span style="width:8px;height:8px;border-radius:50%;background:#EF6922;border:1px solid #000;display:inline-block;"></span>
+        <span>REV 06 · 2026 EDITION</span>
+      </div>
+      <h1 class="cover-title">Brand &amp;<br>Website<br>Guidelines</h1>
+      <p class="cover-sub">
+        Complete Visual Identity, Typography, Natural Material &amp; Finish Standards, Architectural CAD Submittal System, And Web Design Architecture For Casegoods In Omaha, Nebraska.
+      </p>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:0.18in;">
+      <div style="background:#FFFFFF;border:1.5px solid #000;border-radius:9px;padding:0.16in 0.22in;width:fit-content;">
+        <img src="/assets/casegoods_logo_2340.png" alt="casegoods primary lockup" style="height:0.62in;width:auto;display:block;" />
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;border-top:1.5px solid rgba(0,0,0,0.35);padding-top:0.12in;font-family:'Casegoods CAD Mono',monospace;font-size:7.2pt;letter-spacing:0.12em;text-transform:uppercase;color:#000;">
+        <span>JOSH HEINKE · PRINCIPAL</span>
+        <span>CASEGOODSOMAHA.COM</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="cover-right">
+    <img class="hero-photo" src="/assets/render_1064HEM_1.jpg" alt="Casegoods Architectural Built-In Millwork" />
+    <div class="cover-photo-caption">PROJECT 1064HEM · ARCHITECTURAL MILLWORK &amp; BUILT-IN</div>
+  </div>
+</section>
+
+<section class="spread">
+  <div class="frame">
+    <div class="frame-grid wide-left">
+      <div class="col-left">
+        <div>
+          <div class="kicker">00 / DOCUMENT INDEX</div>
+          <h2 class="section-title">Contents</h2>
+          <div class="accent-bar"></div>
+          <div class="toc-list">
+            <div class="toc-item"><span class="toc-num">01</span><span class="toc-name">Brand Story, Mission & Values</span><span class="toc-pg">03</span></div>
+<div class="toc-item"><span class="toc-num">02</span><span class="toc-name">Voice, Tone & Casing Rules</span><span class="toc-pg">03</span></div>
+<div class="toc-item"><span class="toc-num">03</span><span class="toc-name">Primary Logo Structure & Anatomy</span><span class="toc-pg">04</span></div>
+<div class="toc-item"><span class="toc-num">04</span><span class="toc-name">Clear Space & Minimum Sizing</span><span class="toc-pg">05</span></div>
+<div class="toc-item"><span class="toc-num">05</span><span class="toc-name">Logo Colorways & Misuse Don'ts</span><span class="toc-pg">06</span></div>
+<div class="toc-item"><span class="toc-num">06</span><span class="toc-name">Primary Type: Casegoods Sans</span><span class="toc-pg">07</span></div>
+<div class="toc-item"><span class="toc-num">07</span><span class="toc-name">Technical Type: Casegoods CAD Mono</span><span class="toc-pg">08</span></div>
+<div class="toc-item"><span class="toc-num">08</span><span class="toc-name">Strict Architectural Color System</span><span class="toc-pg">09</span></div>
+<div class="toc-item"><span class="toc-num">09</span><span class="toc-name">Natural Timber & Rubio Monocoat</span><span class="toc-pg">10</span></div>
+<div class="toc-item"><span class="toc-num">10</span><span class="toc-name">Business Card & Invoice Standard</span><span class="toc-pg">11</span></div>
+<div class="toc-item"><span class="toc-num">11</span><span class="toc-name">Architectural CAD Sheets (A-Series)</span><span class="toc-pg">12</span></div>
+<div class="toc-item"><span class="toc-num">12</span><span class="toc-name">Website Architecture (Desktop)</span><span class="toc-pg">13</span></div>
+<div class="toc-item"><span class="toc-num">13</span><span class="toc-name">Mobile UX & Concept Visualizer</span><span class="toc-pg">14</span></div>
+<div class="toc-item"><span class="toc-num">14</span><span class="toc-name">UI Components, Tokens & Contact</span><span class="toc-pg">15–16</span></div>
+          </div>
+        </div>
+        <div class="meta-foot">
+          <div class="meta-row"><span>DOCUMENT ID</span><strong>CG-BG-REV06</strong></div>
+          <div class="meta-row"><span>APPLIES TO</span><strong>BRAND · PRINT · CAD · WEB</strong></div>
+        </div>
+      </div>
+
+      <div class="col-right" style="justify-content:space-between;background:#FFFFFF;">
+        <div style="display:grid;grid-template-columns:1.8in 1fr;gap:0.24in;align-items:center;">
+          <div style="border:1.5px solid #000;border-radius:8px;overflow:hidden;height:2.15in;">
+            <img src="/assets/photo_coffee_table_1.jpg" alt="Handcrafted Hardwood Coffee Table" style="width:100%;height:100%;object-fit:cover;display:block;" />
+          </div>
+          <div>
+            <div class="pill orange" style="margin-bottom:0.10in;">STUDIO WELCOME</div>
+            <h3 style="font-size:18pt;font-weight:700;line-height:1.14;margin-bottom:0.10in;">We Make The Things That Have Never Been Made Before.</h3>
+            <p class="body-copy">
+              Casegoods is an Omaha, Nebraska custom furniture and architectural millwork studio founded by <strong>Josh Heinke</strong>. Every commission bridges precision 3D Rhino CAD engineering with heirloom domestic hardwood fabrication.
+            </p>
+            <p class="body-copy">
+              This REV 06 book is the single source of truth for our identity—governing our bespoke custom typefaces, chair-aligned logo geometry, strict six-color drafting palette, natural timber &amp; Rubio Monocoat finish system, A-series shop drawings, and the live <strong>casegoodsomaha.com</strong> web application.
+            </p>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid var(--rule);padding-top:0.18in;display:grid;grid-template-columns:repeat(3,1fr);gap:0.16in;">
+          <div style="border:1px solid #000;border-radius:7px;padding:0.12in;background:var(--paper);">
+            <div class="mono" style="font-size:6.6pt;color:var(--orange);font-weight:700;">TOLERANCE</div>
+            <div style="font-size:15pt;font-weight:700;margin-top:2px;">± 1/32"</div>
+            <div style="font-size:7.4pt;font-weight:300;color:#444;">Shop &amp; CNC Drafting Standard</div>
+          </div>
+          <div style="border:1px solid #000;border-radius:7px;padding:0.12in;background:var(--paper);">
+            <div class="mono" style="font-size:6.6pt;color:var(--blue);font-weight:700;">FINISH SPEC</div>
+            <div style="font-size:15pt;font-weight:700;margin-top:2px;">Zero-VOC</div>
+            <div style="font-size:7.4pt;font-weight:300;color:#444;">Rubio Monocoat Oil Plus 2C</div>
+          </div>
+          <div style="border:1px solid #000;border-radius:7px;padding:0.12in;background:var(--paper);">
+            <div class="mono" style="font-size:6.6pt;color:#000;font-weight:700;">FOUNDED IN</div>
+            <div style="font-size:15pt;font-weight:700;margin-top:2px;">Omaha, NE</div>
+            <div style="font-size:7.4pt;font-weight:300;color:#444;">Design · CAD · Fabrication</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <aside class="rail">
+    <div class="rail-text">CONTENTS & WELCOME</div>
+    <div class="rail-text">CASEGOODS · REV 06</div>
+    <div class="rail-page">02</div>
+  </aside>
+</section>
+
+<section class="spread">
+  <div class="frame">
+    <div class="frame-grid">
+      <div class="col-left">
+        <div>
+          <div class="kicker">01 / BRAND FOUNDATION</div>
+          <h2 class="section-title">Mission, Values &amp; Voice</h2>
+          <div class="accent-bar"></div>
+          <p class="body-copy">
+            <strong>Brand Mission:</strong> Translate ambitious residential and commercial spatial ideas into precision-drafted, heirloom-grade woodwork built to outlast trends.
+          </p>
+          <p class="body-copy">
+            <strong>Voice Of Tone:</strong> Direct, knowledgeable, grounded, warm, and craft-obsessed—like an architect-trained woodworker walking a client through real timber samples and shop drawings.
+          </p>
+          <p class="body-copy">
+            <strong>Strictly Avoid:</strong> Generic corporate fluff (<em>"elevate your space," "bespoke luxury lifestyle," "unparalleled craftsmanship"</em>), hype, or vague marketing clichés. Speak in real joinery terms: <em>rift-sawn, bookmatched, mortise &amp; tenon, shadow reveal, scribed to wall.</em>
+          </p>
+        </div>
+        <div class="meta-foot">
+          <div class="meta-row"><span>LOGO LOCKUP</span><strong>ALL LOWERCASE</strong></div>
+          <div class="meta-row"><span>CASEGOODS SANS</span><strong>TITLE CASE</strong></div>
+          <div class="meta-row"><span>CAD MONO</span><strong>ALL UPPERCASE</strong></div>
+        </div>
+      </div>
+
+      <div class="col-right" style="justify-content:space-between;gap:0.18in;">
+        <div>
+          <div class="specimen-label">FOUR CORE STUDIO PILLARS</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.12in;">
+            <div style="border:1.5px solid #000;border-radius:8px;overflow:hidden;background:#FFF;">
+              <div style="background:var(--orange);padding:5px 10px;border-bottom:1px solid #000;font-family:'Casegoods CAD Mono',monospace;font-size:7pt;font-weight:700;">01 / ARCHITECTURAL MILLWORK</div>
+              <div style="padding:10px;font-size:8pt;font-weight:300;line-height:1.45;">Full-wall alcove built-ins, window benches, fluted tambour wet bars, library walls, and site-scribed cabinetry.</div>
+            </div>
+            <div style="border:1.5px solid #000;border-radius:8px;overflow:hidden;background:#FFF;">
+              <div style="background:var(--blue);padding:5px 10px;border-bottom:1px solid #000;font-family:'Casegoods CAD Mono',monospace;font-size:7pt;font-weight:700;">02 / HEIRLOOM FURNITURE</div>
+              <div style="padding:10px;font-size:8pt;font-weight:300;line-height:1.45;">Solid hardwood dining &amp; conference tables, audiophile credenzas, coffee tables, beds, and turned solid-wood profiles.</div>
+            </div>
+            <div style="border:1.5px solid #000;border-radius:8px;overflow:hidden;background:#FFF;">
+              <div style="background:var(--yellow);padding:5px 10px;border-bottom:1px solid #000;font-family:'Casegoods CAD Mono',monospace;font-size:7pt;font-weight:700;">03 / COMMERCIAL &amp; SPATIAL</div>
+              <div style="padding:10px;font-size:8pt;font-weight:300;line-height:1.45;">Reception desks, acoustic slatted partitions, hospitality bars, custom retail fixtures, and architectural signage.</div>
+            </div>
+            <div style="border:1.5px solid #000;border-radius:8px;overflow:hidden;background:#FFF;">
+              <div style="background:var(--concrete);padding:5px 10px;border-bottom:1px solid #000;font-family:'Casegoods CAD Mono',monospace;font-size:7pt;font-weight:700;">04 / TRADE &amp; RHINO CAD</div>
+              <div style="padding:10px;font-size:8pt;font-weight:300;line-height:1.45;">Direct fabrication partner for architects &amp; designers with dimensioned A-series elevations, sections, and MEP coordination.</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="border:1.5px solid #000;border-radius:8px;background:#FFF;padding:0.16in 0.20in;">
+          <div class="specimen-label" style="color:var(--black);">CASING &amp; EDITORIAL COPY RULES</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.14in;margin-top:6px;">
+            <div>
+              <div class="pill black" style="margin-bottom:5px;">LOGO ONLY</div>
+              <div style="font-size:13pt;font-weight:400;">casegoods</div>
+              <div style="font-size:7.2pt;font-weight:300;color:#555;margin-top:2px;">Always lowercase for wordmark &amp; "maker of things"</div>
+            </div>
+            <div>
+              <div class="pill orange" style="margin-bottom:5px;">CASEGOODS SANS</div>
+              <div style="font-size:11pt;font-weight:500;">Custom Millwork Studio</div>
+              <div style="font-size:7.2pt;font-weight:300;color:#555;margin-top:2px;">Title Case (First Letter Of Each Word Capitalized)</div>
+            </div>
+            <div>
+              <div class="pill blue" style="margin-bottom:5px;">CAD MONO</div>
+              <div style="font-family:'Casegoods CAD Mono',monospace;font-size:9.5pt;font-weight:700;">SHEET A-101 · 3/4"</div>
+              <div style="font-size:7.2pt;font-weight:300;color:#555;margin-top:2px;">ALL UPPERCASE for codes, dims &amp; drafting specs</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <aside class="rail">
+    <div class="rail-text">BRAND MISSION & VOICE</div>
+    <div class="rail-text">CASEGOODS · REV 06</div>
+    <div class="rail-page">03</div>
+  </aside>
+</section>
+
+<section class="spread">
+  <div class="frame">
+    <div class="frame-grid">
+      <div class="col-left">
+        <div>
+          <div class="kicker">02 / IDENTITY SYSTEM</div>
+          <h2 class="section-title">Logo Structure &amp; Anatomy</h2>
+          <div class="accent-bar"></div>
+          <p class="body-copy">
+            The primary horizontal lockup unites four precision-aligned components on an exact architectural baseline grid:
+          </p>
+          <p class="body-copy">
+            <strong>1. Monogram Mark:</strong> Nested geometric <strong>CG</strong> squircle on the left (552px master height), anchoring the lockup.
+          </p>
+          <p class="body-copy">
+            <strong>2. Wordmark:</strong> Lowercase <strong>casegoods</strong> set in <em>Casegoods Sans Regular (400)</em> featuring our custom double-story flat-foot <strong>a</strong> and natural <strong>g</strong> descender hook.
+          </p>
+          <p class="body-copy">
+            <strong>3. Tagline &amp; 4 Studio Icons:</strong> Lowercase <em>maker of things</em> aligns flush left to <strong>c</strong> and stops before <strong>g</strong>. Right of <strong>g</strong>, the 4 studio icons (Chair, <strong>Exploded Bed Frame &amp; Headboard</strong>, End-Grain Timber, Orange Bolt) align flush to <strong>s</strong> with the top of the chair flush to the bottom of the <strong>g</strong> hook.
+          </p>
+        </div>
+        <div class="meta-foot">
+          <div class="meta-row"><span>MASTER RATIO</span><strong>2340 × 552 PX (4.24 : 1)</strong></div>
+          <div class="meta-row"><span>RIGHT LOCKUP</span><strong>VERTICALLY CENTERED TO CG</strong></div>
+        </div>
+      </div>
+
+      <div class="col-right flush">
+        <div class="stack-2">
+          <div class="drafting-bg" style="align-items:center;">
+            <div class="specimen-label" style="position:absolute;top:12px;left:16px;color:var(--blue);">PRIMARY HORIZONTAL LOCKUP · CONSTRUCTION GRID</div>
+            <div style="position:relative;padding:0.22in 0.24in;border:1px dashed var(--orange);background:rgba(255,255,255,0.88);">
+              <img src="/assets/casegoods_logo_2340.png" alt="Casegoods Logo Anatomy" style="width:5.35in;height:auto;display:block;" />
+              <!-- Subtle alignment guide overlay line at g-descender / chair top -->
+              <div style="position:absolute;left:3.45in;right:0.24in;top:62.5%;border-top:1px dashed #EF6922;pointer-events:none;"></div>
+            </div>
+            <div style="display:flex;gap:14px;margin-top:0.12in;font-family:'Casegoods CAD Mono',monospace;font-size:6.4pt;color:#333;">
+              <span><strong style="color:#EF6922;">---</strong> CHAIR TOP FLUSH WITH G BOTTOM</span>
+              <span><strong>LEFT ZONE:</strong> C → G ("maker of things")</span>
+              <span><strong>RIGHT ZONE:</strong> G → S (4 STUDIO ICONS)</span>
+            </div>
+          </div>
+
+          <div style="background:#FFFFFF;display:grid;grid-template-columns:1.75in 1fr;gap:0.28in;align-items:center;">
+            <div style="border:1px dashed var(--blue);padding:0.20in;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--paper);">
+              <img src="/assets/logo_mark.png" alt="CG Mark" style="width:1.05in;height:1.05in;display:block;" />
+              <div class="mono" style="font-size:6.2pt;margin-top:8px;color:#444;">STANDALONE MONOGRAM</div>
+            </div>
+            <div>
+              <div class="specimen-label">THE FOUR STUDIO DISCIPLINE ICONS (REV 05+)</div>
+              <div style="border:1px solid var(--rule);border-radius:7px;padding:0.16in 0.20in;background:var(--paper);margin-bottom:0.10in;">
+                <img src="/assets/brand_icons_bc.png" alt="4 Casegoods Studio Icons" style="height:0.56in;width:auto;display:block;margin:0 auto;" />
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;font-family:'Casegoods CAD Mono',monospace;font-size:6.2pt;color:#333;">
+                <div><strong>01</strong> CHAIR<br><span style="color:#666;">FURNITURE</span></div>
+                <div><strong>02</strong> EXPLODED BED<br><span style="color:#EF6922;">CAD / MILLWORK</span></div>
+                <div><strong>03</strong> TIMBER RING<br><span style="color:#666;">RAW HARDWOOD</span></div>
+                <div><strong>04</strong> ORANGE BOLT<br><span style="color:#666;">DESIGN SPARK</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <aside class="rail">
+    <div class="rail-text">LOGO STRUCTURE</div>
+    <div class="rail-text">CASEGOODS · REV 06</div>
+    <div class="rail-page">04</div>
+  </aside>
+</section>
+
+<section class="spread">
+  <div class="frame">
+    <div class="frame-grid">
+      <div class="col-left">
+        <div>
+          <div class="kicker">02 / IDENTITY SYSTEM</div>
+          <h2 class="section-title">Logo Clear Space &amp; Scale</h2>
+          <div class="accent-bar blue"></div>
+          <p class="body-copy">
+            Always preserve a generous isolation zone around the Casegoods logo so photography, borders, navigation items, and page edges never crowd the mark.
+          </p>
+          <p class="body-copy">
+            <strong>Clear Space Unit (X):</strong> Define <strong>X</strong> as the vertical cap-height of the lowercase <strong>c</strong> in <em>casegoods</em> (or 25% of the CG monogram height). Maintain at least <strong>1X</strong> of unobstructed space on all four sides.
+          </p>
+          <p class="body-copy">
+            <strong>Minimum Sizes:</strong> Below <strong>140px</strong> on screen (or <strong>1.75"</strong> in print), the tagline and 4 icons lose legibility—switch to the standalone <strong>CG Monogram</strong> for favicons, stamps, hardware tags, and compact badges.
+          </p>
+        </div>
+        <div class="meta-foot">
+          <div class="meta-row"><span>LOCKUP MIN WEB</span><strong>140 PX WIDE</strong></div>
+          <div class="meta-row"><span>LOCKUP MIN PRINT</span><strong>1.75 IN WIDE</strong></div>
+          <div class="meta-row"><span>MONOGRAM MIN</span><strong>28 PX / 0.35 IN</strong></div>
+        </div>
+      </div>
+
+      <div class="col-right flush">
+        <div class="stack-2">
+          <div style="background:#FFFFFF;align-items:center;">
+            <div class="specimen-label" style="position:absolute;top:12px;left:16px;">HORIZONTAL LOCKUP · 1X CLEAR SPACE ZONE</div>
+            <div style="position:relative;padding:0.34in 0.40in;border:1.25px dashed var(--blue);background:rgba(39,170,224,0.06);">
+              <span style="position:absolute;top:6px;left:50%;transform:translateX(-50%);font-family:'Casegoods CAD Mono',monospace;font-size:7pt;font-weight:700;color:var(--blue);">1X</span>
+              <span style="position:absolute;bottom:6px;left:50%;transform:translateX(-50%);font-family:'Casegoods CAD Mono',monospace;font-size:7pt;font-weight:700;color:var(--blue);">1X</span>
+              <span style="position:absolute;left:10px;top:50%;transform:translateY(-50%);font-family:'Casegoods CAD Mono',monospace;font-size:7pt;font-weight:700;color:var(--blue);">1X</span>
+              <span style="position:absolute;right:10px;top:50%;transform:translateY(-50%);font-family:'Casegoods CAD Mono',monospace;font-size:7pt;font-weight:700;color:var(--blue);">1X</span>
+              <div style="background:#FFFFFF;border:1px solid rgba(0,0,0,0.22);padding:0.10in 0.14in;">
+                <img src="/assets/casegoods_logo_1560.png" alt="Clear Space Lockup" style="width:4.25in;height:auto;display:block;" />
+              </div>
+            </div>
+          </div>
+
+          <div style="background:var(--paper);display:grid;grid-template-columns:1fr 1.2fr;gap:0.24in;align-items:center;">
+            <div style="display:flex;flex-direction:column;align-items:center;">
+              <div class="specimen-label">MONOGRAM · 1X ZONE</div>
+              <div style="position:relative;padding:0.24in;border:1.25px dashed var(--blue);background:rgba(39,170,224,0.06);">
+                <span style="position:absolute;top:4px;left:50%;transform:translateX(-50%);font-family:'Casegoods CAD Mono',monospace;font-size:6.5pt;font-weight:700;color:var(--blue);">1X</span>
+                <div style="background:#FFF;border:1px solid rgba(0,0,0,0.2);padding:6px;">
+                  <img src="/assets/logo_mark.png" alt="Monogram Clear Space" style="width:0.86in;height:0.86in;display:block;" />
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:0.14in;">
+              <div class="specimen-label">APPROVED MINIMUM SCALE SPECIMENS</div>
+              <div style="border:1px solid var(--rule);background:#FFF;padding:0.12in 0.16in;display:flex;align-items:center;justify-content:space-between;">
+                <img src="/assets/casegoods_logo_800.png" alt="Min Lockup" style="width:1.75in;height:auto;display:block;" />
+                <span class="mono" style="font-size:6.5pt;color:#444;">1.75" / 140PX MIN</span>
+              </div>
+              <div style="border:1px solid var(--rule);background:#FFF;padding:0.12in 0.16in;display:flex;align-items:center;justify-content:space-between;">
+                <div style="display:flex;align-items:center;gap:14px;">
+                  <img src="/assets/logo_mark.png" alt="48px" style="width:0.48in;height:0.48in;" />
+                  <img src="/assets/logo_mark.png" alt="32px" style="width:0.35in;height:0.35in;" />
+                </div>
+                <span class="mono" style="font-size:6.5pt;color:#444;">0.35" / 28PX MIN</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <aside class="rail">
+    <div class="rail-text">LOGO CLEAR SPACE</div>
+    <div class="rail-text">CASEGOODS · REV 06</div>
+    <div class="rail-page">05</div>
+  </aside>
+</section>
+
+<section class="spread">
+  <div class="frame">
+    <div class="frame-grid">
+      <div class="col-left">
+        <div>
+          <div class="kicker">02 / IDENTITY SYSTEM</div>
+          <h2 class="section-title">Colorways &amp; Logo Don'ts</h2>
+          <div class="accent-bar"></div>
+          <p class="body-copy">
+            <strong>Approved Surfaces:</strong> The primary black-and-orange lockup sits cleanly on Paper White (<strong>#FFFFFF</strong>), Architectural Yellow (<strong>#FDCB33</strong>), or Neutral Concrete (<strong>#CBCBCB</strong>). On Drafting Black (<strong>#000000</strong>) or deep wood photography, reverse the mark and wordmark to pure white while retaining the signature orange lightning bolt.
+          </p>
+          <p class="body-copy">
+            <strong>Protect The Geometry:</strong> Never stretch, tilt, add drop shadows, apply gradients, capitalize <em>Casegoods</em> in the logo, substitute the retired cabinet icon for the exploded bed frame, or alter the chair-to-g alignment.
+          </p>
+        </div>
+        <div class="meta-foot">
+          <div class="meta-row"><span>WEB ASSETS</span><strong>2340 / 1560 / 800 PX PNG</strong></div>
+          <div class="meta-row"><span>4-ICON STRIP</span><strong>EXPLODED BED FRAME ONLY</strong></div>
+        </div>
+      </div>
+
+      <div class="col-right flush">
+        <div class="stack-2">
+          <div style="background:var(--paper);padding:0.20in 0.24in;">
+            <div class="specimen-label">APPROVED SURFACE COLORWAYS</div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.12in;flex:1;">
+              <div style="background:#FFFFFF;border:1.25px solid #000;border-radius:7px;padding:0.14in;display:flex;flex-direction:column;justify-content:space-between;align-items:center;">
+                <img src="/assets/casegoods_logo_1560.png" style="width:2.35in;height:auto;margin:auto;" />
+                <span class="mono" style="font-size:6pt;color:#444;">PRIMARY · ON PAPER WHITE (#FFFFFF)</span>
+              </div>
+              <div style="background:#FDCB33;border:1.25px solid #000;border-radius:7px;padding:0.14in;display:flex;flex-direction:column;justify-content:space-between;align-items:center;">
+                <img src="/assets/casegoods_logo_1560.png" style="width:2.35in;height:auto;margin:auto;" />
+                <span class="mono" style="font-size:6pt;color:#000;">HIGH-IMPACT · ON YELLOW (#FDCB33)</span>
+              </div>
+              <div style="background:#000000;border:1.25px solid #000;border-radius:7px;padding:0.14in;display:flex;flex-direction:column;justify-content:space-between;align-items:center;">
+                <img src="/assets/casegoods_logo_1560.png" style="width:2.35in;height:auto;margin:auto;filter:invert(1) hue-rotate(180deg);" />
+                <span class="mono" style="font-size:6pt;color:#FFF;">REVERSED · ON DRAFTING BLACK (#000000)</span>
+              </div>
+              <div style="background:#CBCBCB;border:1.25px solid #000;border-radius:7px;padding:0.14in;display:flex;flex-direction:column;justify-content:space-between;align-items:center;">
+                <img src="/assets/casegoods_logo_1560.png" style="width:2.35in;height:auto;margin:auto;" />
+                <span class="mono" style="font-size:6pt;color:#000;">TECHNICAL · ON CONCRETE (#CBCBCB)</span>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:#FFFFFF;padding:0.20in 0.24in;">
+            <div class="specimen-label" style="color:#D9381E;">LOGO MISUSE — STRICTLY PROHIBITED</div>
+            <div class="dont-grid">
+              <div class="dont-card">
+                <div class="dont-visual">
+                  <span class="dont-x">×</span>
+                  <img src="/assets/casegoods_logo_800.png" style="width:1.65in;height:0.65in;object-fit:fill;" />
+                </div>
+                <div class="dont-caption">Never Stretch Or Distort Aspect Ratio</div>
+              </div>
+              <div class="dont-card">
+                <div class="dont-visual">
+                  <span class="dont-x">×</span>
+                  <span style="font-size:18pt;font-weight:700;color:#EF6922;text-shadow:2px 2px 0 rgba(0,0,0,0.28);">Casegoods</span>
+                </div>
+                <div class="dont-caption">Never Capitalize, Recolor, Or Add Drop Shadows</div>
+              </div>
+              <div class="dont-card">
+                <div class="dont-visual">
+                  <span class="dont-x">×</span>
+                  <img src="/assets/casegoods_logo_800.png" style="width:1.65in;height:auto;transform:rotate(-8deg);opacity:0.45;" />
+                </div>
+                <div class="dont-caption">Never Rotate, Tilt, Or Reduce Contrast Opacity</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <aside class="rail">
+    <div class="rail-text">VARIATIONS & DON'TS</div>
+    <div class="rail-text">CASEGOODS · REV 06</div>
+    <div class="rail-page">06</div>
+  </aside>
+</section>
+
+<section class="spread">
+  <div class="frame">
+    <div class="frame-grid">
+      <div class="col-left">
+        <div>
+          <div class="kicker">03 / TYPOGRAPHY SYSTEM</div>
+          <h2 class="section-title">Casegoods Sans</h2>
+          <div class="accent-bar"></div>
+          <p class="body-copy">
+            Our custom bespoke geometric sans-serif family—engineered specifically for Casegoods in <strong>4 coordinated weights</strong> (Light 300, Regular 400, Medium 500, Bold 700).
+          </p>
+          <p class="body-copy">
+            <strong>Signature Lowercase 'a':</strong> Custom double-story architectural bowl with a flat horizontal top-left cut and a dead-flat baseline stem terminal—harmonizing with the squared terminals of <em>c, e, g,</em> and <em>s</em>.
+          </p>
+          <p class="body-copy">
+            <strong>4-Weight Depth Rule:</strong> Use <strong>Bold 700</strong> for titles and section bars, <strong>Medium 500</strong> for subheads, buttons, and active tabs, <strong>Regular 400</strong> for the primary logo wordmark and standard controls, and <strong>Light 300</strong> for editorial body prose. Always set in <strong>Title Case</strong> across headings and UI labels.
+          </p>
+        </div>
+        <div class="meta-foot">
+          <div class="meta-row"><span>FILES</span><strong>CASEGOODSSANS-*.OTF / WOFF2</strong></div>
+          <div class="meta-row"><span>WEIGHTS</span><strong>300 · 400 · 500 · 700</strong></div>
+          <div class="meta-row"><span>GLYPHS</span><strong>272 CUSTOM OUTLINES</strong></div>
+        </div>
+      </div>
+
+      <div class="col-right flush">
+        <div class="stack-2">
+          <div style="background:#FFFFFF;display:grid;grid-template-columns:2.45in 1fr;gap:0.20in;align-items:center;">
+            <div style="border-right:1px solid var(--rule);padding-right:0.20in;text-align:center;">
+              <div style="font-size:108pt;font-weight:400;line-height:0.95;letter-spacing:-0.03em;">Aa</div>
+              <div class="mono" style="font-size:6.5pt;color:var(--orange);margin-top:8px;">CUSTOM DOUBLE-STORY FLAT-FOOT 'a'</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.10in;">
+              <div>
+                <div class="mono" style="font-size:6pt;color:#666;">LIGHT 300 · BODY PROSE &amp; EDITORIAL COPY</div>
+                <div style="font-size:11.5pt;font-weight:300;">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz</div>
+              </div>
+              <div>
+                <div class="mono" style="font-size:6pt;color:#666;">REGULAR 400 · LOGO WORDMARK &amp; INPUTS</div>
+                <div style="font-size:11.5pt;font-weight:400;">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz</div>
+              </div>
+              <div>
+                <div class="mono" style="font-size:6pt;color:#666;">MEDIUM 500 · SUBHEADS, BUTTONS &amp; TABS</div>
+                <div style="font-size:11.5pt;font-weight:500;">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz</div>
+              </div>
+              <div>
+                <div class="mono" style="font-size:6pt;color:#666;">BOLD 700 · HEADLINES &amp; SECTION BARS</div>
+                <div style="font-size:11.5pt;font-weight:700;">Aa Bb Cc Dd Ee Ff Gg Hh Ii Jj Kk Ll Mm Nn Oo Pp Qq Rr Ss Tt Uu Vv Ww Xx Yy Zz</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="background:var(--paper);display:grid;grid-template-columns:repeat(4,1fr);gap:0.14in;align-items:stretch;">
+            <div style="background:#FFF;border:1px solid var(--rule);padding:0.14in;display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="font-size:36pt;font-weight:300;line-height:1;">Aa</div>
+              <div>
+                <div style="font-size:8.5pt;font-weight:300;">casegoods</div>
+                <div class="mono" style="font-size:6pt;color:#666;margin-top:3px;">LIGHT 300</div>
+              </div>
+            </div>
+            <div style="background:#FFF;border:1.5px solid var(--orange);padding:0.14in;display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="font-size:36pt;font-weight:400;line-height:1;">Aa</div>
+              <div>
+                <div style="font-size:8.5pt;font-weight:400;">casegoods</div>
+                <div class="mono" style="font-size:6pt;color:var(--orange);margin-top:3px;">REGULAR 400 (LOGO)</div>
+              </div>
+            </div>
+            <div style="background:#FFF;border:1px solid var(--rule);padding:0.14in;display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="font-size:36pt;font-weight:500;line-height:1;">Aa</div>
+              <div>
+                <div style="font-size:8.5pt;font-weight:500;">casegoods</div>
+                <div class="mono" style="font-size:6pt;color:#666;margin-top:3px;">MEDIUM 500</div>
+              </div>
+            </div>
+            <div style="background:#FFF;border:1px solid var(--rule);padding:0.14in;display:flex;flex-direction:column;justify-content:space-between;">
+              <div style="font-size:36pt;font-weight:700;line-height:1;">Aa</div>
+              <div>
+                <div style="font-size:8.5pt;font-weight:700;">casegoods</div>
+                <div class="mono" style="font-size:6pt;color:#666;margin-top:3px;">BOLD 700</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <aside class="rail">
+    <div class="rail-text">CASEGOODS SANS</div>
+    <div class="rail-text">CASEGOODS · REV 06</div>
+    <div class="rail-page">07</div>
+  </aside>
+</section>
+
+<section class="spread">
+  <div class="frame">
+    <div class="frame-grid">
+      <div class="col-left">
+        <div>
+          <div class="kicker">03 / TYPOGRAPHY SYSTEM</div>
+          <h2 class="section-title">Casegoods CAD Mono</h2>
+          <div class="accent-bar blue"></div>
+          <p class="body-copy">
+            Engineered as a fixed-width architectural drafting monospace in <strong>3 weights</strong> (Regular 400, Medium 500, Bold 700), pairing directly with Casegoods Sans across shop drawings, web metadata, and invoices.
+          </p>
+          <p class="body-copy">
+            <strong>Usage Rules:</strong> Always set in <strong>ALL UPPERCASE</strong> with generous tracking (<code>0.10em–0.16em</code>) for drawing sheet numbers (<code>A-101</code>), fractional dimensions (<code>72 1/2"</code>), tolerances (<code>± 1/32"</code>), spec schedules, and status tags.
+          </p>
+        </div>
+        <div class="meta-foot">
+          <div class="meta-row"><span>FILES</span><strong>CASEGOODSCADMONO-*.OTF / WOFF2</strong></div>
+          <div class="meta-row"><span>WEIGHTS</span><strong>400 · 500 · 700</strong></div>
+          <div class="meta-row"><span>CASING</span><strong>ALL UPPERCASE ONLY</strong></div>
+        </div>
+      </div>
+
+      <div class="col-right" style="justify-content:space-between;gap:0.18in;background:#FFFFFF;">
+        <div style="display:grid;grid-template-columns:2.1in 1fr;gap:0.20in;align-items:center;border-bottom:1px solid var(--rule);padding-bottom:0.18in;">
+          <div style="background:var(--black);color:var(--white);border-radius:8px;padding:0.18in;text-align:center;">
+            <div style="font-family:'Casegoods CAD Mono',monospace;font-size:44pt;font-weight:700;line-height:1;color:var(--yellow);">A-101</div>
+            <div style="font-family:'Casegoods CAD Mono',monospace;font-size:7pt;letter-spacing:0.14em;margin-top:6px;">± 1/32" · 0.00" CAD</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:0.08in;font-family:'Casegoods CAD Mono',monospace;">
+            <div>
+              <div style="font-size:6pt;color:var(--blue);font-weight:700;">REGULAR 400 · DIMENSIONS &amp; SCHEDULES</div>
+              <div style="font-size:10pt;font-weight:400;">ABCDEFGHIJKLMNOPQRSTUVWXYZ 0123456789 ± 1/32"</div>
+            </div>
+            <div>
+              <div style="font-size:6pt;color:var(--blue);font-weight:700;">MEDIUM 500 · SPEC LABELS &amp; METADATA</div>
+              <div style="font-size:10pt;font-weight:500;">PROJECT 1064HEM · RIFT WHITE OAK · REV 06</div>
+            </div>
+            <div>
+              <div style="font-size:6pt;color:var(--blue);font-weight:700;">BOLD 700 · CALLOUT BUBBLES &amp; SHEET NUMBERS</div>
+              <div style="font-size:10pt;font-weight:700;">SECTION A-A · DETAIL B · SCALE: 1/2" = 1'-0"</div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="specimen-label">WEB &amp; PRINT TYPOGRAPHIC HIERARCHY SCALE</div>
+          <table class="spec-table">
+            <thead>
+              <tr><th>Role</th><th>Typeface &amp; Weight</th><th>Size / Tracking</th><th>Case Rule</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Page Hero / Display</strong></td><td>Casegoods Sans Bold (700)</td><td class="mono">28–42PX · -0.02EM</td><td>Title Case</td></tr>
+              <tr><td><strong>Section Title Bar</strong></td><td>Casegoods Sans Bold (700)</td><td class="mono">12–14PX · +0.08EM</td><td>Title Case</td></tr>
+              <tr><td><strong>Subhead / Button / Tab</strong></td><td>Casegoods Sans Medium (500)</td><td class="mono">11–13PX · +0.06EM</td><td>Title Case</td></tr>
+              <tr><td><strong>Editorial Body Copy</strong></td><td>Casegoods Sans Light (300)</td><td class="mono">14–15PX · 1.55 LH</td><td>Sentence Case</td></tr>
+              <tr><td><strong>CAD Dims / Sheet Codes</strong></td><td>Casegoods CAD Mono (400/700)</td><td class="mono">9–11PX · +0.12EM</td><td>ALL UPPERCASE</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <aside class="rail">
+    <div class="rail-text">CAD MONO & TYPE SCALE</div>
+    <div class="rail-text">CASEGOODS · REV 06</div>
+    <div class="rail-page">08</div>
+  </aside>
+</section>
+
+<section class="spread">
+  <div class="frame">
+    <div class="frame-grid">
+      <div class="col-left">
+        <div>
+          <div class="kicker">04 / COLOR ARCHITECTURE</div>
+          <h2 class="section-title">Color System &amp; Tints</h2>
+          <div class="accent-bar yellow"></div>
+          <p class="body-copy">
+            Casegoods operates on a strict <strong>six-color drafting palette</strong>. Every color serves a deliberate structural or semantic role—never decorative filler.
+          </p>
+          <p class="body-copy">
+            <strong>Flat Architectural Discipline:</strong> Strictly <strong>zero UI gradients</strong> and <strong>zero card drop shadows</strong>. Surface separation is achieved through crisp <strong>1.5px Drafting Black borders</strong>, solid flat color header bars, and Paper White canvases.
+          </p>
+          <p class="body-copy">
+            <strong>Tint &amp; Contrast Rule:</strong> Light tints (10%–20%) may only be used for subtle input focus states or active row highlights. Always pair black ink (<strong>#000000</strong>) on Orange, Blue, Yellow, Concrete, and White for effortless legibility.
+          </p>
+        </div>
+        <div class="meta-foot">
+          <div class="meta-row"><span>UI GRADIENTS</span><strong>STRICTLY PROHIBITED</strong></div>
+          <div class="meta-row"><span>CARD SHADOWS</span><strong>0 PX (FLAT 1.5PX BORDER)</strong></div>
+        </div>
+      </div>
+
+      <div class="col-right" style="padding:0.24in;">
+        <div class="color-grid-6">
+          
+    <div class="swatch-card">
+      <div class="swatch-fill" style="background:#EF6922;color:#000;">
+        <div class="mono" style="font-size:6.2pt;font-weight:700;opacity:0.85;">#EF6922</div>
+        <div style="display:flex;border:1px solid rgba(0,0,0,0.22);border-radius:3px;overflow:hidden;"><div style="flex:1;background:#EF6922;height:16px;"></div><div style="flex:1;background:#F3874E;height:16px;"></div><div style="flex:1;background:#F7A57A;height:16px;"></div><div style="flex:1;background:#FBC3A6;height:16px;"></div></div>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Bauhaus Orange</div>
+        <div class="swatch-codes">RGB 239, 105, 34 · CMYK 0, 71, 96, 0<br><span style="color:#000;font-weight:700;">Primary CTA · Section A · Brand Spark</span></div>
+      </div>
+    </div>
+    <div class="swatch-card">
+      <div class="swatch-fill" style="background:#27AAE0;color:#000;">
+        <div class="mono" style="font-size:6.2pt;font-weight:700;opacity:0.85;">#27AAE0</div>
+        <div style="display:flex;border:1px solid rgba(0,0,0,0.22);border-radius:3px;overflow:hidden;"><div style="flex:1;background:#27AAE0;height:16px;"></div><div style="flex:1;background:#52BBE6;height:16px;"></div><div style="flex:1;background:#7DCBEC;height:16px;"></div><div style="flex:1;background:#A9DCF3;height:16px;"></div></div>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Fabrication Blue</div>
+        <div class="swatch-codes">RGB 39, 170, 224 · CMYK 74, 15, 0, 0<br><span style="color:#000;font-weight:700;">Materials · Section B · CAD Accents</span></div>
+      </div>
+    </div>
+    <div class="swatch-card">
+      <div class="swatch-fill" style="background:#FDCB33;color:#000;">
+        <div class="mono" style="font-size:6.2pt;font-weight:700;opacity:0.85;">#FDCB33</div>
+        <div style="display:flex;border:1px solid rgba(0,0,0,0.22);border-radius:3px;overflow:hidden;"><div style="flex:1;background:#FDCB33;height:16px;"></div><div style="flex:1;background:#FDD55C;height:16px;"></div><div style="flex:1;background:#FEE085;height:16px;"></div><div style="flex:1;background:#FEEAAD;height:16px;"></div></div>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Architectural Yellow</div>
+        <div class="swatch-codes">RGB 253, 203, 51 · CMYK 0, 20, 88, 0<br><span style="color:#000;font-weight:700;">2D CAD Mode · Section C · Shop Notes</span></div>
+      </div>
+    </div>
+    <div class="swatch-card">
+      <div class="swatch-fill" style="background:#CBCBCB;color:#000;">
+        <div class="mono" style="font-size:6.2pt;font-weight:700;opacity:0.85;">#CBCBCB</div>
+        <div style="display:flex;border:1px solid rgba(0,0,0,0.22);border-radius:3px;overflow:hidden;"><div style="flex:1;background:#CBCBCB;height:16px;"></div><div style="flex:1;background:#D8D8D8;height:16px;"></div><div style="flex:1;background:#E5E5E5;height:16px;"></div><div style="flex:1;background:#F2F2F2;height:16px;"></div></div>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Neutral Concrete</div>
+        <div class="swatch-codes">RGB 203, 203, 203 · CMYK 0, 0, 0, 20<br><span style="color:#000;font-weight:700;">Secondary Panels · Inactive Surfaces</span></div>
+      </div>
+    </div>
+    <div class="swatch-card">
+      <div class="swatch-fill" style="background:#000000;color:#FFF;">
+        <div class="mono" style="font-size:6.2pt;font-weight:700;opacity:0.85;">#000000</div>
+        <div style="display:flex;border:1px solid rgba(0,0,0,0.22);border-radius:3px;overflow:hidden;"><div style="flex:1;background:#000000;height:16px;"></div><div style="flex:1;background:#2E2E2E;height:16px;"></div><div style="flex:1;background:#5C5C5C;height:16px;"></div><div style="flex:1;background:#8A8A8A;height:16px;"></div></div>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Drafting Black</div>
+        <div class="swatch-codes">RGB 0, 0, 0 · CMYK 0, 0, 0, 100<br><span style="color:#000;font-weight:700;">1.5px Card Borders · Ink · Headers</span></div>
+      </div>
+    </div>
+    <div class="swatch-card">
+      <div class="swatch-fill" style="background:#FFFFFF;color:#000;">
+        <div class="mono" style="font-size:6.2pt;font-weight:700;opacity:0.85;">#FFFFFF</div>
+        <div style="display:flex;border:1px solid rgba(0,0,0,0.22);border-radius:3px;overflow:hidden;"><div style="flex:1;background:#FFFFFF;height:16px;"></div><div style="flex:1;background:#FAF9F6;height:16px;"></div><div style="flex:1;background:#F4F2ED;height:16px;"></div><div style="flex:1;background:#EAE7E0;height:16px;"></div></div>
+      </div>
+      <div class="swatch-info">
+        <div class="swatch-name">Paper White</div>
+        <div class="swatch-codes">RGB 255, 255, 255 · CMYK 0, 0, 0, 0<br><span style="color:#000;font-weight:700;">Drafting Sheet Canvas · Card Bodies</span></div>
+      </div>
+    </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <aside class="rail">
+    <div class="rail-text">COLOR SYSTEM & TINTS</div>
+    <div class="rail-text">CASEGOODS · REV 06</div>
+    <div class="rail-page">09</div>
+  </aside>
+</section>
+
+<section class="spread">
+  <div class="frame">
+    <div class="frame-grid">
+      <div class="col-left">
+        <div>
+          <div class="kicker">05 / MATERIALITY</div>
+          <h2 class="section-title sm">Natural Timber &amp; Rubio Monocoat</h2>
+          <div class="accent-bar blue"></div>
+          <p class="body-copy">
+            <strong>Strictly Natural Timber Swatches:</strong> Every wood species in our studio library and Concept Visualizer is photographed completely raw and unstained—honoring authentic domestic heartwood grain, figure, and pore texture.
+          </p>
+          <p class="body-copy">
+            <strong>Zero-VOC Oil Plus 2C Finishes:</strong> Color and tone are specified separately through the complete official <strong>40-color Rubio Monocoat Oil Plus 2C</strong> hardwax oil palette—bonding molecularly to the wood fibers for a dead-flat tactile finish with zero plastic film.
+          </p>
+        </div>
+        <div class="meta-foot">
+          <div class="meta-row"><span>NATURAL SWATCHES</span><strong>11 CORE + CUSTOM</strong></div>
+          <div class="meta-row"><span>FINISHES</span><strong>40 RUBIO OIL PLUS 2C</strong></div>
+        </div>
+      </div>
+
+      <div class="col-right" style="justify-content:space-between;padding:0.22in 0.24in;background:#FFFFFF;">
+        <div>
+          <div class="specimen-label">NATURAL UNSTAINED STUDIO MATERIAL LIBRARY</div>
+          <div class="timber-grid">
+            <div class="timber-tile"><img src="/assets/textures/american-black-walnut.jpg" alt="American Black Walnut" /><div class="t-name">American Black Walnut</div></div>
+<div class="timber-tile"><img src="/assets/textures/rift-white-oak.jpg" alt="Rift White Oak" /><div class="t-name">Rift White Oak</div></div>
+<div class="timber-tile"><img src="/assets/textures/quarter-sawn-white-oak.jpg" alt="Quarter-Sawn White Oak" /><div class="t-name">Quarter-Sawn White Oak</div></div>
+<div class="timber-tile"><img src="/assets/textures/hard-white-maple.jpg" alt="Hard White Maple" /><div class="t-name">Hard White Maple</div></div>
+<div class="timber-tile"><img src="/assets/textures/american-cherry.jpg" alt="American Cherry" /><div class="t-name">American Cherry</div></div>
+<div class="timber-tile"><img src="/assets/textures/natural-white-ash.jpg" alt="Natural White Ash" /><div class="t-name">Natural White Ash</div></div>
+<div class="timber-tile"><img src="/assets/textures/vertical-grain-douglas-fir.jpg" alt="Vertical-Grain Douglas Fir" /><div class="t-name">Vertical-Grain Douglas Fir</div></div>
+<div class="timber-tile"><img src="/assets/textures/natural-baltic-birch-plywood.jpg" alt="Natural Baltic Birch Ply" /><div class="t-name">Natural Baltic Birch Ply</div></div>
+<div class="timber-tile"><img src="/assets/textures/matte-hpl-baltic-birch.jpg" alt="Matte HPL + Baltic Birch" /><div class="t-name">Matte HPL + Baltic Birch</div></div>
+<div class="timber-tile"><img src="/assets/textures/brushed-steel-aluminum-hardwood.jpg" alt="Brushed Steel + Hardwood" /><div class="t-name">Brushed Steel + Hardwood</div></div>
+<div class="timber-tile"><img src="/assets/textures/honed-stone-travertine-hardwood.jpg" alt="Honed Stone + Hardwood" /><div class="t-name">Honed Stone + Hardwood</div></div><div class="timber-tile" style="display:flex;flex-direction:column;justify-content:center;align-items:center;padding:8px;background:var(--orange);text-align:center;"><div class="mono" style="font-size:6.8pt;font-weight:700;">+ CUSTOM</div><div style="font-size:6.5pt;margin-top:3px;">Exotic Timber, Metal Or Stone</div></div>
+          </div>
+        </div>
+
+        <div style="border-top:1px solid var(--rule);padding-top:0.12in;">
+          <div class="specimen-label">RUBIO MONOCOAT OIL PLUS 2C — SIGNATURE STUDIO FINISH SELECTION (40 FULL COLORS IN VISUALIZER)</div>
+          <div class="rubio-grid">
+            <div class="rubio-chip"><div class="r-dot" style="background:#D2B589;"></div><div class="r-lbl">Pure</div></div>
+<div class="rubio-chip"><div class="r-dot" style="background:#DFC9A6;"></div><div class="r-lbl">Natural</div></div>
+<div class="rubio-chip"><div class="r-dot" style="background:#E3D3B8;"></div><div class="r-lbl">White 5%</div></div>
+<div class="rubio-chip"><div class="r-dot" style="background:#ECE5D8;"></div><div class="r-lbl">Cotton White</div></div>
+<div class="rubio-chip"><div class="r-dot" style="background:#C7BFB2;"></div><div class="r-lbl">Mist</div></div>
+<div class="rubio-chip"><div class="r-dot" style="background:#8F8A82;"></div><div class="r-lbl">Ash Grey</div></div>
+<div class="rubio-chip"><div class="r-dot" style="background:#BC8A47;"></div><div class="r-lbl">Honey</div></div>
+<div class="rubio-chip"><div class="r-dot" style="background:#7A4E2D;"></div><div class="r-lbl">Bourbon</div></div>
+<div class="rubio-chip"><div class="r-dot" style="background:#63442E;"></div><div class="r-lbl">Castle Brown</div></div>
+<div class="rubio-chip"><div class="r-dot" style="background:#4E392B;"></div><div class="r-lbl">Dark Oak</div></div>
+<div class="rubio-chip"><div class="r-dot" style="background:#2B2B2B;"></div><div class="r-lbl">Charcoal</div></div>
+<div class="rubio-chip"><div class="r-dot" style="background:#171717;"></div><div class="r-lbl">Black</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <aside class="rail">
+    <div class="rail-text">MATERIALS & FINISHES</div>
+    <div class="rail-text">CASEGOODS · REV 06</div>
+    <div class="rail-page">10</div>
+  </aside>
+</section>
+
+<section class="spread">
+  <div class="frame">
+    <div class="frame-grid">
+      <div class="col-left">
+        <div>
+          <div class="kicker">06 / PRINT COLLATERAL</div>
+          <h2 class="section-title">Business Card &amp; Invoices</h2>
+          <div class="accent-bar"></div>
+          <p class="body-copy">
+            <strong>Business Card Spec:</strong> Standard <strong>3.5" × 2.0"</strong> horizontal format printed on heavyweight 32pt uncoated cotton or matte architectural cardstock. Front features the primary lockup with generous breathing room; back carries Josh's direct contact details, Omaha location, and the 4 studio icons.
+          </p>
+          <p class="body-copy">
+            <strong>Studio Invoices &amp; Proposals:</strong> Generated directly from the private Casegoods Invoice Studio (<code>/invoice-studio</code>) in vector PDF format—combining our Drafting Black title bar, <code>Casegoods Sans</code> client headers, and <code>Casegoods CAD Mono</code> line-item pricing, deposit schedules, and payment terms.
+          </p>
+        </div>
+        <div class="meta-foot">
+          <div class="meta-row"><span>CARD TRIM SIZE</span><strong>3.5" × 2.0" · 32PT UNCOATED</strong></div>
+          <div class="meta-row"><span>INVOICE FORMAT</span><strong>US LETTER 8.5" × 11" VECTOR PDF</strong></div>
+        </div>
+      </div>
+
+      <div class="col-right" style="justify-content:space-between;gap:0.18in;background:var(--paper);">
+        <div>
+          <div class="specimen-label">STUDIO BUSINESS CARD — FRONT &amp; BACK (3.5" × 2.0")</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.18in;">
+            <div>
+              <div style="border:1.5px solid #000;border-radius:6px;overflow:hidden;background:#FFF;">
+                <img src="/assets/business_card_front.png" alt="Business Card Front" style="width:100%;height:1.85in;object-fit:cover;display:block;" />
+              </div>
+              <div class="mono" style="font-size:6.2pt;color:#444;margin-top:5px;">FRONT SIDE · PRIMARY IDENTITY</div>
+            </div>
+            <div>
+              <div style="border:1.5px solid #000;border-radius:6px;overflow:hidden;background:#FFF;">
+                <img src="/assets/business_card_back.png" alt="Business Card Back" style="width:100%;height:1.85in;object-fit:cover;display:block;" />
+              </div>
+              <div class="mono" style="font-size:6.2pt;color:#444;margin-top:5px;">BACK SIDE · CONTACT &amp; STUDIO MARKS</div>
+            </div>
+          </div>
+        </div>
+
+        <div style="border:1.5px solid #000;border-radius:8px;overflow:hidden;background:#FFF;">
+          <div style="background:#000;color:#FFF;padding:6px 12px;display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:8.5pt;font-weight:700;">Proposal &amp; Invoice Document Architecture</span>
+            <span class="mono" style="font-size:6.5pt;color:var(--yellow);">INV-2026-001 · US LETTER</span>
+          </div>
+          <div style="padding:0.14in 0.16in;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:0.14in;font-size:7.6pt;">
+            <div>
+              <div class="mono" style="font-size:6pt;color:var(--orange);font-weight:700;">HEADER BLOCK</div>
+              <div style="font-weight:300;margin-top:3px;">Primary logo top-left, client billing block, project code, issue date, and net terms in CAD Mono.</div>
+            </div>
+            <div>
+              <div class="mono" style="font-size:6pt;color:var(--blue);font-weight:700;">LINE-ITEM SCHEDULE</div>
+              <div style="font-weight:300;margin-top:3px;">Itemized materials, CNC/shop labor, Rubio Monocoat finishing, delivery, and 50/50 deposit split.</div>
+            </div>
+            <div>
+              <div class="mono" style="font-size:6pt;color:#000;font-weight:700;">FOOTER &amp; APPROVAL</div>
+              <div style="font-weight:300;margin-top:3px;">Shop tolerance note (±1/32"), client signature block, and direct Omaha studio contact strip.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <aside class="rail">
+    <div class="rail-text">PRINT & INVOICES</div>
+    <div class="rail-text">CASEGOODS · REV 06</div>
+    <div class="rail-page">11</div>
+  </aside>
+</section>
+
+<section class="spread">
+  <div class="frame">
+    <div class="frame-grid">
+      <div class="col-left">
+        <div>
+          <div class="kicker">07 / ARCHITECTURAL CAD</div>
+          <h2 class="section-title sm">A-Series Shop Drawings</h2>
+          <div class="accent-bar yellow"></div>
+          <p class="body-copy">
+            Every Casegoods build is engineered in <strong>Rhino 3D</strong> and issued as a standardized 3-sheet landscape architectural submittal (<strong>A-101</strong> Elevations &amp; Sections, <strong>A-102</strong> Plan &amp; Isometric, <strong>A-103</strong> Joinery Details).
+          </p>
+          <p class="body-copy">
+            <strong>Color-Coded Section Callouts:</strong> Section <strong>A</strong> in Bauhaus Orange (<code>#EF6922</code>), Section <strong>B</strong> in Fabrication Blue (<code>#27AAE0</code>), and Section <strong>C</strong> / Shop Notes in Architectural Yellow (<code>#FDCB33</code>).
+          </p>
+          <p class="body-copy">
+            <strong>Sheet Typography:</strong> Sheet titles set in <em>Casegoods Sans Regular</em> (Title Case); all dimensions, callouts, scale bars, and title block fields set in <em>Casegoods CAD Mono</em> (ALL UPPERCASE).
+          </p>
+        </div>
+        <div class="meta-foot">
+          <div class="meta-row"><span>PNG EXPORT</span><strong>4800 × 3000 PX (216 DPI)</strong></div>
+          <div class="meta-row"><span>PDF SUBMITTAL</span><strong>COMBINED A-101 TO A-103</strong></div>
+          <div class="meta-row"><span>ACCURACY</span><strong>± 1/32" FRACTIONAL / 0.00"</strong></div>
+        </div>
+      </div>
+
+      <div class="col-right" style="justify-content:space-between;background:#FFFFFF;padding:0.22in 0.24in;">
+        <div>
+          <div class="specimen-label">LIVE SUBMITTAL SPECIMEN — PROJECT 1064HEM · SHEET A-101</div>
+          <div style="border:1.5px solid #000;border-radius:7px;overflow:hidden;background:#FFF;">
+            <img src="/downloads/drawings/casegoods-1064HEM-A101-elevations-sections.png" alt="Casegoods A-101 CAD Submittal" style="width:100%;height:3.65in;object-fit:contain;display:block;background:#FFF;" />
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.12in;">
+          <div style="border:1px solid #000;border-radius:6px;padding:7px 9px;background:var(--paper);">
+            <span class="pill orange">SHEET A-101</span>
+            <div style="font-size:7.4pt;font-weight:300;margin-top:5px;">Front Elevations, Cross-Sections &amp; Overall Envelope Dimensions</div>
+          </div>
+          <div style="border:1px solid #000;border-radius:6px;padding:7px 9px;background:var(--paper);">
+            <span class="pill blue">SHEET A-102</span>
+            <div style="font-size:7.4pt;font-weight:300;margin-top:5px;">Overhead Floor Plan, 3D Isometric Projection &amp; Clearances</div>
+          </div>
+          <div style="border:1px solid #000;border-radius:6px;padding:7px 9px;background:var(--paper);">
+            <span class="pill yellow">SHEET A-103</span>
+            <div style="font-size:7.4pt;font-weight:300;margin-top:5px;">Enlarged Joinery Details, Hardware Specs &amp; Shop Notes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <aside class="rail">
+    <div class="rail-text">ARCHITECTURAL CAD</div>
+    <div class="rail-text">CASEGOODS · REV 06</div>
+    <div class="rail-page">12</div>
+  </aside>
+</section>
+
+<section class="spread">
+  <div class="frame">
+    <div class="frame-grid">
+      <div class="col-left">
+        <div>
+          <div class="kicker">08 / DIGITAL EXPERIENCE</div>
+          <h2 class="section-title">Desktop Website</h2>
+          <div class="accent-bar"></div>
+          <p class="body-copy">
+            <strong>casegoodsomaha.com</strong> translates our physical drafting sheets directly into an interactive web experience—structured around a clean 6-section architectural navigation bar with zero clutter.
+          </p>
+          <p class="body-copy">
+            <strong>Page Architecture:</strong>
+            <br>• <strong>01 / Studio:</strong> Editorial hero, philosophy &amp; capabilities
+            <br>• <strong>02 / Projects:</strong> Case studies with full-viewport (<code>96vw–98vw</code>) lightbox zoom for photos &amp; A-series CAD sheets
+            <br>• <strong>03 / Process:</strong> 4-step consultation-to-install workflow
+            <br>• <strong>04 / Brand:</strong> Identity, typography &amp; material standards
+            <br>• <strong>05 / Inquire:</strong> Direct commission brief + SMS/Email dispatch
+            <br>• <strong>06 / Visualizer:</strong> Interactive AI concept &amp; CAD studio
+          </p>
+        </div>
+        <div class="meta-foot">
+          <div class="meta-row"><span>GRID SYSTEM</span><strong>MAX-W-6XL · 1.5PX FRAMES</strong></div>
+          <div class="meta-row"><span>ZOOM MODALS</span><strong>96VW–98VW FULL VIEWPORT</strong></div>
+        </div>
+      </div>
+
+      <div class="col-right" style="justify-content:center;background:var(--paper);padding:0.26in 0.28in;">
+        <div class="specimen-label">LIVE DESKTOP CAPTURE — HTTPS://CASEGOODSOMAHA.COM (1440 × 900)</div>
+        <div class="browser-frame">
+          <div class="browser-bar">
+            <div class="browser-dots">
+              <span style="background:#EF6922;"></span>
+              <span style="background:#FDCB33;"></span>
+              <span style="background:#27AAE0;"></span>
+            </div>
+            <span>HTTPS://CASEGOODSOMAHA.COM</span>
+            <span>REV 06</span>
+          </div>
+          <img src="/assets/brand_guide_desktop_home.png" alt="Casegoods Desktop Website" style="width:100%;height:3.85in;object-fit:cover;object-position:top;display:block;" />
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:0.12in;font-family:'Casegoods CAD Mono',monospace;font-size:6.4pt;color:#444;">
+          <span>REACT + TAILWIND CSS · CLOUD RUN (REQUEST-BASED)</span>
+          <span>4-WEIGHT CASEGOODS SANS HIERARCHY</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <aside class="rail">
+    <div class="rail-text">DESKTOP WEBSITE</div>
+    <div class="rail-text">CASEGOODS · REV 06</div>
+    <div class="rail-page">13</div>
+  </aside>
+</section>
+
+<section class="spread">
+  <div class="frame">
+    <div class="frame-grid">
+      <div class="col-left">
+        <div>
+          <div class="kicker">08 / DIGITAL EXPERIENCE</div>
+          <h2 class="section-title sm">Mobile &amp; Concept Visualizer</h2>
+          <div class="accent-bar blue"></div>
+          <p class="body-copy">
+            <strong>Mobile-First Studio Card:</strong> On phones, Casegoods delivers a crisp, scannable vertical layout with tap-friendly <code>9px</code> bordered cards, one-tap SMS/Email actions, and a dedicated Mobile Business Card view.
+          </p>
+          <p class="body-copy">
+            <strong>06 / Custom Concept Visualizer:</strong> Allows prospective clients to prototype a custom furniture or built-in piece in <strong>3D Realistic Rendering</strong> or <strong>2D CAD Elevation Sketch</strong> mode before requesting a quote—powered by our zero-cost open-source <strong>FLUX.1-schnell</strong> &amp; <strong>FLUX.1-Kontext</strong> pipeline.
+          </p>
+        </div>
+        <div class="meta-foot">
+          <div class="meta-row"><span>AI ENGINE</span><strong>CLOUDFLARE + HF FLUX (FREE)</strong></div>
+          <div class="meta-row"><span>RATE GUARD</span><strong>5/HR PER IP · 25/DAY CAP</strong></div>
+        </div>
+      </div>
+
+      <div class="col-right" style="display:grid;grid-template-columns:2.15in 1fr;gap:0.24in;align-items:center;background:#FFFFFF;padding:0.24in 0.28in;">
+        <div style="display:flex;flex-direction:column;align-items:center;">
+          <div class="specimen-label">LIVE MOBILE (390 × 844)</div>
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <img src="/assets/brand_guide_mobile_home.png" alt="Casegoods Mobile Website" />
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:0.12in;">
+          <div class="specimen-label">CONCEPT VISUALIZER — 6-STEP CONFIGURATOR SPEC</div>
+          <div style="border:1.25px solid #000;border-radius:7px;overflow:hidden;">
+            <div style="background:var(--concrete);padding:5px 10px;border-bottom:1px solid #000;font-size:7.4pt;font-weight:700;">01 / Describe Your Custom Piece Or Pick A Template</div>
+            <div style="padding:7px 10px;font-size:7.3pt;font-weight:300;">6 signature starting templates (Wet Bar, Mortise Wall, Hi-Fi Console, Hidden Built-In, Dining Table, Kitchen Island).</div>
+          </div>
+          <div style="border:1.25px solid #000;border-radius:7px;overflow:hidden;">
+            <div style="background:var(--blue);padding:5px 10px;border-bottom:1px solid #000;font-size:7.4pt;font-weight:700;">02 / Primary Material (11 Natural Swatches + Custom)</div>
+            <div style="padding:7px 10px;font-size:7.3pt;font-weight:300;">Strictly natural unstained hardwoods, Baltic Birch ply, brushed metal, and honed stone with live thumbnail previews.</div>
+          </div>
+          <div style="border:1.25px solid #000;border-radius:7px;overflow:hidden;">
+            <div style="background:var(--concrete);padding:5px 10px;border-bottom:1px solid #000;font-size:7.4pt;font-weight:700;">03 / Rubio Monocoat Stain &amp; Finish (40 Official Colors)</div>
+            <div style="padding:7px 10px;font-size:7.3pt;font-weight:300;">Complete Rubio Monocoat Oil Plus 2C color chart grouped by tone, plus Raw Unfinished &amp; Waterborne Matte Poly.</div>
+          </div>
+          <div style="border:1.25px solid #000;border-radius:7px;overflow:hidden;">
+            <div style="background:var(--yellow);padding:5px 10px;border-bottom:1px solid #000;font-size:7.4pt;font-weight:700;">04 / Architectural Direction (14 Curated Styles)</div>
+            <div style="padding:7px 10px;font-size:7.3pt;font-weight:300;">Architectural Minimalist, Mid-Century Modern, Japandi, Scandinavian Craft, Shaker, Warm Brutalist, and more.</div>
+          </div>
+          <div style="border:1.25px solid #000;border-radius:7px;overflow:hidden;">
+            <div style="background:var(--orange);padding:5px 10px;border-bottom:1px solid #000;font-size:7.4pt;font-weight:700;">05 / Millwork &amp; Joinery (30 Options, Unlimited Picks)</div>
+            <div style="padding:7px 10px;font-size:7.3pt;font-weight:300;">10 Doors &amp; Access, 10 Texture &amp; Joinery, and 10 Hardware &amp; Lighting chips—plus optional 06 / Room Photo Upload.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <aside class="rail">
+    <div class="rail-text">MOBILE & VISUALIZER</div>
+    <div class="rail-text">CASEGOODS · REV 06</div>
+    <div class="rail-page">14</div>
+  </aside>
+</section>
+
+<section class="spread">
+  <div class="frame">
+    <div class="frame-grid">
+      <div class="col-left">
+        <div>
+          <div class="kicker">09 / DESIGN TOKENS</div>
+          <h2 class="section-title sm">UI Components &amp; Tokens</h2>
+          <div class="accent-bar black"></div>
+          <p class="body-copy">
+            Every interactive component across the website follows the same tactile architectural rules: <strong>1.5px</strong> or <strong>1px Drafting Black borders</strong>, crisp <strong>9px</strong> outer corner radii (<code>7px</code> for buttons/chips, <code>5px</code> for badges), and high-contrast flat color states.
+          </p>
+          <p class="body-copy">
+            <strong>Interactive States:</strong> Resting controls sit on crisp Paper White with black ink; hovering or activating shifts cleanly to Bauhaus Orange (<code>#EF6922</code>), Architectural Yellow (<code>#FDCB33</code>), or Neutral Concrete (<code>#CBCBCB</code>)—with zero blur, zero glow, and zero drop shadow.
+          </p>
+        </div>
+        <div class="meta-foot">
+          <div class="meta-row"><span>CARD RADIUS</span><strong>9 PX · BORDER 1.5 PX #000</strong></div>
+          <div class="meta-row"><span>CHIP RADIUS</span><strong>7 PX · BORDER 1 PX #000</strong></div>
+          <div class="meta-row"><span>BADGE RADIUS</span><strong>5 PX · CAD MONO CAPS</strong></div>
+        </div>
+      </div>
+
+      <div class="col-right" style="justify-content:space-between;gap:0.16in;background:#FFFFFF;padding:0.24in 0.28in;">
+        <div>
+          <div class="specimen-label">LIVE COMPONENT KIT — BUTTONS, CHIPS &amp; STATUS BADGES</div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:0.14in;border:1px solid var(--rule);border-radius:8px;background:var(--paper);">
+            <span style="background:var(--orange);color:#000;border:1.5px solid #000;border-radius:9px;padding:7px 14px;font-size:8pt;font-weight:500;">Generate Custom Concept</span>
+            <span style="background:var(--yellow);color:#000;border:1.5px solid #000;border-radius:9px;padding:7px 14px;font-size:8pt;font-weight:500;">2D Elevation Sketch</span>
+            <span style="background:#FFF;color:#000;border:1.5px solid #000;border-radius:9px;padding:7px 14px;font-size:8pt;font-weight:400;">Secondary Action</span>
+            <span style="background:#000;color:#FFF;border:1.5px solid #000;border-radius:9px;padding:7px 14px;font-size:8pt;font-weight:500;">Download CAD PDF</span>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:0.10in;">
+            <span class="pill orange">DWG-CG-006</span>
+            <span class="pill blue">RIFT WHITE OAK</span>
+            <span class="pill yellow">± 1/32" TOLERANCE</span>
+            <span class="pill">FLUSH INSET FRAME</span>
+            <span class="pill black">REV 06 APPROVED</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="specimen-label">FLUSH-HEADER DRAFTING CARD PATTERN</div>
+          <div style="border:1.5px solid #000;border-radius:9px;overflow:hidden;">
+            <div style="background:#000;color:#FFF;padding:7px 12px;display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #000;">
+              <span style="font-size:8.5pt;font-weight:700;">01 / Section Title Block Header</span>
+              <span class="mono" style="font-size:6.5pt;color:var(--yellow);">SHEET CODE</span>
+            </div>
+            <div style="padding:0.12in 0.14in;background:#FFF;display:grid;grid-template-columns:1fr 1fr;gap:0.12in;">
+              <div style="border:1px solid #000;border-radius:7px;overflow:hidden;">
+                <div style="background:var(--blue);padding:4px 9px;border-bottom:1px solid #000;font-size:7pt;font-weight:700;">02 / Field Label Bar</div>
+                <div style="padding:7px 9px;font-size:7.6pt;font-weight:300;">Flush input or dropdown control on pure white surface.</div>
+              </div>
+              <div style="border:1px solid #000;border-radius:7px;overflow:hidden;">
+                <div style="background:var(--yellow);padding:4px 9px;border-bottom:1px solid #000;font-size:7pt;font-weight:700;">03 / Callout Specification</div>
+                <div style="padding:7px 9px;font-size:7.6pt;font-weight:300;">Zero box-shadow, sharp 1px border, high-contrast legibility.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="specimen-label">CORE DESIGN TOKEN REFERENCE</div>
+          <table class="spec-table">
+            <thead>
+              <tr><th>Token</th><th>Value</th><th>Application</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono">--CG-RADIUS-CARD</td><td class="mono">9PX</td><td>Main drafting containers, modals, primary buttons</td></tr>
+              <tr><td class="mono">--CG-BORDER-FRAME</td><td class="mono">1.5PX SOLID #000000</td><td>Outer sheet frames, header dividers, active controls</td></tr>
+              <tr><td class="mono">--CG-MODAL-ZOOM</td><td class="mono">96VW–98VW / 94VH–97VH</td><td>Full-viewport CAD &amp; photography inspection lightboxes</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <aside class="rail">
+    <div class="rail-text">UI COMPONENTS & TOKENS</div>
+    <div class="rail-text">CASEGOODS · REV 06</div>
+    <div class="rail-page">15</div>
+  </aside>
+</section>
+
+<section class="spread">
+  <div class="frame">
+    <div class="frame-grid equal-2">
+      <div class="col-left" style="background:var(--black);color:var(--white);border-right:none;">
+        <div>
+          <div class="kicker" style="color:var(--yellow);">10 / STUDIO DIRECTORY</div>
+          <h2 class="section-title" style="color:var(--white);">Build Something Permanent.</h2>
+          <div class="accent-bar"></div>
+          <p class="body-copy" style="color:rgba(255,255,255,0.84);">
+            For architectural millwork commissions, custom heirloom furniture, trade CAD collaboration, or press &amp; brand asset requests, contact the Omaha studio directly.
+          </p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:0.12in;">
+          <div style="background:#FFFFFF;border-radius:8px;padding:0.16in 0.20in;width:fit-content;">
+            <img src="/assets/casegoods_logo_2340.png" alt="casegoods logo" style="height:0.54in;width:auto;display:block;" />
+          </div>
+          <div style="border-top:1px solid rgba(255,255,255,0.22);padding-top:0.14in;font-family:'Casegoods CAD Mono',monospace;font-size:7.6pt;line-height:1.75;color:#FFF;">
+            <div>JOSH HEINKE · FOUNDER &amp; PRINCIPAL</div>
+            <div style="color:var(--orange);">JOSH@CASEGOODSOMAHA.COM</div>
+            <div>402-830-8782 · OMAHA, NEBRASKA</div>
+            <div style="color:var(--blue);">HTTPS://CASEGOODSOMAHA.COM</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-right" style="justify-content:space-between;background:#FFFFFF;padding:0.38in 0.36in;">
+        <div>
+          <div class="specimen-label">DOCUMENT REVISION &amp; APPROVAL LOG</div>
+          <table class="spec-table" style="margin-top:6px;">
+            <thead>
+              <tr><th>Rev</th><th>Date</th><th>Milestone Summary</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono"><strong>REV 04</strong></td><td class="mono">2026-12-02</td><td>Initial digital studio brand guide &amp; palette lock</td></tr>
+              <tr><td class="mono"><strong>REV 05</strong></td><td class="mono">2026-12-10</td><td>Bespoke Casegoods Sans &amp; CAD Mono fonts, exploded bed icon, chair-aligned logo, A-series CAD sync</td></tr>
+              <tr><td class="mono" style="color:var(--orange);"><strong>REV 06</strong></td><td class="mono">2026-12-22</td><td>16-page editorial monograph; double-story flat-foot 'a'; 11 natural timber swatches; 40-color Rubio Monocoat finish system; full website &amp; UI token spec</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="border:1.5px solid #000;border-radius:8px;padding:0.18in;background:var(--paper);text-align:center;">
+          <img src="/assets/brand_icons_bc.png" alt="Casegoods 4 Studio Icons" style="height:0.52in;width:auto;display:block;margin:0 auto 0.10in auto;" />
+          <div style="font-size:10pt;font-weight:500;">Handcrafted In Omaha, Nebraska</div>
+          <div class="mono" style="font-size:6.5pt;color:#555;margin-top:4px;">© 2026 CASEGOODS LLC · ALL RIGHTS RESERVED · BRAND GUIDELINES REV 06</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <aside class="rail">
+    <div class="rail-text">CONTACT & REVISION LOG</div>
+    <div class="rail-text">CASEGOODS · REV 06</div>
+    <div class="rail-page">16</div>
+  </aside>
+</section>
+
+</body>
+</html>
