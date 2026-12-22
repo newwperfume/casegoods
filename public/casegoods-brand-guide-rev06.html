@@ -760,7 +760,11 @@ table.cg-table tbody tr:last-child td {
 <div class="toc-item"><span class="toc-num">11</span><span class="toc-name">Architectural CAD Sheets (A-Series)</span><span class="toc-pg">12</span></div>
 <div class="toc-item"><span class="toc-num">12</span><span class="toc-name">Website Architecture (Desktop)</span><span class="toc-pg">13</span></div>
 <div class="toc-item"><span class="toc-num">13</span><span class="toc-name">Mobile UX & Concept Visualizer</span><span class="toc-pg">14</span></div>
-<div class="toc-item"><span class="toc-num">14</span><span class="toc-name">UI Components, Tokens & Contact</span><span class="toc-pg">15–16</span></div>
+<div class="toc-item"><span class="toc-num">14</span><span class="toc-name">Mortise Wall: Grid & Archetypes</span><span class="toc-pg">15</span></div>
+<div class="toc-item"><span class="toc-num">15</span><span class="toc-name">Mortise Wall: 7 Items & Size Matrix</span><span class="toc-pg">16</span></div>
+<div class="toc-item"><span class="toc-num">16</span><span class="toc-name">Mortise Wall: Props & Interactions</span><span class="toc-pg">17</span></div>
+<div class="toc-item"><span class="toc-num">17</span><span class="toc-name">Mortise Wall: Lighting (2700K–5000K)</span><span class="toc-pg">18</span></div>
+<div class="toc-item"><span class="toc-num">18</span><span class="toc-name">UI Components, Tokens & Contact</span><span class="toc-pg">19–20</span></div>
           </div>
         </div>
         <div class="meta-foot">
@@ -1739,7 +1743,428 @@ table.cg-table tbody tr:last-child td {
     <div class="frame-grid">
       <div class="col-left">
         <div>
-          <div class="kicker">09 / DESIGN TOKENS</div>
+          <div class="kicker">09 / INTERACTIVE MORTISE WALL</div>
+          <h2 class="section-title sm">Mortise Wall Architecture</h2>
+          <div class="accent-bar orange"></div>
+          <p class="body-copy">
+            The interactive <strong>Mortise Wall</strong> on the Casegoods landing page is a live 1:1 digital twin of our signature CNC-milled peg-and-mortise hardwood wall system—letting visitors place, resize, illuminate, furnish, and drag modular components directly on the grid.
+          </p>
+          <p class="body-copy">
+            <strong>Exact Grid &amp; Joinery Spec:</strong> Derived from <code>peg_pattern.svg</code>, every vertical stadium mortise measures <strong>63 × 117 units</strong> (<code>R = 18</code> corner radius) on a <strong>306 × 387</strong> pitch. All carcasses feature exposed <strong>3/4" 13-ply Baltic Birch</strong> edges with <code>1/8"</code> CNC rounding and <code>3/8" × 3/4"</code> half-lap dados.
+          </p>
+          <p class="body-copy">
+            <strong>Directional Studio Shadows:</strong> A fixed upper-left studio light vector (<code>KX = 0.54</code>, <code>KY = 0.64</code>) projects true-depth 3D isometric shadows behind every bracket, rod, cabinet, and prop.
+          </p>
+        </div>
+        <div class="meta-foot">
+          <div class="meta-row"><span>SLOT GEOMETRY</span><strong>63 × 117 · R18 STADIUM</strong></div>
+          <div class="meta-row"><span>GRID PITCH</span><strong>306 PX (X) × 387 PX (Y)</strong></div>
+          <div class="meta-row"><span>SHADOW VECTOR</span><strong>KX 0.54 · KY 0.64</strong></div>
+        </div>
+      </div>
+
+      <div class="col-right" style="justify-content:space-between;gap:0.16in;padding:0.24in 0.28in;">
+        <!-- Mortise slot engineering diagram -->
+        <div style="display:grid;grid-template-columns:1.85in 1fr;gap:0.18in;align-items:center;border:1px solid var(--rule);border-radius:8px;background:var(--paper);padding:0.14in 0.18in;">
+          <div style="display:flex;justify-content:center;align-items:center;gap:0.22in;padding:0.10in;background:#FFF;border:1px dashed rgba(0,0,0,0.3);border-radius:6px;">
+            <div style="width:0.22in;height:0.42in;border:1.5px solid #000;border-radius:6px;background:var(--paper);"></div>
+            <div style="width:0.22in;height:0.42in;border:1.5px solid var(--orange);border-radius:6px;background:rgba(239,105,34,0.12);"></div>
+            <div style="width:0.22in;height:0.42in;border:1.5px solid #000;border-radius:6px;background:var(--paper);"></div>
+          </div>
+          <div>
+            <div class="mono" style="font-size:6.4pt;font-weight:700;color:var(--orange);">LIVE TOOLBAR CONTROLS</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;">
+              <span class="pill">7 WALL TOOLS</span>
+              <span class="pill blue">W / H SIZE STEPPERS</span>
+              <span class="pill yellow">4 KELVIN LIGHTS</span>
+              <span class="pill">PROPS: ON / OFF</span>
+              <span class="pill orange">REARRANGE (8 ARCHETYPES)</span>
+              <span class="pill black">CLICK-PLACE &amp; DRAG</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8 Rearrange Room Archetypes Table -->
+        <div class="cg-table-card">
+          <div class="cg-table-header">
+            <span class="hdr-title">Rearrange Engine — 8 Architectural Room Archetypes</span>
+            <span class="hdr-code">MW-ARCH-15</span>
+          </div>
+          <table class="cg-table">
+            <thead>
+              <tr><th>#</th><th>Room Archetype</th><th>Density</th><th>Signature Program</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="mono"><strong>00</strong></td><td><strong>Minimalist Sculptural</strong></td><td class="mono">2–4 PCS</td><td>Wide credenza, linear sconce, open cube, generous negative space</td></tr>
+              <tr><td class="mono"><strong>01</strong></td><td><strong>Entryway &amp; Mudroom</strong></td><td class="mono">3–5 PCS</td><td>Coat shelf + rod, 3-col peg rail, drop cabinet, task sconce</td></tr>
+              <tr><td class="mono"><strong>02</strong></td><td><strong>Living / Reading Library</strong></td><td class="mono">4–6 PCS</td><td>Wide credenza, book trough, LP cube, plant ledge, wall sconce</td></tr>
+              <tr><td class="mono"><strong>03</strong></td><td><strong>Gallery Display &amp; Light</strong></td><td class="mono">2–5 PCS</td><td>Tall open cube vitrines, 6-col floating ledge, linear sconce</td></tr>
+              <tr><td class="mono"><strong>04</strong></td><td><strong>Studio Wardrobe</strong></td><td class="mono">4–6 PCS</td><td>Tall flank cabinet, 6-col coat rod, 4-col peg rail, plant shelf</td></tr>
+              <tr><td class="mono"><strong>05</strong></td><td><strong>Full Feature Wall</strong></td><td class="mono">6–8 PCS</td><td>Complete balanced program utilizing all 7 modular wall tools</td></tr>
+              <tr><td class="mono"><strong>06</strong></td><td><strong>Compact Study</strong></td><td class="mono">3–4 PCS</td><td>6-col book shelf, 5-col sconce, open cube, optional peg hook</td></tr>
+              <tr><td class="mono"><strong>07</strong></td><td><strong>Dual-Cabinet Credenza</strong></td><td class="mono">4–7 PCS</td><td>7-col horizontal + 5-col tall cabinet pairing with upper shelves</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <aside class="rail">
+    <div class="rail-text">MORTISE WALL ARCHITECTURE</div>
+    <div class="rail-text">CASEGOODS · REV 06</div>
+    <div class="rail-page">15</div>
+  </aside>
+</section>
+
+<section class="spread">
+  <div class="frame">
+    <div class="frame-grid">
+      <div class="col-left">
+        <div>
+          <div class="kicker">09 / INTERACTIVE MORTISE WALL</div>
+          <h2 class="section-title sm">7 Modular Items &amp; Size Controls</h2>
+          <div class="accent-bar blue"></div>
+          <p class="body-copy">
+            Every Mortise Wall piece snaps cleanly onto the mortise grid and supports real-time <strong>Width (W)</strong> and—for multi-row volumes—<strong>Height (H)</strong> resizing directly from the toolbar stepper before placement.
+          </p>
+          <p class="body-copy">
+            <strong>Additive Canvas &amp; Drag-to-Reposition:</strong> Clicking any open mortise adds the active piece at its configured <code>W × H</code> span. Placed items can be dragged freely to any non-overlapping grid coordinates without clearing the wall.
+          </p>
+          <p class="body-copy">
+            <strong>Responsive Collision Guards:</strong> Items automatically avoid the top logo lockup, black statement bar, and bottom navigation dock on both desktop and mobile viewports.
+          </p>
+        </div>
+        <div class="meta-foot">
+          <div class="meta-row"><span>TOTAL MODULAR TOOLS</span><strong>7 ARCHITECTURAL PIECES</strong></div>
+          <div class="meta-row"><span>WIDTH ADJUSTABLE</span><strong>ALL 7 ITEMS (1–10 COLS)</strong></div>
+          <div class="meta-row"><span>HEIGHT ADJUSTABLE</span><strong>CABINET (2–6) · CUBE (2–5)</strong></div>
+        </div>
+      </div>
+
+      <div class="col-right" style="justify-content:space-between;gap:0.14in;padding:0.22in 0.26in;">
+        <div class="cg-table-card">
+          <div class="cg-table-header">
+            <span class="hdr-title">Complete Mortise Wall Item &amp; Dimension Matrix</span>
+            <span class="hdr-code">MW-SPEC-16</span>
+          </div>
+          <table class="cg-table">
+            <thead>
+              <tr><th>Item</th><th>Width (W)</th><th>Height (H)</th><th>Default</th><th>Material &amp; Joinery Specification</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>01 / Hook</strong></td>
+                <td class="mono">1–6 COLS</td>
+                <td class="mono">1 ROW</td>
+                <td class="mono">1 × 1</td>
+                <td>Single 3/4" Baltic Birch peg or wide 3–6 col entryway peg rail with rounded tip &amp; multi-ply edge</td>
+              </tr>
+              <tr>
+                <td><strong>02 / Shelf + Rod</strong></td>
+                <td class="mono">4–9 COLS</td>
+                <td class="mono">2 ROWS</td>
+                <td class="mono">5 × 2</td>
+                <td>Twin Baltic Birch cheek brackets, half-lap shelf board, and 1.3125" satin tubular chrome closet rod</td>
+              </tr>
+              <tr>
+                <td><strong>03 / Cabinet</strong></td>
+                <td class="mono">4–10 COLS</td>
+                <td class="mono">2–6 ROWS</td>
+                <td class="mono">5 × 3</td>
+                <td>Exposed 13-ply Baltic Birch carcass with recessed cavity &amp; interactive Hard Maple bypass sliding doors</td>
+              </tr>
+              <tr>
+                <td><strong>04 / Open Cube</strong></td>
+                <td class="mono">3–8 COLS</td>
+                <td class="mono">2–5 ROWS</td>
+                <td class="mono">4 × 3</td>
+                <td>Exposed 13-ply display vitrine, vertical-grain wood back panel &amp; optional 1.5" setback 4-wall cove LED</td>
+              </tr>
+              <tr>
+                <td><strong>05 / Wall Shelf</strong></td>
+                <td class="mono">3–10 COLS</td>
+                <td class="mono">2 ROWS</td>
+                <td class="mono">5 × 2</td>
+                <td>Cantilevered 13-ply horizontal ledge with twin rounded-top CNC rear mounting ears &amp; under-corbels</td>
+              </tr>
+              <tr>
+                <td><strong>06 / Book Shelf</strong></td>
+                <td class="mono">4–10 COLS</td>
+                <td class="mono">2 ROWS</td>
+                <td class="mono">5 × 2</td>
+                <td>Open-top 3-sided Baltic Birch U-cradle with 3/8" × 3/4" half-lap dado joinery for books &amp; vinyl LPs</td>
+              </tr>
+              <tr>
+                <td><strong>07 / Wall Sconce</strong></td>
+                <td class="mono">2–8 COLS</td>
+                <td class="mono">1 ROW</td>
+                <td class="mono">4 × 1</td>
+                <td>Linear timber-cheek architectural fixture with concealed recessed diffuser &amp; downward wall-grazing wash</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0.12in;">
+          <div style="border:1px solid var(--rule);border-radius:7px;padding:0.10in 0.12in;background:var(--paper);">
+            <div class="mono" style="font-size:6.2pt;color:var(--orange);font-weight:700;">SIZE SCALING RULE</div>
+            <div style="font-size:7.3pt;font-weight:300;margin-top:3px;">Hooks expand into multi-peg rails (3–6 cols); Cabinets scale from low credenzas (10×2) to tall armoires (4×6).</div>
+          </div>
+          <div style="border:1px solid var(--rule);border-radius:7px;padding:0.10in 0.12in;background:var(--paper);">
+            <div class="mono" style="font-size:6.2pt;color:var(--blue);font-weight:700;">EDGE CONSISTENCY</div>
+            <div style="font-size:7.3pt;font-weight:300;margin-top:3px;">Every piece shares uniform 3/4" 13-ply Baltic Birch laminations and consistent 1/8" CNC radiused corners.</div>
+          </div>
+          <div style="border:1px solid var(--rule);border-radius:7px;padding:0.10in 0.12in;background:var(--paper);">
+            <div class="mono" style="font-size:6.2pt;color:#000;font-weight:700;">CLICK INTERACTION</div>
+            <div style="font-size:7.3pt;font-weight:300;margin-top:3px;">Click Cabinets to slide doors; click Sconces/Cubes to toggle lights; click Hooks/Shelves to toggle props.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <aside class="rail">
+    <div class="rail-text">MORTISE WALL ITEMS & SIZES</div>
+    <div class="rail-text">CASEGOODS · REV 06</div>
+    <div class="rail-page">16</div>
+  </aside>
+</section>
+
+<section class="spread">
+  <div class="frame">
+    <div class="frame-grid">
+      <div class="col-left">
+        <div>
+          <div class="kicker">09 / INTERACTIVE MORTISE WALL</div>
+          <h2 class="section-title sm">Studio Props &amp; Tactile Details</h2>
+          <div class="accent-bar yellow"></div>
+          <p class="body-copy">
+            Props bring human scale and everyday function to the architectural wall without cluttering the clean drafting aesthetic. Every prop is custom-drawn in crisp architectural linework with calibrated studio shadows.
+          </p>
+          <p class="body-copy">
+            <strong>Global &amp; Per-Item Toggling:</strong> Visitors can toggle all props simultaneously via the toolbar's <strong>Props: On / Off</strong> button, or click any individual Hook, Shelf + Rod, Wall Shelf, or Book Shelf to style pieces one by one.
+          </p>
+          <p class="body-copy">
+            <strong>Interactive Sliding Doors:</strong> Cabinets feature live animated bypass doors—clicking the left or right door smoothly slides it along the recessed track to reveal the shadowed cabinet interior.
+          </p>
+        </div>
+        <div class="meta-foot">
+          <div class="meta-row"><span>GLOBAL TOGGLE</span><strong>PROPS: ON / OFF BUTTON</strong></div>
+          <div class="meta-row"><span>PER-ITEM TOGGLE</span><strong>DIRECT CLICK ON OBJECT</strong></div>
+          <div class="meta-row"><span>DOOR MOTION</span><strong>SMOOTH ANIMATED BYPASS</strong></div>
+        </div>
+      </div>
+
+      <div class="col-right" style="justify-content:space-between;gap:0.14in;padding:0.22in 0.26in;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.12in;">
+          <div style="border:1.25px solid #000;border-radius:8px;overflow:hidden;background:#FFF;">
+            <div style="background:var(--paper);padding:5px 10px;border-bottom:1px solid #000;display:flex;justify-content:space-between;">
+              <span style="font-size:7.6pt;font-weight:700;">Hook &amp; Peg Rail Props</span>
+              <span class="mono" style="font-size:6pt;color:var(--orange);">1–6 COLS</span>
+            </div>
+            <div style="padding:9px 10px;font-size:7.5pt;font-weight:300;line-height:1.45;">
+              <strong>Filson-Style Field Backpack:</strong> Canvas pack with compression straps &amp; signature burnt-orange bartack stitch.<br>
+              <strong>Wide-Brim Stetson Felt Hat:</strong> Flat architectural oval brim, dark grosgrain hatband, ribbon keeper &amp; cattleman crease. On 3–6 col rails, props flank exposed birch pegs cleanly.
+            </div>
+          </div>
+
+          <div style="border:1.25px solid #000;border-radius:8px;overflow:hidden;background:#FFF;">
+            <div style="background:var(--paper);padding:5px 10px;border-bottom:1px solid #000;display:flex;justify-content:space-between;">
+              <span style="font-size:7.6pt;font-weight:700;">Shelf + Rod Wardrobe Props</span>
+              <span class="mono" style="font-size:6pt;color:var(--blue);">4–9 COLS</span>
+            </div>
+            <div style="padding:9px 10px;font-size:7.5pt;font-weight:300;line-height:1.45;">
+              <strong>Minimal Clothing Hangers:</strong> Pure 2D edge-on Hard Maple / chalk vertical profiles scaled strictly to the 1.3125" tubular chrome rod—while the projected wall shadow reveals the full 3D open-triangle hanger geometry along <code>(KX, KY)</code>.
+            </div>
+          </div>
+
+          <div style="border:1.25px solid #000;border-radius:8px;overflow:hidden;background:#FFF;">
+            <div style="background:var(--paper);padding:5px 10px;border-bottom:1px solid #000;display:flex;justify-content:space-between;">
+              <span style="font-size:7.6pt;font-weight:700;">Wall Shelf Botanical Prop</span>
+              <span class="mono" style="font-size:6pt;color:var(--orange);">3–10 COLS</span>
+            </div>
+            <div style="padding:9px 10px;font-size:7.5pt;font-weight:300;line-height:1.45;">
+              <strong>Architectural Potted Plant:</strong> Sculptural Rubber / Fiddle-Leaf foliage drawn cleanly behind a tapered matte ceramic cylindrical vessel resting flush on a matching slim saucer, casting a soft foliage shadow onto the wall.
+            </div>
+          </div>
+
+          <div style="border:1.25px solid #000;border-radius:8px;overflow:hidden;background:#FFF;">
+            <div style="background:var(--paper);padding:5px 10px;border-bottom:1px solid #000;display:flex;justify-content:space-between;">
+              <span style="font-size:7.6pt;font-weight:700;">Book Shelf Monograph Row</span>
+              <span class="mono" style="font-size:6pt;color:#000;">4–10 COLS</span>
+            </div>
+            <div style="padding:9px 10px;font-size:7.5pt;font-weight:300;line-height:1.45;">
+              <strong>Monotone Art &amp; Architecture Books:</strong> Curated varied-height spines peeking cleanly above the open-top Baltic Birch U-box, finished with 1–2 gently leaning volumes, ambient occlusion base line, and stepped cast shadows.
+            </div>
+          </div>
+        </div>
+
+        <div class="cg-table-card">
+          <div class="cg-table-header">
+            <span class="hdr-title">Interactive Cabinet Bypass Door Mechanism</span>
+            <span class="hdr-code">MW-DOOR-17</span>
+          </div>
+          <div style="padding:0.12in 0.16in;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0.14in;font-size:7.5pt;">
+            <div>
+              <div class="mono" style="font-size:6pt;color:var(--orange);font-weight:700;">FRONT &amp; REAR PANELS</div>
+              <div style="font-weight:300;margin-top:3px;">Natural Hard Maple horizontal-grain sliding doors with CNC-routed pill finger pulls on outer edges.</div>
+            </div>
+            <div>
+              <div class="mono" style="font-size:6pt;color:var(--blue);font-weight:700;">LEFT / RIGHT SLIDE</div>
+              <div style="font-weight:300;margin-top:3px;">Clicking either side smoothly animates <code>doorProgress</code> (0→1) to reveal the recessed interior cavity.</div>
+            </div>
+            <div>
+              <div class="mono" style="font-size:6pt;color:#000;font-weight:700;">DYNAMIC CAST SHADOW</div>
+              <div style="font-weight:300;margin-top:3px;">Front left bypass door casts a real-time overlap shadow across the rear right door and interior wall.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <aside class="rail">
+    <div class="rail-text">MORTISE WALL PROPS</div>
+    <div class="rail-text">CASEGOODS · REV 06</div>
+    <div class="rail-page">17</div>
+  </aside>
+</section>
+
+<section class="spread">
+  <div class="frame">
+    <div class="frame-grid">
+      <div class="col-left">
+        <div>
+          <div class="kicker">09 / INTERACTIVE MORTISE WALL</div>
+          <h2 class="section-title sm">Architectural Lighting System</h2>
+          <div class="accent-bar yellow"></div>
+          <p class="body-copy">
+            Both <strong>Wall Sconces</strong> and <strong>Open Cubes</strong> integrate live calibrated architectural LED lighting directly inside the Mortise Wall canvas—allowing clients to preview how wood grain responds to warm vs. neutral light temperatures.
+          </p>
+          <p class="body-copy">
+            <strong>4 Kelvin Presets:</strong> Switch seamlessly between <strong>2700K</strong>, <strong>3000K</strong>, <strong>4000K</strong>, and <strong>5000K</strong> in the toolbar. Each preset updates the diffuser core, mid-wash glow, wall-grazing falloff, and interior cove rim simultaneously.
+          </p>
+          <p class="body-copy">
+            <strong>Power Controls:</strong> Toggle individual fixtures with a direct click, or switch all lightable items globally via the toolbar's <strong>Light On / Off</strong> control.
+          </p>
+        </div>
+        <div class="meta-foot">
+          <div class="meta-row"><span>KELVIN RANGE</span><strong>2700K · 3000K · 4000K · 5000K</strong></div>
+          <div class="meta-row"><span>LIGHTABLE ITEMS</span><strong>WALL SCONCE &amp; OPEN CUBE</strong></div>
+          <div class="meta-row"><span>CUSTOM SCONCES</span><strong>STL 3D UPLOAD SUPPORTED</strong></div>
+        </div>
+      </div>
+
+      <div class="col-right" style="justify-content:space-between;gap:0.16in;padding:0.24in 0.28in;">
+        <div>
+          <div class="specimen-label">FOUR CALIBRATED COLOR TEMPERATURE PRESETS (LIGHT_KELVIN_PRESETS)</div>
+          <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:0.12in;">
+            
+    <div style="border:1.25px solid #000;border-radius:8px;overflow:hidden;background:#FFF;display:flex;flex-direction:column;">
+      <div style="height:0.22in;background:#FFF5C4;border-bottom:1px solid rgba(0,0,0,0.14);padding:3px 10px;display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-family:'Casegoods CAD Mono',monospace;font-size:5.6pt;color:#444;">CORE</span>
+        <span style="font-family:'Casegoods CAD Mono',monospace;font-size:5.6pt;color:#444;">#FFF5C4</span>
+      </div>
+      <div style="height:0.50in;background:#FDCB33;padding:6px 10px;display:flex;flex-direction:column;justify-content:space-between;border-bottom:1px solid #000;">
+        <span style="font-family:'Casegoods CAD Mono',monospace;font-size:11pt;font-weight:700;color:#000;">2700K</span>
+        <span style="font-family:'Casegoods CAD Mono',monospace;font-size:5.6pt;color:#222;">RGB 255, 232, 150</span>
+      </div>
+      <div style="padding:8px 10px;flex:1;">
+        <div style="font-size:8pt;font-weight:700;">Warm Candle / Amber</div>
+        <div style="font-size:7pt;font-weight:300;color:#444;margin-top:3px;line-height:1.38;">Intimate hospitality & evening architectural warmth</div>
+      </div>
+    </div>
+    <div style="border:1.25px solid #000;border-radius:8px;overflow:hidden;background:#FFF;display:flex;flex-direction:column;">
+      <div style="height:0.22in;background:#FFFBE4;border-bottom:1px solid rgba(0,0,0,0.14);padding:3px 10px;display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-family:'Casegoods CAD Mono',monospace;font-size:5.6pt;color:#444;">CORE</span>
+        <span style="font-family:'Casegoods CAD Mono',monospace;font-size:5.6pt;color:#444;">#FFFBE4</span>
+      </div>
+      <div style="height:0.50in;background:#FFE7A3;padding:6px 10px;display:flex;flex-direction:column;justify-content:space-between;border-bottom:1px solid #000;">
+        <span style="font-family:'Casegoods CAD Mono',monospace;font-size:11pt;font-weight:700;color:#000;">3000K</span>
+        <span style="font-family:'Casegoods CAD Mono',monospace;font-size:5.6pt;color:#222;">RGB 255, 242, 194</span>
+      </div>
+      <div style="padding:8px 10px;flex:1;">
+        <div style="font-size:8pt;font-weight:700;">Warm Studio White</div>
+        <div style="font-size:7pt;font-weight:300;color:#444;margin-top:3px;line-height:1.38;">Balanced residential gallery & millwork display</div>
+      </div>
+    </div>
+    <div style="border:1.25px solid #000;border-radius:8px;overflow:hidden;background:#FFF;display:flex;flex-direction:column;">
+      <div style="height:0.22in;background:#F7FBFF;border-bottom:1px solid rgba(0,0,0,0.14);padding:3px 10px;display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-family:'Casegoods CAD Mono',monospace;font-size:5.6pt;color:#444;">CORE</span>
+        <span style="font-family:'Casegoods CAD Mono',monospace;font-size:5.6pt;color:#444;">#F7FBFF</span>
+      </div>
+      <div style="height:0.50in;background:#E3F0FB;padding:6px 10px;display:flex;flex-direction:column;justify-content:space-between;border-bottom:1px solid #000;">
+        <span style="font-family:'Casegoods CAD Mono',monospace;font-size:11pt;font-weight:700;color:#000;">4000K</span>
+        <span style="font-family:'Casegoods CAD Mono',monospace;font-size:5.6pt;color:#222;">RGB 234, 244, 255</span>
+      </div>
+      <div style="padding:8px 10px;flex:1;">
+        <div style="font-size:8pt;font-weight:700;">Neutral Daylight</div>
+        <div style="font-size:7pt;font-weight:300;color:#444;margin-top:3px;line-height:1.38;">Clean studio task lighting & true timber inspection</div>
+      </div>
+    </div>
+    <div style="border:1.25px solid #000;border-radius:8px;overflow:hidden;background:#FFF;display:flex;flex-direction:column;">
+      <div style="height:0.22in;background:#E8F7FF;border-bottom:1px solid rgba(0,0,0,0.14);padding:3px 10px;display:flex;align-items:center;justify-content:space-between;">
+        <span style="font-family:'Casegoods CAD Mono',monospace;font-size:5.6pt;color:#444;">CORE</span>
+        <span style="font-family:'Casegoods CAD Mono',monospace;font-size:5.6pt;color:#444;">#E8F7FF</span>
+      </div>
+      <div style="height:0.50in;background:#8DD6F7;padding:6px 10px;display:flex;flex-direction:column;justify-content:space-between;border-bottom:1px solid #000;">
+        <span style="font-family:'Casegoods CAD Mono',monospace;font-size:11pt;font-weight:700;color:#000;">5000K</span>
+        <span style="font-family:'Casegoods CAD Mono',monospace;font-size:5.6pt;color:#222;">RGB 204, 234, 255</span>
+      </div>
+      <div style="padding:8px 10px;flex:1;">
+        <div style="font-size:8pt;font-weight:700;">Cool Daylight</div>
+        <div style="font-size:7pt;font-weight:300;color:#444;margin-top:3px;line-height:1.38;">High-clarity drafting & crisp daylight calibration</div>
+      </div>
+    </div>
+          </div>
+        </div>
+
+        <div class="cg-table-card">
+          <div class="cg-table-header">
+            <span class="hdr-title">Fixture Optical Behavior &amp; Wash Geometry</span>
+            <span class="hdr-code">MW-LIGHT-18</span>
+          </div>
+          <table class="cg-table">
+            <thead>
+              <tr><th>Fixture</th><th>Optical Element</th><th>Beam / Glow Behavior</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Wall Sconce</strong><br><span class="mono" style="font-size:6pt;color:#555;">2–8 COLS × 1 ROW</span></td>
+                <td>Concealed linear diffuser tucked beneath horizontal timber body</td>
+                <td>Projects a concentrated bright diffuser core plus a wide downward architectural wall-grazing wash across mortises below</td>
+              </tr>
+              <tr>
+                <td><strong>Open Cube</strong><br><span class="mono" style="font-size:6pt;color:#555;">3–8 COLS × 2–5 ROWS</span></td>
+                <td>Continuous 4-wall interior cove channel (1.5" setback behind birch frame)</td>
+                <td>Grazes all four inner walls and vertical wood back panel with a soft luminous interior halo when switched on</td>
+              </tr>
+              <tr>
+                <td><strong>Custom 3D Sconces</strong><br><span class="mono" style="font-size:6pt;color:#555;">STUDIO GALLERY</span></td>
+                <td>Interactive STL viewer &amp; custom fixture concepts modal</td>
+                <td>Supports uploading &amp; inspecting custom milled or 3D-printed architectural sconce geometry directly on the site</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <aside class="rail">
+    <div class="rail-text">MORTISE WALL LIGHTING</div>
+    <div class="rail-text">CASEGOODS · REV 06</div>
+    <div class="rail-page">18</div>
+  </aside>
+</section>
+
+<section class="spread">
+  <div class="frame">
+    <div class="frame-grid">
+      <div class="col-left">
+        <div>
+          <div class="kicker">10 / DESIGN TOKENS</div>
           <h2 class="section-title sm">UI Components &amp; Tokens</h2>
           <div class="accent-bar"></div>
           <p class="body-copy">
@@ -1797,7 +2222,7 @@ table.cg-table tbody tr:last-child td {
         <div class="cg-table-card">
           <div class="cg-table-header">
             <span class="hdr-title">Core Design Token Reference</span>
-            <span class="hdr-code">DWG-TOK-15</span>
+            <span class="hdr-code">DWG-TOK-19</span>
           </div>
           <table class="cg-table">
             <thead>
@@ -1817,7 +2242,7 @@ table.cg-table tbody tr:last-child td {
   <aside class="rail">
     <div class="rail-text">UI COMPONENTS & TOKENS</div>
     <div class="rail-text">CASEGOODS · REV 06</div>
-    <div class="rail-page">15</div>
+    <div class="rail-page">19</div>
   </aside>
 </section>
 
@@ -1826,7 +2251,7 @@ table.cg-table tbody tr:last-child td {
     <div class="frame-grid equal-2">
       <div class="col-left" style="background:var(--paper);">
         <div>
-          <div class="kicker">10 / STUDIO DIRECTORY</div>
+          <div class="kicker">11 / STUDIO DIRECTORY</div>
           <h2 class="section-title">Build Something Permanent.</h2>
           <div class="accent-bar orange"></div>
           <p class="body-copy">
@@ -1860,7 +2285,7 @@ table.cg-table tbody tr:last-child td {
             <tbody>
               <tr><td class="mono"><strong>REV 04</strong></td><td class="mono">2026-12-02</td><td>Initial digital studio brand guide &amp; palette lock</td></tr>
               <tr><td class="mono"><strong>REV 05</strong></td><td class="mono">2026-12-10</td><td>Bespoke Casegoods Sans &amp; CAD Mono fonts, exploded bed icon, chair-aligned logo, A-series CAD sync</td></tr>
-              <tr><td class="mono" style="color:var(--orange);"><strong>REV 06</strong></td><td class="mono">2026-12-22</td><td>16-page minimalist architectural monograph; double-story flat-foot 'a'; uniform-grain natural timber swatches; 40-color Rubio Monocoat system; true R0.25" die-cut card; full web &amp; UI spec</td></tr>
+              <tr><td class="mono" style="color:var(--orange);"><strong>REV 06</strong></td><td class="mono">2026-12-22</td><td>20-page minimalist architectural monograph; double-story flat-foot 'a'; uniform-grain natural timber swatches; 40-color Rubio Monocoat system; true R0.25" die-cut card; complete 4-page Mortise Wall spec (items, props, lighting, sizes)</td></tr>
             </tbody>
           </table>
         </div>
@@ -1877,7 +2302,7 @@ table.cg-table tbody tr:last-child td {
   <aside class="rail">
     <div class="rail-text">CONTACT & REVISION LOG</div>
     <div class="rail-text">CASEGOODS · REV 06</div>
-    <div class="rail-page">16</div>
+    <div class="rail-page">20</div>
   </aside>
 </section>
 
